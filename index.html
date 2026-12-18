@@ -6,7 +6,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ハイビスカスおじさん カウントダウン">
   <meta property="og:title" content="かき回せ、悩みなんて。｜令和9年度 九州・沖縄ブロック農業委員会女性委員研修会（沖縄県開催）">
-  <meta property="og:description" content="2027年11月17日（水）〜18日（木）沖縄ハーバービューホテル。開催までのカウントダウンと、沖縄の女性委員＆ハイビスカスおじさんのお届け映像・沖縄クイズ・絵日記を毎月発信します。">
+  <meta property="og:description" content="2027年11月17日（水）〜18日（木）沖縄ハーバービューホテル。開催までのカウントダウンと、沖縄の女性委員＆ハイビスカスおじさんのお届け映像・沖縄クイズ・絵日記・悩みかき回し遊び場を毎月発信します。">
   <meta property="og:image" content="https://nahasyoo.github.io/hibiscus-ojisan-r9-deluxe/assets/img/ogp.jpg">
   <meta property="og:url" content="https://nahasyoo.github.io/hibiscus-ojisan-r9-deluxe/">
   <meta property="og:image:width" content="1200">
@@ -58,7 +58,7 @@
 
   <link rel="preload" as="image" href="assets/img/motions/m09_point_u.webp" media="(max-width: 899px)">
   <link rel="preload" as="image" href="assets/img/motions/m09_point.webp" media="(min-width: 900px)">
-  <link rel="stylesheet" href="assets/css/app.css?v=deluxe1">
+  <link rel="stylesheet" href="assets/css/app.css?v=deluxe2">
 </head>
 <body>
   <!-- 共通SVGシンボル（ハイビスカス開花・つぼみ） -->
@@ -130,30 +130,90 @@
       <div class="hero-sky-tint" aria-hidden="true"></div>
       <div class="sky-celestial" aria-hidden="true">
         <div class="sky-stars" id="sky-stars"></div>
-        <div class="sky-sun"></div>
-        <div class="sky-moon"></div>
       </div>
+      <!-- タップで虹や花火が飛び出す太陽＆三日月イースターエッグ -->
+      <button type="button" class="sky-sun" id="sky-sun-btn" aria-label="沖縄の太陽（タップすると虹がかかります）" title="太陽にタッチすると…？🌈"></button>
+      <button type="button" class="sky-moon" id="sky-moon-btn" aria-label="沖縄の月（タップすると夜空に花火が上がります）" title="お月さまにタッチすると…？🎆"></button>
       <canvas class="petals-canvas" id="petals-canvas" aria-hidden="true"></canvas>
 
-      <!-- 季節のガーランド飾り -->
+      <!-- 季節のガーランド飾り（1〜12月で自動変化） -->
       <div class="seasonal-garland" id="seasonal-garland" aria-hidden="true"></div>
 
-      <!-- 上部バー（団体名・空の色プレビュー切替・音ON/OFF） -->
+      <!-- 上部バー（団体名・季節/時間タイムトラベル切替・音ON/OFF） -->
       <header class="top-bar">
         <div class="brand-pill">
           <img src="assets/img/flower-mark.webp" width="22" height="22" alt="">
           <span>沖縄県農業委員会女性協議会</span>
         </div>
         <div class="top-actions">
-          <button type="button" class="util-pill" id="sky-switch-btn" title="沖縄の空の時間帯（昼・夕焼け・月夜）を切り替えて体験できます">
-            <span data-sky-label>☀️ 沖縄の空</span>
+          <button type="button" class="util-pill" id="sky-switch-btn" title="季節・曜日・時間帯を切り替えて沖縄の365日を体験できます">
+            <span data-sky-label>☀️ 昼空</span>
           </button>
           <button type="button" class="util-pill" id="sound-toggle" data-sound-toggle aria-label="音を出す">
             <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span data-sound-label>音を出す</span>
+            <span data-sound-label>音 OFF</span>
           </button>
         </div>
       </header>
+
+      <!-- 365日 沖縄歳時記＆曜日リボン（タップでタイムトラベル体験ポップオーバーを開く） -->
+      <div class="almanac-wrap">
+        <button type="button" class="almanac-ribbon-btn" id="almanac-ribbon-btn" title="タップして季節・曜日・時間帯のタイムトラベル体験を開く">
+          <span class="almanac-ribbon-text" id="almanac-ribbon-text">🌺 沖縄モード</span>
+          <span class="almanac-caret" aria-hidden="true">▾ 切替</span>
+        </button>
+      </div>
+
+      <!-- タイムトラベル体験ポップオーバー（6時間帯 × 12か月 × 7曜日をワンタップ体験） -->
+      <div class="timetravel-popover" id="timetravel-popover" role="dialog" aria-label="沖縄の季節・曜日・時間帯プレビュー" hidden>
+        <div class="tt-head">
+          <p class="tt-title">🕰️ 沖縄365日 季節・曜日・空タイムトラベル</p>
+          <button type="button" class="tt-close" id="timetravel-close-btn" aria-label="閉じる">×</button>
+        </div>
+        <div class="tt-group">
+          <span class="tt-label">空の時間帯（実際の日本時間で自動変化／タップで体験）</span>
+          <div class="tt-pills">
+            <button type="button" class="tt-pill is-active" data-tt-tod="auto">自動(いま)</button>
+            <button type="button" class="tt-pill" data-tt-tod="dawn">🌅早朝</button>
+            <button type="button" class="tt-pill" data-tt-tod="morning">☀️朝</button>
+            <button type="button" class="tt-pill" data-tt-tod="day">🏖️昼</button>
+            <button type="button" class="tt-pill" data-tt-tod="evening">🌇夕焼け</button>
+            <button type="button" class="tt-pill" data-tt-tod="night">🌙月夜</button>
+            <button type="button" class="tt-pill" data-tt-tod="midnight">🌌真夜中</button>
+          </div>
+        </div>
+        <div class="tt-group">
+          <span class="tt-label">沖縄の季節・月（背景の舞いもの・飾り・おじさん衣装が変化）</span>
+          <div class="tt-pills">
+            <button type="button" class="tt-pill is-active" data-tt-month="auto">自動</button>
+            <button type="button" class="tt-pill" data-tt-month="1">🎍1月</button>
+            <button type="button" class="tt-pill" data-tt-month="2">🌸2月桜</button>
+            <button type="button" class="tt-pill" data-tt-month="3">🌿3月</button>
+            <button type="button" class="tt-pill" data-tt-month="4">🏖️4月海開</button>
+            <button type="button" class="tt-pill" data-tt-month="5">🌺5月</button>
+            <button type="button" class="tt-pill" data-tt-month="6">🌈6月</button>
+            <button type="button" class="tt-pill" data-tt-month="7">🥭7月</button>
+            <button type="button" class="tt-pill" data-tt-month="8">🥁8月旧盆</button>
+            <button type="button" class="tt-pill" data-tt-month="9">🌕9月満月</button>
+            <button type="button" class="tt-pill" data-tt-month="10">🍂10月</button>
+            <button type="button" class="tt-pill" data-tt-month="11">🎉11月本番</button>
+            <button type="button" class="tt-pill" data-tt-month="12">🎄12月</button>
+          </div>
+        </div>
+        <div class="tt-group">
+          <span class="tt-label">曜日モード（おじさんの声かけ・金曜カチャーシー紙吹雪）</span>
+          <div class="tt-pills">
+            <button type="button" class="tt-pill is-active" data-tt-wd="auto">自動</button>
+            <button type="button" class="tt-pill" data-tt-wd="1">月</button>
+            <button type="button" class="tt-pill" data-tt-wd="2">火</button>
+            <button type="button" class="tt-pill" data-tt-wd="3">🌺水(1日目)</button>
+            <button type="button" class="tt-pill" data-tt-wd="4">🌴木(2日目)</button>
+            <button type="button" class="tt-pill" data-tt-wd="5">🎉花金</button>
+            <button type="button" class="tt-pill" data-tt-wd="6">土</button>
+            <button type="button" class="tt-pill" data-tt-wd="0">日</button>
+          </div>
+        </div>
+      </div>
 
       <!-- メイン2カラム（スマホは1画面に美しく収まる縦構成、PCは本格ワイド配置） -->
       <div class="hero-inner">
@@ -177,12 +237,14 @@
           </div>
         </div>
 
-        <!-- ちゅら海・ジンベエザメ カウントダウン -->
+        <!-- ちゅら海・ジンベエザメ カウントダウン（ジンベエザメもタップで反応！） -->
         <div class="countdown-banner" id="countdown" role="timer" aria-live="off">
-          <img class="countdown-jinbei" src="assets/img/emoji/emo_jinbei.webp" alt="" aria-hidden="true">
+          <button type="button" class="countdown-jinbei-btn" id="countdown-jinbei-btn" aria-label="ジンベエザメ（タップすると水しぶきを上げます）" title="ジンベエザメをなでてみよう🐋">
+            <img src="assets/img/emoji/emo_jinbei.webp" alt="">
+          </button>
           <div class="countdown-top">
             <p class="countdown-label" id="countdown-label">開催まで</p>
-            <span class="countdown-bloom-pill" id="countdown-bloom-pill">🌺 いま 1 / 12 輪 開花中</span>
+            <span class="countdown-bloom-pill" id="countdown-bloom-pill">🌺 1/12輪 開花</span>
           </div>
           <div class="countdown-grid">
             <div class="count-cell">
@@ -204,21 +266,24 @@
           </div>
         </div>
 
-        <!-- 常駐ハイビスカスおじさん＆吹き出し（10種類のなめらかアニメーション＋季節衣装） -->
+        <!-- 常駐ハイビスカスおじさん＆4種テンポ吹き出し＋「はい／いいえ」対話アトラクション -->
         <div class="ojisan-stage" id="stage">
-          <div class="oji-bubble" id="hero-bubble" role="button" tabindex="0" aria-label="おじさんの吹き出し（タップで次の話へ）">
+          <div class="oji-bubble" id="hero-bubble" data-tempo="upbeat" role="button" tabindex="0" aria-label="おじさんの吹き出し（タップで次の話へ）">
             <span class="bubble-flower-pin" aria-hidden="true">🌺</span>
+            <div class="bubble-top-meta">
+              <span class="bubble-mood-tag" id="bubble-mood-tag">🎵 リズミカル！</span>
+            </div>
             <span class="bubble-lead" id="hero-bubble-lead" hidden></span>
             <p class="bubble-text" id="hero-bubble-text">はいさい！ 悩みは、ここでかき回して置いていくといいさー！</p>
             <div class="bubble-footer">
-              <span class="bubble-next-hint">タップで次へ <b>▶</b></span>
+              <span class="bubble-next-hint" id="bubble-next-hint">タップで次へ <b>▶</b></span>
             </div>
           </div>
 
           <div class="oji-actor-wrap">
             <div class="oji-halo" aria-hidden="true"></div>
-            <button type="button" class="oji-actor-btn" id="hero-ojisan-btn" aria-label="ハイビスカスおじさん（タップすると反応します）">
-              <img class="oji-img" id="hero-ojisan-img" src="assets/img/motions/m09_point_u.webp" width="292" height="302" alt="花びらのシャツで笑うハイビスカスおじさん">
+            <button type="button" class="oji-actor-btn" id="hero-ojisan-btn" aria-label="ハイビスカスおじさん（タップや5連打で特別な反応をします）" title="タップや5連打でくすぐってみよう！">
+              <img class="oji-img" id="hero-ojisan-img" src="assets/img/motions/m09_point_u.webp" width="292" height="312" alt="花びらのシャツで笑うハイビスカスおじさん">
             </button>
             <div class="oji-motion-chips" aria-label="おじさんの動きリクエスト">
               <button type="button" class="motion-chip" data-motion-trigger="sanshin">🎸三線</button>
@@ -226,6 +291,18 @@
               <button type="button" class="motion-chip" data-motion-trigger="hibiscus">🌺花</button>
               <button type="button" class="motion-chip" data-motion-trigger="kiss">😘感謝</button>
             </div>
+          </div>
+
+          <!-- おじさんからの質問時に吹き出しの下へ「はい」「いいえ」アンサー吹き出しが並ぶ -->
+          <div class="bubble-replies" id="bubble-replies" hidden></div>
+
+          <!-- ワンタップ遊び場＆対話アトラクションバー -->
+          <div class="stage-attractions-bar" aria-label="おじさんのアトラクション">
+            <button type="button" class="attract-pill is-primary-fun" id="ask-ojisan-btn">💬 質問タイム</button>
+            <button type="button" class="attract-pill" data-open-playground="mixer">🌀 悩みかき回し</button>
+            <button type="button" class="attract-pill" data-open-playground="omikuji">🌺 おみくじ</button>
+            <button type="button" class="attract-pill" data-open-playground="sanshin">🎸 タッチ三線</button>
+            <button type="button" class="attract-pill is-cheer" id="cheer-flower-btn" title="タップで沖縄へ笑顔の花を送ろう！">🌺 楽しみ <b id="cheer-flower-count">41</b></button>
           </div>
         </div>
 
@@ -236,7 +313,7 @@
               <span class="menu-finger" aria-hidden="true">👉</span>
               <span class="menu-btn-copy">
                 <span class="menu-btn-title">メニューを見る</span>
-                <span class="menu-btn-sub">今月のお届け・誕生編・クイズ・絵日記</span>
+                <span class="menu-btn-sub">お届け動画・誕生編・遊び場・クイズ・絵日記</span>
               </span>
               <span class="menu-btn-arrow" aria-hidden="true">▶</span>
             </button>
@@ -283,14 +360,22 @@
         </nav>
       </div>
 
-      <!-- 下部：走るおじさんレーン ＆ LINE・QR共有ストリップ -->
+      <!-- 下部：タップで反応する砂浜フレンズ＆走るおじさんレーン ＋ LINE・QR共有ストリップ -->
       <div class="hero-bottom">
-        <div class="runner-lane" aria-hidden="true">
-          <img class="lane-deco-emo" src="assets/img/emoji/emo_hibiscus.webp" alt="">
-          <img class="lane-deco-emo" src="assets/img/emoji/emo_sanshin.webp" alt="">
-          <img class="lane-deco-emo" src="assets/img/emoji/emo_shisa.webp" alt="">
-          <img class="lane-deco-emo" src="assets/img/emoji/emo_andagi.webp" alt="">
-          <div class="lane-runner-group">
+        <div class="runner-lane" aria-label="砂浜の沖縄アイテム（タップすると反応します）">
+          <button type="button" class="beach-friend-btn" data-beach-friend="hibiscus" aria-label="ハイビスカスにタッチ">
+            <img class="lane-deco-emo" src="assets/img/emoji/emo_hibiscus.webp" alt="">
+          </button>
+          <button type="button" class="beach-friend-btn" data-beach-friend="sanshin" aria-label="三線にタッチ">
+            <img class="lane-deco-emo" src="assets/img/emoji/emo_sanshin.webp" alt="">
+          </button>
+          <button type="button" class="beach-friend-btn" data-beach-friend="shisa" aria-label="シーサーにタッチ">
+            <img class="lane-deco-emo" src="assets/img/emoji/emo_shisa.webp" alt="">
+          </button>
+          <button type="button" class="beach-friend-btn" data-beach-friend="andagi" aria-label="サーターアンダギーにタッチ">
+            <img class="lane-deco-emo" src="assets/img/emoji/emo_andagi.webp" alt="">
+          </button>
+          <div class="lane-runner-group" aria-hidden="true">
             <span class="lane-runner-say" id="lane-runner-say">沖縄まで、ひとっ走り！</span>
             <img class="lane-runner-img" src="assets/img/oji_illust_run.webp" alt="">
           </div>
@@ -355,6 +440,13 @@
         </button>
       </li>
       <li>
+        <button type="button" class="portal-card card-quiz" data-open-playground="mixer" style="min-height:88px;">
+          <span class="pc-top-row"><span class="pc-badge-new">遊べる！</span><span class="pc-kicker">3つのうちなーアトラクション</span></span>
+          <span class="pc-title">🌀 悩みかき回し・おみくじ・三線</span>
+          <span class="pc-sub">モヤモヤを吹き飛ばす処方箋＆開運おみくじ</span>
+        </button>
+      </li>
+      <li>
         <button type="button" class="portal-card card-info" data-open-pane="info" style="min-height:88px;">
           <span class="pc-top-row"><span class="pc-kicker">ごあんない</span><span class="pc-kicker" data-days-badge></span></span>
           <span class="pc-title">日時と会場・アクセス</span>
@@ -407,6 +499,25 @@
     </div>
   </div>
 
+  <!-- ===== おじさんの遊び場モーダル（悩みかき回しミキサー / 開運おみくじ / 琉球音階タッチ三線） ===== -->
+  <div class="playground-modal" id="playground-modal" role="dialog" aria-modal="true" aria-label="おじさんの遊び場" hidden>
+    <div class="pg-window">
+      <div class="pg-topbar">
+        <div class="pg-tabs" role="tablist" aria-label="遊び場メニュー">
+          <button type="button" class="pg-tab" role="tab" data-pg-tab="mixer" aria-selected="true">🌀 悩みかき回し</button>
+          <button type="button" class="pg-tab" role="tab" data-pg-tab="omikuji" aria-selected="false">🌺 開運おみくじ</button>
+          <button type="button" class="pg-tab" role="tab" data-pg-tab="sanshin" aria-selected="false">🎸 タッチ三線</button>
+        </div>
+        <button type="button" class="icon-close-btn" id="playground-close-btn" aria-label="遊び場を閉じる">×</button>
+      </div>
+      <div class="pg-body">
+        <div id="pg-panel-mixer"></div>
+        <div id="pg-panel-omikuji" hidden></div>
+        <div id="pg-panel-sanshin" hidden></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== 3Dノート「ハイビスカスおじさんの絵日記」モーダル ===== -->
   <div class="diary-modal" id="diary-modal" role="dialog" aria-modal="true" aria-labelledby="diary-title" hidden>
     <div class="diary-shell">
@@ -451,7 +562,7 @@
     </div>
   </div>
 
-  <!-- ギャグ・花びら演出レイヤー（pointer-events:none、モーダル表示時は即クリア） -->
+  <!-- ギャグ・カメオ・舞台エフェクト演出レイヤー（モーダル表示時は即クリア） -->
   <div class="fx-overlay" id="fx-overlay" aria-hidden="true"></div>
 
   <!-- テーマ曲BGM -->
@@ -459,21 +570,23 @@
          data-src="assets/audio/theme.mp3"
          data-file="ハイビスカスおじさん_テーマ_軽量版.mp3"></audio>
 
-  <!-- データファイル（毎月更新・台詞・絵日記・クイズ） -->
-  <script src="hp-config.js?v=deluxe1"></script>
-  <script src="episodes-data.js?v=deluxe1"></script>
-  <script src="assets/js/oji-lines.js?v=deluxe1"></script>
-  <script src="assets/js/album-data.js?v=deluxe1"></script>
-  <script src="assets/js/quiz-data.js?v=deluxe1"></script>
-  <script src="assets/js/quiz-img.js?v=deluxe1"></script>
+  <!-- データファイル（毎月更新・台詞・絵日記・クイズ・アトラクション） -->
+  <script src="hp-config.js?v=deluxe2"></script>
+  <script src="episodes-data.js?v=deluxe2"></script>
+  <script src="assets/js/oji-lines.js?v=deluxe2"></script>
+  <script src="assets/js/album-data.js?v=deluxe2"></script>
+  <script src="assets/js/quiz-data.js?v=deluxe2"></script>
+  <script src="assets/js/quiz-img.js?v=deluxe2"></script>
+  <script src="assets/js/engine/attractions-data.js?v=deluxe2"></script>
 
-  <!-- クリーン再設計エンジン -->
-  <script src="assets/js/engine/audio.js?v=deluxe1"></script>
-  <script src="assets/js/engine/sky-clock.js?v=deluxe1"></script>
-  <script src="assets/js/engine/ojisan.js?v=deluxe1"></script>
-  <script src="assets/js/engine/theater.js?v=deluxe1"></script>
-  <script src="assets/js/engine/garden-diary.js?v=deluxe1"></script>
-  <script src="assets/js/engine/quiz.js?v=deluxe1"></script>
-  <script src="assets/js/engine/app.js?v=deluxe1"></script>
+  <!-- Deluxe v2 エンジン -->
+  <script src="assets/js/engine/audio.js?v=deluxe2"></script>
+  <script src="assets/js/engine/sky-clock.js?v=deluxe2"></script>
+  <script src="assets/js/engine/ojisan.js?v=deluxe2"></script>
+  <script src="assets/js/engine/playgrounds.js?v=deluxe2"></script>
+  <script src="assets/js/engine/theater.js?v=deluxe2"></script>
+  <script src="assets/js/engine/garden-diary.js?v=deluxe2"></script>
+  <script src="assets/js/engine/quiz.js?v=deluxe2"></script>
+  <script src="assets/js/engine/app.js?v=deluxe2"></script>
 </body>
 </html>

@@ -164,11 +164,13 @@
     var paneModal = document.getElementById("pane-modal");
     var diaryModal = document.getElementById("diary-modal");
     var qrModal = document.getElementById("qr-modal");
+    var pgModal = document.getElementById("playground-modal");
     var anyOpen =
       (menuSheet && !menuSheet.hidden) ||
       (paneModal && !paneModal.hidden) ||
       (diaryModal && !diaryModal.hidden) ||
-      (qrModal && !qrModal.hidden);
+      (qrModal && !qrModal.hidden) ||
+      (pgModal && !pgModal.hidden);
     document.body.classList.toggle("modal-active", !!anyOpen);
     document.body.classList.toggle("lock-scroll", !!anyOpen);
     if (anyOpen && window.HPOjisan) window.HPOjisan.clearAllGags();

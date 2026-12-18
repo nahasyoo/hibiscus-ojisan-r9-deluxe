@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Unified Okinawan Sound, BGM & Quiz SFX Engine
+   Unified Okinawan Sound, BGM, Quiz SFX & Ryukyu Pentatonic Scale Synthesizer
    ========================================================================== */
 (function () {
   "use strict";
@@ -22,12 +22,20 @@
   var pageHidden = false;
   var unlocked = false;
 
+  /* Ryukyu Pentatonic Scale (琉球音階: C - E - F - G - B - C5 - E5 - F5 - G5) */
+  var RYUKYU_HZ = [261.63, 329.63, 349.23, 392.00, 493.88, 523.25, 659.25, 698.46, 783.99];
+
   var TRANS_SFX = {
     menu: BASE + "assets/sfx/tr10_tan.m4a",
     sea: BASE + "assets/sfx/tr10_pon.m4a",
     info: BASE + "assets/sfx/tr10_sanshin.m4a",
     garden: BASE + "assets/sfx/tr10_furin.m4a",
-    quiz: BASE + "assets/sfx/tr10_yubi.m4a"
+    quiz: BASE + "assets/sfx/tr10_yubi.m4a",
+    sanshin: BASE + "assets/sfx/tr10_sanshin.m4a",
+    furin: BASE + "assets/sfx/tr10_furin.m4a",
+    yubi: BASE + "assets/sfx/tr10_yubi.m4a",
+    pon: BASE + "assets/sfx/tr10_pon.m4a",
+    tan: BASE + "assets/sfx/tr10_tan.m4a"
   };
 
   var QUIZ_BGM_SRC = {
@@ -55,6 +63,17 @@
   var quizTracks = {};
   var quizSfxPool = {};
   var audioCtx = null;
+
+  function ensureCtx() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") {
+      var p = audioCtx.resume();
+      if (p && p.catch) p.catch(function () {});
+    }
+    return audioCtx;
+  }
 
   function getBgmEl() {
     if (!mainBgm) {
@@ -102,6 +121,7 @@
 
   function updateUi() {
     var on = soundWanted && (unlocked ? (isAudible() || !getBgmEl()) : false);
+    document.documentElement.classList.toggle("bgm-playing", on);
     var btns = document.querySelectorAll("[data-sound-toggle]");
     btns.forEach(function (btn) {
       btn.classList.toggle("is-sound-on", on);
@@ -167,7 +187,6 @@
       return;
     }
 
-    // Normal Home/Pane BGM
     Object.keys(quizTracks).forEach(function (k) {
       var qt = quizTracks[k];
       if (qt && !qt.paused) fadeAudio(qt, 0, 260, function () { qt.pause(); });
@@ -228,31 +247,88 @@
     } catch (e) {}
   }
 
+  /* Sanshin-like plucked Ryukyu pentatonic note */
+  function playRyukyuNote(index, forceAudible) {
+    if ((!soundWanted && !forceAudible) || pageHidden) return;
+    try {
+      var ctx = ensureCtx();
+      if (!ctx) return;
+      var hz = RYUKYU_HZ[Math.max(0, Math.min(RYUKYU_HZ.length - 1, index | 0))];
+      var t = ctx.currentTime;
+
+      // Fundamental + warm octave/fifth harmonics for plucked shamisen/sanshin timbre
+      var osc1 = ctx.createOscillator();
+      var osc2 = ctx.createOscillator();
+      var filter = ctx.createBiquadFilter();
+      var gain = ctx.createGain();
+
+      osc1.type = "triangle";
+      osc2.type = "sawtooth";
+      osc1.frequency.setValueAtTime(hz, t);
+      osc2.frequency.setValueAtTime(hz * 2, t);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(hz * 5.2, t);
+      filter.frequency.exponentialRampToValueAtTime(hz * 1.6, t + 0.35);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.16, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.52);
+
+      var g2 = ctx.createGain();
+      g2.gain.value = 0.25;
+
+      osc1.connect(filter);
+      osc2.connect(g2);
+      g2.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(t);
+      osc2.start(t);
+      osc1.stop(t + 0.55);
+      osc2.stop(t + 0.55);
+    } catch (e) {}
+  }
+
+  function playRyukyuRiff(kind) {
+    if (!soundWanted || pageHidden) return;
+    var seq = kind === "celebrate"
+      ? [0, 1, 3, 4, 5, 6]
+      : kind === "heal"
+      ? [5, 4, 3, 1, 0]
+      : [0, 1, 2, 3, 5];
+    seq.forEach(function (step, i) {
+      setTimeout(function () { playRyukyuNote(step); }, i * 105);
+    });
+  }
+
   function playTinySynth(kind) {
     if (!soundWanted || pageHidden) return;
     try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      var t = audioCtx.currentTime;
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
+      var ctx = ensureCtx();
+      if (!ctx) return;
+      var t = ctx.currentTime;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
       var map = {
-        pop: [740, 320, 0.1],
-        note: [660, 990, 0.18],
+        pop: [740, 380, 0.09],
+        upbeat: [523, 784, 0.11],
+        note: [660, 990, 0.16],
         shutter: [1500, 420, 0.08],
-        achoo: [320, 130, 0.22]
+        achoo: [320, 130, 0.22],
+        splash: [420, 860, 0.18],
+        firework: [280, 960, 0.24]
       };
       var f = map[kind] || [640, 420, 0.1];
-      osc.type = kind === "note" ? "sine" : "triangle";
+      osc.type = (kind === "note" || kind === "upbeat") ? "sine" : "triangle";
       osc.frequency.setValueAtTime(f[0], t);
       osc.frequency.exponentialRampToValueAtTime(f[1], t + f[2]);
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.07, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.08, t + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + f[2] + 0.05);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       osc.start(t);
       osc.stop(t + f[2] + 0.07);
     } catch (e) {}
@@ -260,6 +336,7 @@
 
   function toggleSound() {
     unlocked = true;
+    ensureCtx();
     soundWanted = !soundWanted;
     try {
       localStorage.setItem(STORAGE_KEY, soundWanted ? "on" : "off");
@@ -269,6 +346,7 @@
 
   function startFromGesture() {
     unlocked = true;
+    ensureCtx();
     if (soundWanted) syncPlayback();
   }
 
@@ -304,12 +382,12 @@
     }
   });
 
-  // Unlock on first user tap if gate was skipped and soundWanted is true
   ["pointerdown", "touchend", "keydown"].forEach(function (ev) {
     document.addEventListener(ev, function onFirst() {
       if (document.documentElement.classList.contains("gate-on")) return;
       document.removeEventListener(ev, onFirst);
       unlocked = true;
+      ensureCtx();
       if (soundWanted) syncPlayback();
     }, { passive: true });
   });
@@ -323,6 +401,8 @@
     playTransSfx: playTransSfx,
     playQuizSfx: playQuizSfx,
     playTinySynth: playTinySynth,
+    playRyukyuNote: playRyukyuNote,
+    playRyukyuRiff: playRyukyuRiff,
     isWanted: function () { return soundWanted; },
     isAudible: isAudible,
     refreshUi: updateUi
