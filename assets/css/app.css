@@ -916,7 +916,7 @@ html[data-tod="night"] .countdown-banner {
   background: var(--ivory);
   color: var(--ink-dark);
   border-radius: 22px;
-  padding: clamp(11px, 2vw, 15px) clamp(15px, 2.6vw, 20px) clamp(9px, 1.6vw, 12px);
+  padding: clamp(12px, 2vw, 15px) clamp(17px, 3vw, 22px) clamp(10px, 1.6vw, 12px);
   border: 3px solid var(--hibiscus-border);
   box-shadow: 0 10px 26px rgba(32, 8, 44, 0.28);
   cursor: pointer;
