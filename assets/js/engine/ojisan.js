@@ -1,11 +1,10 @@
 /* ==========================================================================
-   Living Hibiscus Ojisan Engine — Deluxe v2:
+   Living Hibiscus Ojisan Engine — Deluxe v3:
    - 10 Smooth 20fps (50-frame) Transparent Animated WebP Motions + Seasonal Outfits
-   - 60fps Procedural Physics Stunts, BGM Groove & 5-Tap Tickle Fever
-   - 4 Dynamic Speech Bubble Tempos (slow / upbeat / impact / whisper) + Kinetic Text
-   - Interactive "はい／いいえ" Q&A Dialog Attractions with 10 Theatrical Stage FX
-   - Multi-Ojisan Roaming Cameos (Parachute, Top-Peek, Side-Peek, Surfing, Andagi Chase)
-   - Interactive Beach Friends & World Time-Travel Reactions
+   - Consolidated "🌺 おじさんのアクション" Popup (zero clutter on home screen!)
+   - 12 Photorealistic Okinawa Selfies with Clear 3-2-1 Camera Countdown & Flash
+   - 4 Dynamic Speech Bubble Tempos + Interactive "はい／いいえ" Q&A Dialog
+   - Multi-Ojisan Roaming Cameos, 5-Tap Tickle Fever & Interactive Beach Friends
    ========================================================================== */
 (function () {
   "use strict";
@@ -35,20 +34,41 @@
     1:  ["assets/img/m43/oji_jan1.webp", "assets/img/m43/oji_jan2.webp", "assets/img/m43/oji_jan3.webp", "assets/img/m43/oji_jan4.webp"]
   };
 
-  var SELFIES = [
-    BASE + "assets/img/gag/oji_selfie_real.webp",
-    BASE + "assets/img/gag/oji_selfie_v2.webp",
-    BASE + "assets/img/gag/oji_selfie_v3.webp",
-    BASE + "assets/img/gag/oji_selfie_v4.webp",
-    BASE + "assets/img/gag/oji_selfie_v5.webp",
-    BASE + "assets/img/gag/oji_selfie_v6.webp"
+  /* 12 Photorealistic Okinawa Real-Action Ojisan Snapshots! */
+  var REAL_SELFIES = [
+    { src: BASE + "assets/img/gag/oji_selfie_real.webp", spot: "📍 沖縄・ヤシの木並木",     cap: "南国のあたたかい風、画面ごしに届いてるかな？🌺" },
+    { src: BASE + "assets/img/gag/oji_selfie_v2.webp",   spot: "📍 ちゅら海エメラルドビーチ", cap: "青い海からピース！11月の沖縄で待ってるさー✌️" },
+    { src: BASE + "assets/img/gag/oji_selfie_v3.webp",   spot: "📍 赤瓦とシーサーの路地",   cap: "麦わら帽子と三線でお出迎え準備ばっちりさー🎸" },
+    { src: BASE + "assets/img/gag/oji_selfie_v4.webp",   spot: "📍 海辺のテラスカフェ",     cap: "冷たいシークヮーサーでひと息ついてねー🍹" },
+    { src: BASE + "assets/img/gag/oji_selfie_v5.webp",   spot: "📍 首里の赤瓦広場",         cap: "エイサーのパーランクー、ちむどんどん響くさー🥁" },
+    { src: BASE + "assets/img/gag/oji_selfie_v6.webp",   spot: "📍 西海岸サンセットビーチ", cap: "黄金色の夕日とおじさんのシャツ、どっちが赤い？🌇" },
+    { src: BASE + "assets/img/gag/oji_selfie_v7.webp",   spot: "📍 美ら海水族館の大水槽",   cap: "うしろ見てー！！ジンベエザメくんと奇跡の2ショットさー🐋" },
+    { src: BASE + "assets/img/gag/oji_selfie_v8.webp",   spot: "📍 市場のアンダギー屋台",   cap: "揚げたてサクサクのサーターアンダギー、かめーかめー🍩" },
+    { src: BASE + "assets/img/gag/oji_selfie_v9.webp",   spot: "📍 沖縄のさとうきび畑",     cap: "農業委員会のみなさんへ、ウージ畑からちばりよー！🌿" },
+    { src: BASE + "assets/img/gag/oji_selfie_v10.webp",  spot: "📍 古宇利大橋の絶景浜",     cap: "古宇利ブルーの海をバックにカチャーシーさー🏝️" },
+    { src: BASE + "assets/img/gag/oji_selfie_v11.webp",  spot: "📍 夜の提灯ゆんたく通り",   cap: "きょうもおつかれさま！冷たいさんぴん茶で乾杯さー🍵" },
+    { src: BASE + "assets/img/gag/oji_selfie_v12.webp",  spot: "📍 虹かかるパイン＆紅いも畑", cap: "通り雨のあとに七色の虹！パインも紅いもも上等さー🍍🌈" }
   ];
 
+  var selfieDeck = [];
+  function nextSelfieItem() {
+    if (!selfieDeck.length) {
+      // Put the vivid new themed shots early on first cycle while shuffling cleanly
+      selfieDeck = REAL_SELFIES.map(function (_, idx) { return idx; });
+      for (var i = selfieDeck.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = selfieDeck[i]; selfieDeck[i] = selfieDeck[j]; selfieDeck[j] = tmp;
+      }
+    }
+    var pickedIdx = selfieDeck.shift();
+    return { item: REAL_SELFIES[pickedIdx], no: pickedIdx + 1, total: REAL_SELFIES.length };
+  }
+
   var TEMPO_META = {
-    slow:     { badge: "🍃 ゆったり島風",   readBase: 3600, perChar: 155, stagger: 85 },
-    upbeat:   { badge: "🎵 リズミカル！",   readBase: 2500, perChar: 118, stagger: 48 },
-    impact:   { badge: "💥 でーじびっくり", readBase: 2800, perChar: 125, stagger: 34 },
-    whisper:  { badge: "🤫 ここだけの話",   readBase: 3400, perChar: 145, stagger: 72 },
+    slow:     { badge: "🍃 ゆったり島風",     readBase: 3600, perChar: 155, stagger: 85 },
+    upbeat:   { badge: "🎵 リズミカル！",     readBase: 2500, perChar: 118, stagger: 48 },
+    impact:   { badge: "💥 でーじびっくり",   readBase: 2800, perChar: 125, stagger: 34 },
+    whisper:  { badge: "🤫 ここだけの話",     readBase: 3400, perChar: 145, stagger: 72 },
     question: { badge: "💬 おじさんから質問！", readBase: 18000, perChar: 120, stagger: 52 }
   };
 
@@ -80,41 +100,30 @@
     return (m && m[0].length < line.length - 3) ? m[0] : "";
   }
 
-  /* Detect ideal bubble rhythm & animation tempo from text sentiment & time-of-day */
   function detectTempoForLine(line, idx) {
     var s = String(line || "");
     var sc = window.HPSkyClock;
     var tod = sc ? sc.currentTod() : "day";
-    if (/ここだけの話|じつは|内緒|こっそり|ひみつ|しーっ|静か/.test(s) || tod === "midnight") {
-      return "whisper";
-    }
-    if (/えっ！|えっ！？|びっくり|あきさみよー|あわわ|大変|なんと|突然クイズ|！！/.test(s)) {
-      return "impact";
-    }
-    if (/踊|カチャーシー|ちむどんどん|わくわく|金曜日|三線|いくよー|やった|最高|めんそーれ|音楽|歌|ひとっ走り|かき回せ|♪|♫/.test(s)) {
-      return "upbeat";
-    }
-    if (/深呼吸|ゆっくり|風|波|休|おつかれ|さんぴん茶|月|星|夕焼け|おやすみ|ほっと|穏やか|のんびり|お茶/.test(s) || tod === "evening" || tod === "night" || tod === "dawn") {
-      return "slow";
-    }
+    if (/ここだけの話|じつは|内緒|こっそり|ひみつ|しーっ|静か/.test(s)) return "whisper";
+    if (/えっ！|えっ！？|びっくり|あきさみよー|あわわ|大変|なんと|突然クイズ|台風|！！/.test(s)) return "impact";
+    if (/踊|カチャーシー|ちむどんどん|わくわく|金曜日|三線|いくよー|やった|最高|めんそーれ|音楽|歌|ひとっ走り|かき回せ|♪|♫/.test(s)) return "upbeat";
+    if (/深呼吸|ゆっくり|風|波|休|おつかれ|さんぴん茶|月|星|夕焼け|おやすみ|ほっと|穏やか|のんびり|お茶/.test(s) || tod === "evening" || tod === "night") return "slow";
     return (idx % 2 === 0) ? "upbeat" : "slow";
   }
 
-  /* Match line sentiment / keywords to one of the 10 expressive 20fps Ojisan motions */
   function chooseMotionForLine(line, idx) {
     var s = String(line);
     if (/三線|歌|音楽|リズム|曲|♪/.test(s)) return "sanshin";
     if (/踊|カチャーシー|わくわく|ちむどんどん|金曜日|当日|かき回/.test(s)) return idx % 2 ? "kachashi" : "step";
     if (/ありがとう|にふぇーでーびる|大好き|うれしい|笑顔|待ってる|仲間/.test(s)) return idx % 3 === 0 ? "kiss" : "hibiscus";
-    if (/えっ|びっくり|あわわ|知ってた|なんと/.test(s)) return "surprise";
-    if (/暑|夏|汗|水分|日差し|おつかれ|深呼吸|休|さんぴん茶/.test(s)) return "sweat";
+    if (/えっ|びっくり|あわわ|知ってた|なんと|台風/.test(s)) return "surprise";
+    if (/暑|夏|汗|水分|日差し|おつかれ|深呼吸|休|さんぴん茶|雨/.test(s)) return "sweat";
     if (/あと|カウント|日|カレンダー|11月|空|虹|花火|星/.test(s)) return "pointUp";
     if (/花|ハイビスカス|咲/.test(s)) return "hibiscus";
     var cycle = ["point", "laugh", "step", "hibiscus", "pointUp", "kachashi", "sanshin", "kiss"];
     return cycle[idx % cycle.length];
   }
 
-  /* Build filtered & deterministically interleaved line queue from window.OJI_LINES */
   function seasonKey(m) {
     if (m >= 3 && m <= 5) return "spring";
     if (m >= 6 && m <= 8) return "summer";
@@ -179,7 +188,6 @@
     return out;
   }
 
-  /* Zero-flicker preloaded image swap + 60fps Physics Stunts for Resident Ojisan */
   var currentMotionKey = "point";
   var lockedMotionUntil = 0;
 
@@ -230,7 +238,6 @@
         { transform: "translateY(0) rotateY(360deg) scale(1)" }
       ], { duration: 680, easing: "cubic-bezier(.22, 1, .36, 1)" });
     } else {
-      // slow gentle island sway
       btn.animate([
         { transform: "rotate(0deg) translateY(0)" },
         { transform: "rotate(2.5deg) translateY(-4px)", offset: 0.5 },
@@ -243,25 +250,18 @@
     var imgEl = document.getElementById("hero-ojisan-img");
     if (!imgEl || !url) return;
     currentMotionKey = motionKey || currentMotionKey;
-
-    document.querySelectorAll("[data-motion-trigger]").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-motion-trigger") === currentMotionKey);
-    });
-
     if (stuntKind) playOjisanStunt(stuntKind);
 
     if (imgEl.getAttribute("data-cur-src") === url) return;
     var loader = new Image();
     loader.decoding = "async";
-    var apply = function () {
+    loader.onload = function () {
       imgEl.src = url;
       imgEl.setAttribute("data-cur-src", url);
     };
-    loader.onload = apply;
     loader.src = url;
   }
 
-  /* Petal & Emoji Symbol Bursts */
   function burstPetalsAt(x, y, count) {
     if (reduceMotion) return;
     var n = count || 12;
@@ -310,10 +310,11 @@
   }
 
   /* ==========================================================================
-     10 Theatrical Full-Screen Stage FX (Triggered by Q&A Replies & Easter Eggs)
+     Theatrical Stage FX & 3-2-1 Real-Photo Camera Countdown!
      ========================================================================== */
   var gagOverlay = null;
   var gagTimers = [];
+  var selfieBusy = false;
 
   function ensureGagOverlay() {
     if (!gagOverlay) gagOverlay = document.getElementById("fx-overlay");
@@ -323,6 +324,7 @@
   function clearAllGags() {
     gagTimers.forEach(clearTimeout);
     gagTimers = [];
+    selfieBusy = false;
     if (gagOverlay) gagOverlay.innerHTML = "";
     var oji = document.getElementById("hero-ojisan-img");
     if (oji) oji.classList.remove("is-hide", "is-shake");
@@ -337,6 +339,7 @@
       fn();
     }, ms);
     gagTimers.push(id);
+    return id;
   }
 
   function popMiniSay(x, y, msg, ms) {
@@ -351,6 +354,120 @@
     el.style.top = safeY + "px";
     ov.appendChild(el);
     gagLater(function () { if (el.parentNode) el.remove(); }, ms || 1900);
+  }
+
+  /* Clear, unmistakable 3-2-1 Camera Framing -> Shutter Flash -> Interactive 12-Photo Polaroid! */
+  function triggerRealPhotoSelfie(isManual) {
+    if (selfieBusy) return;
+    var ov = ensureGagOverlay();
+    if (!ov) return;
+
+    // Remove any existing cameo so the stage is clean for the photo moment
+    ov.innerHTML = "";
+    selfieBusy = true;
+
+    speakNext("📸 あっ、記念に沖縄から実写スナップ撮るよー！ カメラ見て〜、3・2・1…", "point", "upbeat");
+
+    var finder = document.createElement("div");
+    finder.className = "fx-cam-countdown";
+    finder.innerHTML =
+      '<span class="cam-finder-label">📷 おじさんが記念撮影を準備中…</span>' +
+      '<strong class="cam-finder-num" id="fx-cam-num">3</strong>';
+    ov.appendChild(finder);
+    if (window.HPAudio) window.HPAudio.playTinySynth("pop");
+
+    gagLater(function () {
+      var numEl = document.getElementById("fx-cam-num");
+      if (numEl) numEl.textContent = "2";
+      if (window.HPAudio) window.HPAudio.playTinySynth("pop");
+    }, 520);
+
+    gagLater(function () {
+      var numEl = document.getElementById("fx-cam-num");
+      if (numEl) numEl.textContent = "1";
+      if (window.HPAudio) window.HPAudio.playTinySynth("upbeat");
+    }, 1040);
+
+    gagLater(function () {
+      if (finder.parentNode) finder.remove();
+
+      // White shutter flash + "はい、ちーず！！"
+      if (window.HPAudio) window.HPAudio.playTinySynth("shutter");
+      var flash = document.createElement("div");
+      flash.className = "fx-cam-flash";
+      ov.appendChild(flash);
+      gagLater(function () { if (flash.parentNode) flash.remove(); }, 380);
+
+      showPolaroidCard(isManual);
+    }, 1560);
+  }
+
+  function showPolaroidCard(stayLonger) {
+    var ov = ensureGagOverlay();
+    if (!ov) { selfieBusy = false; return; }
+
+    var pickObj = nextSelfieItem();
+    var card = document.createElement("div");
+    card.className = "gag-selfie-card is-interactive";
+    var autoDismissId = 0;
+
+    function populateCard(data) {
+      var s = data.item;
+      card.innerHTML =
+        '<div class="selfie-card-top">' +
+          '<span class="selfie-spot-tag">' + s.spot + '</span>' +
+          '<span class="selfie-count-tag">#' + data.no + '/' + data.total + '</span>' +
+          '<button type="button" class="icon-close-btn is-xs selfie-close-x" aria-label="写真を閉じる">×</button>' +
+        '</div>' +
+        '<div class="selfie-img-frame">' +
+          '<span class="selfie-cheese-ribbon">📸 はい、ちーず！！</span>' +
+          '<img src="' + s.src + '" alt="実写ハイビスカスおじさんの沖縄スナップ">' +
+        '</div>' +
+        '<p class="gag-selfie-cap">' + s.cap + '</p>' +
+        '<div class="selfie-card-actions">' +
+          '<button type="button" class="selfie-next-btn">📸 別の写真も見る（全' + data.total + '種）</button>' +
+        '</div>';
+
+      var closeX = card.querySelector(".selfie-close-x");
+      var nextPhotoBtn = card.querySelector(".selfie-next-btn");
+
+      if (closeX) {
+        closeX.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          clearTimeout(autoDismissId);
+          if (card.parentNode) card.remove();
+          selfieBusy = false;
+        });
+      }
+      if (nextPhotoBtn) {
+        nextPhotoBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          clearTimeout(autoDismissId);
+          if (window.HPAudio) window.HPAudio.playTinySynth("shutter");
+          var fl = document.createElement("div");
+          fl.className = "fx-cam-flash";
+          ov.appendChild(fl);
+          setTimeout(function () { if (fl.parentNode) fl.remove(); }, 280);
+          var nextData = nextSelfieItem();
+          populateCard(nextData);
+          speakNext("📸 パシャッ！" + nextData.item.spot.replace("📍 ", "") + "での1枚さー！ " + nextData.item.cap, "laugh", "upbeat");
+          scheduleCardDismiss(8200);
+        });
+      }
+    }
+
+    function scheduleCardDismiss(ms) {
+      clearTimeout(autoDismissId);
+      autoDismissId = gagLater(function () {
+        if (card.parentNode) card.remove();
+        selfieBusy = false;
+      }, ms);
+    }
+
+    populateCard(pickObj);
+    ov.appendChild(card);
+    speakNext("📸 はい、ちーず！！ " + pickObj.item.cap, "kiss", "upbeat");
+    scheduleCardDismiss(stayLonger ? 7800 : 5800);
   }
 
   function runTheatricalFx(kind) {
@@ -499,7 +616,6 @@
       return;
     }
 
-    // Default: hibiscus_shower
     for (var k = 0; k < 3; k++) {
       (function (s) {
         gagLater(function () {
@@ -522,7 +638,7 @@
 
   function pickContextualQuestion() {
     var AT = window.HP_ATTRACTIONS || {};
-    var all = AT.questions || [];
+    var all = (AT.questions || []).filter(function (q) { return q.id !== "qa_oita_memory"; });
     if (!all.length) return null;
 
     var sc = window.HPSkyClock;
@@ -537,7 +653,6 @@
       return true;
     });
 
-    // Prefer matching time/weekday specific questions if not asked recently
     var freshSpecific = eligible.filter(function (q) {
       return q.cond !== "any" && lastQuestionIds.indexOf(q.id) < 0;
     });
@@ -598,7 +713,7 @@
   function scheduleAutoAdvance(ms) {
     clearTimeout(autoTimer);
     autoTimer = setTimeout(function () {
-      if (!document.hidden && !document.body.classList.contains("modal-active") && !document.documentElement.classList.contains("gate-on")) {
+      if (!document.hidden && !selfieBusy && !document.body.classList.contains("modal-active") && !document.documentElement.classList.contains("gate-on")) {
         speakNext();
       } else {
         scheduleAutoAdvance(5500);
@@ -606,7 +721,6 @@
     }, ms);
   }
 
-  /* Trigger Interactive "はい／いいえ" Question Bubble! */
   function askInteractiveQuestion(specificQ) {
     var q = specificQ || pickContextualQuestion();
     if (!q) { speakNext(); return; }
@@ -650,7 +764,6 @@
     applyBubbleContent(ans.reply, ans.tempo || "upbeat", ans.motion || "kachashi", true);
     if (ans.fx) runTheatricalFx(ans.fx);
 
-    // Show a cheerful "💬 もう1問はなす！" follow-up button for seamless chaining!
     var box = document.getElementById("bubble-replies");
     if (box) {
       box.hidden = false;
@@ -665,7 +778,6 @@
     clearReplyUi();
     turnCounter++;
 
-    // Every 4th natural turn, Ojisan proactively asks a fun Yes/No question!
     if (!customLine && turnCounter > 1 && turnCounter % 4 === 0) {
       askInteractiveQuestion();
       return;
@@ -684,13 +796,46 @@
   }
 
   /* ==========================================================================
-     Ambient Gags & Multi-Ojisan Roaming Cameos (Every ~12s on Home Screen!)
+     Consolidated "🌺 おじさんのアクション" Popup Controller
+     ========================================================================== */
+  function closeActionPopup() {
+    var pop = document.getElementById("oji-action-popover");
+    var bd = document.getElementById("oji-action-backdrop");
+    var btn = document.getElementById("oji-action-open-btn");
+    if (pop) pop.hidden = true;
+    if (bd) bd.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleActionPopup() {
+    var pop = document.getElementById("oji-action-popover");
+    var bd = document.getElementById("oji-action-backdrop");
+    var btn = document.getElementById("oji-action-open-btn");
+    if (!pop) return;
+    var willOpen = pop.hidden;
+    pop.hidden = !willOpen;
+    if (bd) bd.hidden = !willOpen;
+    if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    if (willOpen && window.HPAudio) window.HPAudio.playTinySynth("pop");
+  }
+
+  var ACTION_MAP = {
+    sanshin:  { txt: "三線の音色、ちむどんどんするさー♪ 浮かんだ音符もタッチしてみてねー！", motion: "sanshin",  tempo: "upbeat", fx: "sanshin_notes", sfx: "info" },
+    kachashi: { txt: "カチャーシー！ 悩みも一緒に頭の上でくるくるかき回そうねー！",         motion: "kachashi", tempo: "upbeat", fx: "tornado",       sfx: "yubi" },
+    hibiscus: { txt: "はい、きょう頑張っているあなたに満開のハイビスカスをどうぞー！🌺",     motion: "hibiscus", tempo: "slow",   fx: "hibiscus_shower", sfx: "furin" },
+    kiss:     { txt: "九州・沖縄のみなさんへ、特大のにふぇーでーびる（ありがとう）さー💗",   motion: "kiss",     tempo: "upbeat", fx: "heart_kiss",    sfx: "sanshin" },
+    surprise: { txt: "あきさみよー！！ でーじびっくりしたさー！！👀✨",                      motion: "surprise", tempo: "impact", fx: "confetti_gold", sfx: "pon" },
+    trio:     { txt: "いくよー！！ おじさん3人分身・超カチャーシー祭りだー！！🎉🌺",        motion: "step",     tempo: "impact", fx: "kachashi_trio", sfx: "yubi" }
+  };
+
+  /* ==========================================================================
+     Ambient Gags & Multi-Ojisan Roaming Cameos
      ========================================================================== */
   var lastGagIdx = -1;
 
   var GAGS_AND_CAMEOS = [
-    // 0: Parachute Ojisan floating down from the sky on a giant hibiscus!
     function () {
+      if (selfieBusy) return;
       var ov = ensureGagOverlay();
       if (!ov) return;
       var el = document.createElement("button");
@@ -705,14 +850,14 @@
         e.stopPropagation();
         if (window.HPAudio) window.HPAudio.playRyukyuNote(5, true);
         burstSymbolsAt(e.clientX || 140, e.clientY || 180, ["🌺", "🪂", "✨", "🎉"], 14);
-        speakNext("わあっ、空からパラシュート中のおじさんを見つけてタッチしてくれたね！ナイスキャッチさー🌺", "kachashi", "impact");
+        speakNext("わあっ、空からパラシュート中のおじさんをキャッチしてくれたね！にふぇーでーびる🌺", "kachashi", "impact");
         el.remove();
       });
       ov.appendChild(el);
       gagLater(function () { if (el.parentNode) el.remove(); }, 5400);
     },
-    // 1: Upside-down Ojisan peeking from the top edge of the screen!
     function () {
+      if (selfieBusy) return;
       var ov = ensureGagOverlay();
       if (!ov) return;
       var el = document.createElement("button");
@@ -726,14 +871,14 @@
         e.stopPropagation();
         if (window.HPAudio) window.HPAudio.playTinySynth("upbeat");
         burstSymbolsAt(e.clientX || 200, 60, ["👀", "🌺", "😂", "✨"], 12);
-        speakNext("あはは！天井から逆さまに覗いてるのがバレちゃったさー！首に血がのぼる〜😂", "surprise", "impact");
+        speakNext("あはは！上から逆さまに覗いてるのがバレちゃったさー！😂", "surprise", "impact");
         el.remove();
       });
       ov.appendChild(el);
       gagLater(function () { if (el.parentNode) el.remove(); }, 3600);
     },
-    // 2: Side-peek Ojisan blowing a heart kiss from the left edge!
     function () {
+      if (selfieBusy) return;
       var ov = ensureGagOverlay();
       if (!ov) return;
       var el = document.createElement("button");
@@ -746,14 +891,14 @@
         e.stopPropagation();
         if (window.HPAudio) window.HPAudio.playRyukyuNote(4, true);
         burstSymbolsAt(80, window.innerHeight * 0.48, ["💗", "🌺", "✨"], 12);
-        speakNext("左の物陰からこっそり応援ビーム送ってたさー！受け取ってくれてにふぇーでーびる💗", "kiss", "upbeat");
+        speakNext("横からこっそり応援ビーム送ってたさー！受け取ってくれてありがとう💗", "kiss", "upbeat");
         el.remove();
       });
       ov.appendChild(el);
       gagLater(function () { if (el.parentNode) el.remove(); }, 3600);
     },
-    // 3: Surfing Ojisan riding across the Chura-Umi Countdown wave!
     function () {
+      if (selfieBusy) return;
       var cd = document.getElementById("countdown");
       var ov = ensureGagOverlay();
       if (!cd || !ov) return;
@@ -768,8 +913,8 @@
       if (window.HPAudio) window.HPAudio.playTinySynth("splash");
       gagLater(function () { if (el.parentNode) el.remove(); }, 4100);
     },
-    // 4: Rolling Sata Andagi chase across the bottom!
     function () {
+      if (selfieBusy) return;
       var ov = ensureGagOverlay();
       if (!ov) return;
       var el = document.createElement("div");
@@ -781,8 +926,8 @@
       ov.appendChild(el);
       gagLater(function () { if (el.parentNode) el.remove(); }, 4200);
     },
-    // 5: Seconds poke
     function () {
+      if (selfieBusy) return;
       var sec = document.querySelector('[data-count-unit="seconds"]');
       if (!sec) return;
       var r = sec.getBoundingClientRect();
@@ -793,13 +938,13 @@
       popMiniSay(r.left + r.width / 2, r.top - 4, "👉 あわわ！秒が元気に進んでるさー！", 2000);
       swapOjisanImage(resolveMotionUrl("surprise", 1, true), "surprise", "impact");
     },
-    // 6: Humming musical notes with tappable Ryukyu notes
     function () {
+      if (selfieBusy) return;
       swapOjisanImage(resolveMotionUrl("sanshin", 1, true), "sanshin", "upbeat");
       runTheatricalFx("sanshin_notes");
     },
-    // 7: Sneeze hibiscus petals
     function () {
+      if (selfieBusy) return;
       var oji = document.getElementById("hero-ojisan-img");
       if (!oji) return;
       var r = oji.getBoundingClientRect();
@@ -812,17 +957,9 @@
         gagLater(function () { oji.classList.remove("is-shake"); }, 500);
       }, 850);
     },
-    // 8: Polaroid Selfie!
+    // 8: Well-telegraphed 3-2-1 Real-Photo Okinawa Snapshot!
     function () {
-      var ov = ensureGagOverlay();
-      if (!ov) return;
-      if (window.HPAudio) window.HPAudio.playTinySynth("shutter");
-      var card = document.createElement("div");
-      card.className = "gag-selfie-card";
-      var src = SELFIES[Math.floor(Math.random() * SELFIES.length)];
-      card.innerHTML = '<img src="' + src + '" alt=""><p class="gag-selfie-cap">はい、ちーず！沖縄で待ってるさー📸</p>';
-      ov.appendChild(card);
-      gagLater(function () { if (card.parentNode) card.remove(); }, 2900);
+      triggerRealPhotoSelfie(false);
     }
   ];
 
@@ -834,28 +971,26 @@
     } catch (e) {}
 
     if (forcedGag !== null) {
-      setTimeout(function () { GAGS_AND_CAMEOS[forcedGag](); }, 1800);
+      setTimeout(function () { GAGS_AND_CAMEOS[forcedGag](); }, 1500);
       return;
     }
 
-    // First playful cameo appears quickly after 9s so visitors immediately feel the living world!
     setTimeout(function () {
       if (!document.hidden && !reduceMotion && !document.body.classList.contains("modal-active") && !document.documentElement.classList.contains("gate-on")) {
         GAGS_AND_CAMEOS[0]();
         lastGagIdx = 0;
       }
-    }, 9000);
+    }, 10500);
 
     setInterval(function () {
-      if (document.hidden || reduceMotion || document.body.classList.contains("modal-active") || document.documentElement.classList.contains("gate-on")) return;
+      if (document.hidden || reduceMotion || selfieBusy || document.body.classList.contains("modal-active") || document.documentElement.classList.contains("gate-on")) return;
       var idx = Math.floor(Math.random() * GAGS_AND_CAMEOS.length);
       if (idx === lastGagIdx) idx = (idx + 1) % GAGS_AND_CAMEOS.length;
       lastGagIdx = idx;
       GAGS_AND_CAMEOS[idx]();
-    }, 13500);
+    }, 15500);
   }
 
-  /* Bottom Runner Sayings & Interactive Beach Friends */
   var RUNNER_LINES = [
     "沖縄まで、ひとっ走り！",
     "かき回せ、悩みなんて！",
@@ -873,7 +1008,7 @@
       syms: ["🌺", "🌸", "✨", "💛"]
     },
     sanshin: {
-      line: "おおっ、砂浜のミニ三線を鳴らしてくれたね！ もっと弾きたい時は『遊び場』のタッチ三線も開いてみてねー🎸♪",
+      line: "おおっ、砂浜のミニ三線を鳴らしてくれたね！『おじさんのアクション』からタッチ三線でも遊べるよー🎸♪",
       motion: "sanshin",
       tempo: "upbeat",
       syms: ["♪", "♫", "🎸", "🌺"],
@@ -905,7 +1040,6 @@
 
     speakNext();
 
-    // Bubble tap: advance line (ignoring clicks inside reply buttons)
     var bubble = document.getElementById("hero-bubble");
     if (bubble) {
       bubble.addEventListener("click", function (e) {
@@ -923,8 +1057,50 @@
       });
     }
 
-    // Delegated clicks for "はい／いいえ" Q&A reply pills and "💬 質問して" button
+    // Consolidated Action Popup Open/Close + Action Items
+    var actOpenBtn = document.getElementById("oji-action-open-btn");
+    var actCloseBtn = document.getElementById("oji-action-close-btn");
+    var actBackdrop = document.getElementById("oji-action-backdrop");
+    if (actOpenBtn) actOpenBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleActionPopup(); });
+    if (actCloseBtn) actCloseBtn.addEventListener("click", function (e) { e.stopPropagation(); closeActionPopup(); });
+    if (actBackdrop) actBackdrop.addEventListener("click", closeActionPopup);
+
     document.addEventListener("click", function (e) {
+      // Close action popup if user clicks outside
+      var pop = document.getElementById("oji-action-popover");
+      if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== actOpenBtn && (!actOpenBtn || !actOpenBtn.contains(e.target))) {
+        closeActionPopup();
+      }
+
+      // Action selected inside "おじさんのアクション" popup
+      var actBtn = e.target.closest && e.target.closest("[data-oji-act]");
+      if (actBtn) {
+        e.stopPropagation();
+        var actKey = actBtn.getAttribute("data-oji-act");
+        closeActionPopup();
+
+        if (actKey === "photo") {
+          triggerRealPhotoSelfie(true);
+          return;
+        }
+        if (actKey === "question") {
+          askInteractiveQuestion();
+          return;
+        }
+        var actInfo = ACTION_MAP[actKey];
+        if (actInfo) {
+          lockedMotionUntil = Date.now() + 8000;
+          if (window.HPAudio && actInfo.sfx) window.HPAudio.playTransSfx(actInfo.sfx);
+          speakNext(actInfo.txt, actInfo.motion, actInfo.tempo);
+          if (actInfo.fx) runTheatricalFx(actInfo.fx);
+        }
+        return;
+      }
+
+      if (e.target.closest && e.target.closest("[data-open-playground]")) {
+        closeActionPopup();
+      }
+
       var choiceBtn = e.target.closest && e.target.closest("[data-qa-choice]");
       if (choiceBtn) {
         e.stopPropagation();
@@ -933,12 +1109,6 @@
       }
       var moreBtn = e.target.closest && e.target.closest("[data-qa-more]");
       if (moreBtn) {
-        e.stopPropagation();
-        askInteractiveQuestion();
-        return;
-      }
-      var askBtn = e.target.closest && e.target.closest("#ask-ojisan-btn");
-      if (askBtn) {
         e.stopPropagation();
         askInteractiveQuestion();
         return;
@@ -959,6 +1129,13 @@
         var fr = friendBtn.getBoundingClientRect();
         burstSymbolsAt(fr.left + fr.width / 2, fr.top, info.syms, 12);
         speakNext(info.line, info.motion, info.tempo);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      var pop = document.getElementById("oji-action-popover");
+      if (e.key === "Escape" && pop && !pop.hidden) {
+        closeActionPopup();
       }
     });
 
@@ -990,64 +1167,16 @@
       });
     }
 
-    // Motion chips under Ojisan
-    var MOTION_REACTIONS = {
-      sanshin:  { txt: "三線の音色、ちむどんどんするさー♪ テレレレッテンテン〜！", tempo: "upbeat", fx: "sanshin_notes" },
-      kachashi: { txt: "カチャーシー！ 悩みも一緒に頭の上でくるくるかき回そうねー！", tempo: "upbeat", fx: "tornado" },
-      hibiscus: { txt: "はい、きょう頑張っているあなたに満開のハイビスカスをどうぞー！🌺", tempo: "slow", fx: "hibiscus_shower" },
-      kiss:     { txt: "九州・沖縄のみなさんへ、特大のにふぇーでーびる（ありがとう）さー💗", tempo: "upbeat", fx: "heart_kiss" }
-    };
-    document.querySelectorAll("[data-motion-trigger]").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var key = btn.getAttribute("data-motion-trigger");
-        var react = MOTION_REACTIONS[key] || { txt: "なんくるないさー！", tempo: "upbeat" };
-        lockedMotionUntil = Date.now() + 7500;
-        if (window.HPAudio) {
-          if (key === "sanshin") window.HPAudio.playTransSfx("info");
-          else window.HPAudio.playTinySynth("upbeat");
-        }
-        var r = btn.getBoundingClientRect();
-        burstPetalsAt(r.left + r.width / 2, r.top, 10);
-        speakNext(react.txt, key, react.tempo);
-        if (react.fx) runTheatricalFx(react.fx);
-      });
-    });
-
-    // React dynamically when visitor travels across Time-of-Day / Month / Weekday!
     document.addEventListener("hp:worldchange", function (e) {
       heroQueue = buildLinesForChapter("hero");
       heroIdx = 0;
       var d = (e && e.detail) || {};
-      var msg = "";
-      var mKey = "pointUp";
-      var tKey = "upbeat";
-
-      if (d.mInfo && d.mInfo.note && d.tod) {
-        if (d.month === 12) {
-          msg = "🎄 " + d.mInfo.note + "（" + (d.wInfo ? d.wInfo.badge : "") + "）";
-          mKey = "hibiscus";
-        } else if (d.month === 11) {
-          msg = "🎉 " + d.mInfo.note;
-          mKey = "kachashi";
-          runTheatricalFx("confetti_gold");
-        } else if (d.tod === "night" || d.tod === "midnight") {
-          msg = "🌙 " + d.tInfo.label + "へようこそ！ " + d.mInfo.note;
-          mKey = "laugh";
-          tKey = "slow";
-        } else if (d.tod === "evening") {
-          msg = "🌇 茜色の夕焼けとシャツの色、どっちが赤いかな？ " + (d.wInfo ? d.wInfo.tip : "");
-          mKey = "sweat";
-          tKey = "slow";
-        } else if (d.tod === "dawn") {
-          msg = "🌅 早朝の沖縄は海風がひんやり気持ちいいさー！ " + d.mInfo.note;
-          mKey = "hibiscus";
-          tKey = "slow";
-        } else {
-          msg = "☀️ " + d.mInfo.note + " " + (d.wInfo ? d.wInfo.tip : "");
-          mKey = d.weekday === 5 ? "kachashi" : "pointUp";
-        }
-        speakNext(msg, mKey, tKey);
+      if (d.tod === "night") {
+        speakNext("🌙 17時を過ぎて、沖縄の空にお月さまと星が顔を出したさー！きょうも一日おつかれさま！", "laugh", "slow");
+      } else if (d.tod === "evening") {
+        speakNext("🌇 15時を過ぎて、沖縄の空がきれいな夕焼け色に染まってきたさー！", "sweat", "slow");
+      } else {
+        speakNext("☀️ 朝の光でハイビスカスも満開！きょうも一日ちばりよー！", "kachashi", "upbeat");
       }
     });
 
@@ -1079,6 +1208,7 @@
     burstPetalsAt: burstPetalsAt,
     burstSymbolsAt: burstSymbolsAt,
     runTheatricalFx: runTheatricalFx,
+    triggerRealPhotoSelfie: triggerRealPhotoSelfie,
     askInteractiveQuestion: askInteractiveQuestion,
     clearAllGags: clearAllGags,
     speakNext: speakNext

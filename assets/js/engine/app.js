@@ -627,14 +627,13 @@
     var latest = eps[0];
     if (latest) {
       document.querySelectorAll("[data-latest-ep-sub]").forEach(function (el) {
-        el.textContent = (latest.label || "") + "「" + (latest.title || "") + "」＆誕生ムービー";
+        el.textContent = (latest.label || "") + "「" + (latest.title || "") + "」";
       });
     }
 
-    // URL Hash deep-linking (#sea, #origin, #info, #garden, #quiz)
+    // URL Hash deep-linking (#sea, #info, #garden, #quiz)
     var h = location.hash.replace("#", "");
-    if (h === "origin") openPane("sea", null, "000");
-    else if (["sea", "info", "garden", "quiz"].indexOf(h) >= 0) openPane(h);
+    if (["sea", "info", "garden", "quiz"].indexOf(h) >= 0) openPane(h);
   }
 
   window.HPApp = {

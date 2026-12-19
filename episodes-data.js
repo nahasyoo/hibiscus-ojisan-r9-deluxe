@@ -1,33 +1,12 @@
 /* 毎月のお届け一覧。新しい回（女性委員の動画など）を足すときは、episodes の配列に1件追加するだけで
-   トップの最新表示・お届け一覧・シアターがすべて自動で更新されます。 */
+   トップの最新表示・「今月のお届け」プレイヤー・「過去の動画一覧」がすべて自動で更新されます。 */
 window.HP_EPISODES = {
   episodes: [
-    {
-      id: "000",
-      label: "特別編",
-      badge: "原点ムービー",
-      month: "大分大会 上映作品",
-      title: "『ハイビスカスおじさん』誕生編",
-      lead: "令和8年度 大分県大会の余興で上映し「来年はハイビスカスおじさんに会いに行く！」と大反響を呼んだ誕生ストーリー＆テーマ曲MV全編（約5分10秒・音声あり）。",
-      href: "episodes/000/index.html",
-      poster: "episodes/000/media/poster_origin.webp",
-      video: "episodes/000/media/origin_story.mp4",
-      videoDuration: "約5分10秒",
-      hasAudio: true,
-      published: true,
-      storyNote: "国際通りで悩みを抱えていたひとりの男。その胸に一輪のハイビスカスの花びらが宿った瞬間、全身に満開の花が咲き誇る——。沖縄県農業委員会女性協議会が九州・沖縄の仲間へ贈るプロローグ映像です。",
-      chapters: [
-        { time: 0,   label: "0:00 国際通りの憂鬱" },
-        { time: 125, label: "2:05 奇跡のハイビスカス開花！" },
-        { time: 158, label: "2:38 テーマ曲＆41市町村の旅" },
-        { time: 295, label: "4:55 NEXT STAGE OKINAWA 2027" }
-      ]
-    },
     {
       id: "001",
       label: "第1回",
       badge: "NEW",
-      month: "",
+      month: "12月号",
       title: "41市町村の風景",
       lead: "全編（約2分41秒・テーマ曲入り）と、北部・中部・南部・宮古・八重山 5つの圏域マップ＆抜粋映像。",
       href: "episodes/001/index.html",
@@ -79,7 +58,7 @@ window.HP_EPISODES = {
           duration: "約7秒",
           thumb: "episodes/001/media/district_miyako_nl.jpg",
           munis: ["宮古島市","多良間村"],
-          src: "episodes/001/media/district_miyako_nl.mp4"
+          src: "episodes/001/media/district_miyako_nl.jpg".replace(".jpg", ".mp4")
         },
         {
           id: "yaeyama",

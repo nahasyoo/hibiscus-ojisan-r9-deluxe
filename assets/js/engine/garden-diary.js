@@ -1,10 +1,20 @@
 /* ==========================================================================
-   12-Month Hibiscus Garden (Kouri Flower Field) & 3D Picture Diary ("絵日記")
+   12-Month Hibiscus Garden & Authentic 3D Multi-Leaf Picture Diary ("絵日記")
+   - Mobile Zero-Scroll First View: Flower Field + Picture Diary Card both fit
+     on screen immediately without scrolling so nobody misses the diary!
+   - Real 3D Stacked-Paper Book Physics: Cloth cover, month dividers, lined
+     notebook pages, paper curl (rotateY/X/Z + skew + curved highlight & shadow),
+     live finger-tracking flick/swipe AND tap/button page turning!
    ========================================================================== */
 (function () {
   "use strict";
 
   var BASE = window.__HP_BASE || "";
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  var reduceMotion = false;
+  try {
+    reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {}
 
   var MONTHS_PLAN = [
     { y: 2026, m: 12, label: "12月", say: "1輪目！ 沖縄から九州のみなさんへ種まきスタートさー🌺" },
@@ -38,6 +48,9 @@
     party:    [BASE + "assets/img/emoji/emo_party.webp",    "クラッカーでお祝い！"]
   };
 
+  var COVER_OJI = BASE + "assets/img/quiz/oji_q09_perfect.webp";
+  var LAST_OJI = BASE + "assets/img/quiz/oji_q10_cheer.webp";
+
   function hibiscusSvg(bloomed) {
     if (bloomed) {
       return '<svg class="month-svg" viewBox="0 0 100 100" aria-hidden="true"><use href="#hib-symbol"/></svg>';
@@ -45,26 +58,37 @@
     return '<svg class="month-svg" viewBox="0 0 100 100" aria-hidden="true"><use href="#bud-symbol"/></svg>';
   }
 
+  /* ==========================================================================
+     1. Garden Pane (Mobile Zero-Scroll First View: Flowers + Picture Diary!)
+     ========================================================================== */
   function mountGarden(container) {
     if (!container) return;
     var blooms = window.HPSkyClock ? window.HPSkyClock.getBloomCount() : 1;
 
     container.innerHTML =
-      '<p class="sec-kicker">まいつき 古宇利の花畑</p>' +
-      '<h2 class="sec-heading">毎月1輪、咲いていく。</h2>' +
-      '<p class="sec-lead">2026年12月から開催月の2027年11月まで、毎月1輪ずつハイビスカスが咲いていきます（いま <strong style="color:var(--gold-bright);">' + blooms + '輪 / 12輪</strong> 開花中）。花やつぼみを押すと、おじさんがひとこと話すよ！</p>' +
-      '<div class="oji-bubble" style="max-width:520px;margin:0 0 16px;cursor:default;" data-garden-bubble>' +
-        '<span class="bubble-flower-pin" aria-hidden="true">🌺</span>' +
-        '<p class="bubble-text" data-garden-say>「毎月ひとつずつ水やりして、満開の花畑でみんなをお迎えするさー！」</p>' +
+      '<div class="garden-top-bar">' +
+        '<div>' +
+          '<p class="sec-kicker" style="margin-bottom:1px;">まいつき 古宇利の花畑 ＆ 絵日記</p>' +
+          '<h2 class="sec-heading garden-compact-title">毎月1輪、咲いていく。</h2>' +
+        '</div>' +
+        '<button type="button" class="diary-quick-pill" data-open-diary-quick>' +
+          '<span>📖 絵日記を開く</span>' +
+        '</button>' +
+      '</div>' +
+      '<p class="garden-compact-lead">12月〜翌11月まで毎月1輪開花（いま <strong style="color:var(--gold-bright);">' + blooms + ' / 12輪</strong>）。花やつぼみを押すと話すよ！</p>' +
+      '<div class="garden-say-strip" data-garden-bubble>' +
+        '<span class="garden-say-pin" aria-hidden="true">🌺</span>' +
+        '<p class="garden-say-text" data-garden-say>「毎月水やりして、満開の花畑でお迎えするさー！下の絵日記もめくってね📖」</p>' +
       '</div>' +
       '<ol class="garden-months-grid" data-months-grid></ol>' +
       '<button type="button" class="diary-open-card" data-open-diary>' +
-        '<span class="diary-mini-book"><img src="' + BASE + 'assets/img/motions/m03_hibiscus.webp" alt=""></span>' +
-        '<span>' +
+        '<span class="diary-mini-book"><img src="' + BASE + 'assets/img/motions/m03_hibiscus_u.webp" alt=""></span>' +
+        '<span class="diary-open-copy">' +
+          '<span class="diary-open-badge">毎月更新・フリックでめくれる！</span>' +
           '<span class="diary-open-title">📖 ハイビスカスおじさんの絵日記</span>' +
-          '<span class="diary-open-sub">毎月ページが増えていくよ！ タップしてめくってみてね</span>' +
+          '<span class="diary-open-sub">本物のノートみたいに指でめくって読んでね</span>' +
         '</span>' +
-        '<span class="diary-open-cta">開く ▶</span>' +
+        '<span class="diary-open-cta">めくる ▶</span>' +
       '</button>';
 
     var grid = container.querySelector("[data-months-grid]");
@@ -80,7 +104,7 @@
       li.innerHTML =
         hibiscusSvg(isBloomed) +
         '<span class="month-name">' + item.label + '</span>' +
-        '<span class="month-status">' + (isBloomed ? "咲いたよ！" : "つぼみ") + '</span>';
+        '<span class="month-status">' + (isBloomed ? "咲いた！" : "つぼみ") + '</span>';
 
       function onPick(e) {
         if (window.HPAudio) window.HPAudio.playTinySynth("pop");
@@ -90,7 +114,7 @@
         }
         sayEl.textContent = isBloomed
           ? "【" + item.label + "の花】" + item.say
-          : "【" + item.label + "のつぼみ】まだつぼみさー。咲くのを楽しみに待っててね！（" + item.say + "）";
+          : "【" + item.label + "のつぼみ】まだつぼみさー。（" + item.say + "）";
       }
       li.addEventListener("click", onPick);
       li.addEventListener("keydown", function (e) {
@@ -99,198 +123,615 @@
       grid.appendChild(li);
     });
 
-    var openBtn = container.querySelector("[data-open-diary]");
-    if (openBtn) {
-      openBtn.addEventListener("click", function () {
-        openDiaryModal();
+    container.querySelectorAll("[data-open-diary], [data-open-diary-quick]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openDiaryModal(btn);
       });
-    }
+    });
   }
 
-  /* Build accumulated picture diary pages from Dec 2026 through current bloomed month */
-  function buildDiaryPages() {
+  /* ==========================================================================
+     2. Authentic 3D Multi-Leaf Book Engine ("ハイビスカスおじさんの絵日記")
+     ========================================================================== */
+  var pageDescriptors = [];
+  var at = 0;
+  var busy = false;
+  var peeking = false;
+  var peekGen = 0;
+  var peekTimer = 0;
+  var lastOpener = null;
+
+  function buildPageDescriptors() {
     var blooms = window.HPSkyClock ? window.HPSkyClock.getBloomCount() : 1;
     var album = window.__ALBUM40 || {};
-    var pages = [];
+    var list = [];
 
+    var firstPlan = MONTHS_PLAN[0];
+    var lastPlan = MONTHS_PLAN[Math.max(0, blooms - 1)];
+    var spanText = blooms > 1
+      ? (firstPlan.y + "年" + firstPlan.label + " 〜 " + lastPlan.y + "年" + lastPlan.label)
+      : (firstPlan.y + "年 " + firstPlan.label);
+    var latestAlbum = album[String(lastPlan.m)] || {};
+    var coverWord = (latestAlbum.garden && latestAlbum.garden.word) || lastPlan.say;
+
+    // Page 0: Cloth-bound Hardcover ("表紙")
+    list.push({
+      kind: "cover",
+      pillKey: "cover",
+      pillLabel: "表紙",
+      countLabel: "表紙",
+      spanText: spanText,
+      word: coverWord
+    });
+
+    // Count diary entries so each entry shows "1 / N"
+    var rawEntries = [];
     for (var i = 0; i < blooms; i++) {
       var plan = MONTHS_PLAN[i];
       var mData = album[String(plan.m)] || {};
-      // Gather rich entries from garden + sea + info for that month
-      var sections = ["garden", "sea", "fukugi"];
-      sections.forEach(function (secKey, sIdx) {
+      var mEntries = [];
+      ["garden", "sea", "fukugi"].forEach(function (secKey, sIdx) {
         var sec = mData[secKey];
         if (!sec || !sec.items || !sec.items.length) return;
-        var word = sec.word || plan.say;
-        // Pick 2 best visual items per section so each month has crisp, varied pages
-        sec.items.slice(0, sIdx === 0 ? 3 : 1).forEach(function (it) {
+        sec.items.slice(0, sIdx === 0 ? 3 : 1).forEach(function (it, itemIdx) {
           var media = null;
           if (it.t === "photo") {
-            media = { type: "photo", src: BASE + it.src, alt: it.alt || "", cap: it.cap || "" };
+            media = { type: "photo", src: BASE + it.src, alt: it.alt || "" };
           } else if (it.t === "video") {
-            media = { type: "video", src: BASE + it.src, cap: it.cap || "" };
+            media = { type: "video", src: BASE + it.src };
           } else if (it.t === "oji") {
-            media = { type: "art", src: OJI_ART_MAP[it.img] || (BASE + "assets/img/motions/m02_kachashi.webp"), cap: it.cap || "" };
+            media = { type: "art", src: OJI_ART_MAP[it.img] || (BASE + "assets/img/motions/m02_kachashi.webp") };
           } else if (it.t === "emo") {
             var em = EMO_MAP[it.k] || EMO_MAP.hibiscus;
-            media = { type: "art", src: em[0], cap: it.cap || em[1] };
+            media = { type: "art", src: em[0], fallbackCap: em[1] };
           }
           if (media) {
-            pages.push({
-              monthNum: plan.m,
-              monthLabel: plan.y + "年 " + plan.label,
-              word: word,
+            var dayNum = it.day || Math.min(28, 3 + mEntries.length * 5);
+            var wdName = WD[new Date(plan.y, plan.m - 1, dayNum).getDay()];
+            mEntries.push({
+              y: plan.y,
+              m: plan.m,
+              day: dayNum,
+              wd: wdName,
+              wx: it.wx || (mEntries.length % 2 === 0 ? "☀ ぽかぽか沖縄晴れ" : "🌺 南風そよそよ"),
+              cap: it.cap || (media.fallbackCap || sec.word || plan.say),
               media: media
             });
           }
         });
       });
+      rawEntries.push({
+        plan: plan,
+        word: (mData.garden && mData.garden.word) || plan.say,
+        entries: mEntries
+      });
     }
 
-    // Closing page (matches the beloved original picture diary ending!)
-    pages.push({
-      monthNum: 0,
-      monthLabel: "おわり",
-      isClosing: true,
-      word: "また、絵日記も更新するさー！ 来月もたのしみにしててね〜",
-      media: { type: "art", src: BASE + "assets/img/quiz/oji_q10_cheer.webp", cap: "ちばりよー！沖縄で待ってるさー！" }
+    var totalDiaryEntries = rawEntries.reduce(function (acc, g) { return acc + g.entries.length; }, 0);
+    var runningNo = 0;
+
+    rawEntries.forEach(function (group) {
+      // Month Divider Leaf ("○月 中扉")
+      list.push({
+        kind: "month",
+        pillKey: "m-" + group.plan.m,
+        pillLabel: group.plan.m + "月",
+        countLabel: group.plan.m + "月 とびら",
+        y: group.plan.y,
+        m: group.plan.m,
+        word: group.word
+      });
+
+      group.entries.forEach(function (ent) {
+        runningNo++;
+        list.push({
+          kind: "diary",
+          pillKey: "m-" + group.plan.m,
+          pillLabel: group.plan.m + "月",
+          countLabel: runningNo + " / " + totalDiaryEntries + " ページ",
+          entryNo: runningNo,
+          totalEntries: totalDiaryEntries,
+          ent: ent
+        });
+      });
     });
 
-    return pages;
+    // Final Leaf ("おわり")
+    list.push({
+      kind: "last",
+      pillKey: "end",
+      pillLabel: "おわり",
+      countLabel: "おわり"
+    });
+
+    return list;
   }
 
-  var diaryPages = [];
-  var diaryIdx = 0;
+  function fillPageFront(frontEl, desc) {
+    if (desc.kind === "cover") {
+      frontEl.classList.add("is-cover");
+      frontEl.innerHTML =
+        '<div class="ac-label">' +
+          '<span class="ac-t">ハイビスカスおじさんの<b>絵日記</b></span>' +
+          '<span class="ac-m">' + desc.spanText + '</span>' +
+        '</div>' +
+        '<img class="ac-oji" src="' + COVER_OJI + '" alt="笑顔のハイビスカスおじさん" decoding="async">' +
+        '<p class="ac-w">「' + desc.word + '」</p>' +
+        '<span class="ac-turn-cue">👈 左へフリックして表紙をめくる</span>';
+      return;
+    }
 
-  function openDiaryModal() {
+    if (desc.kind === "month") {
+      frontEl.classList.add("is-month");
+      frontEl.innerHTML =
+        '<span class="am-y">' + desc.y + '年</span>' +
+        '<span class="am-m"><b>' + desc.m + '</b>月</span>' +
+        '<p class="am-w">「' + desc.word + '」</p>' +
+        '<img class="am-f" src="' + BASE + 'assets/img/emoji/emo_hibiscus.webp" alt="" width="64" height="64">';
+      return;
+    }
+
+    if (desc.kind === "diary") {
+      var e = desc.ent;
+      frontEl.classList.add("is-diary");
+      var mediaHtml = e.media.type === "video"
+        ? '<video class="ap-media" data-src="' + e.media.src + '" muted loop playsinline preload="none"></video>'
+        : '<img class="ap-media ' + (e.media.type === "photo" ? "is-photo" : "is-art") + '" src="' + e.media.src + '" alt="' + (e.media.alt || "") + '" decoding="async">';
+      frontEl.innerHTML =
+        '<p class="ap-date"><b>' + e.m + '月' + e.day + '日</b>（' + e.wd + '）<span class="ap-wx">てんき：' + e.wx + '</span></p>' +
+        '<figure class="ap-fig">' + mediaHtml + '</figure>' +
+        '<p class="ap-text">' + e.cap + '</p>' +
+        '<span class="ap-no">' + desc.entryNo + ' / ' + desc.totalEntries + '</span>';
+      return;
+    }
+
+    // Closing page
+    frontEl.classList.add("is-last");
+    frontEl.innerHTML =
+      '<div class="al-bub">また、絵日記も更新するさー！<br>来月もたのしみにしててね〜🌺</div>' +
+      '<img class="al-oji" src="' + LAST_OJI + '" alt="手を振るハイビスカスおじさん" decoding="async">';
+  }
+
+  function getBookEl() {
+    return document.getElementById("diary-book");
+  }
+
+  function getLeaves() {
+    var bk = getBookEl();
+    return bk ? bk.querySelectorAll(".av-leaf") : [];
+  }
+
+  function leafAt(i) {
+    return getLeaves()[i] || null;
+  }
+
+  /* 3D Paper Curl Physics:
+     a = 0 (resting right) -> -180 (turned left).
+     Drives rotateY (--a), corner lift rotateX/Z (--rx, --rz), paper flex skew (--b),
+     curved sheen/crease gradient (--g), and cast shadow on page below (--cast)! */
+  function setLeafAngle(lf, a) {
+    if (!lf) return;
+    var clamped = Math.max(-180, Math.min(0, Number(a) || 0));
+    lf.style.setProperty("--a", clamped.toFixed(1));
+    // Swap front/back right at -90deg so WebKit & Chromium never show backface bleed!
+    lf.classList.toggle("av-flip", clamped < -90);
+
+    if (reduceMotion) {
+      lf.style.setProperty("--g", "0");
+      lf.style.setProperty("--b", "0");
+      lf.style.setProperty("--s", "1");
+      lf.style.setProperty("--rx", "0");
+      lf.style.setProperty("--rz", "0");
+      return;
+    }
+
+    var q = Math.min(1, Math.max(0, -clamped / 180));
+    var p = Math.sin(q * Math.PI);
+    var lift = Math.sin(Math.min(1, q * 1.6) * Math.PI) * (1 - q);
+
+    lf.style.setProperty("--g", p.toFixed(3));
+    lf.style.setProperty("--b", (-p * 6.2).toFixed(2));
+    lf.style.setProperty("--s", (1 - p * 0.04).toFixed(3));
+    lf.style.setProperty("--rx", (lift * 14).toFixed(2));
+    lf.style.setProperty("--rz", (-lift * 5).toFixed(2));
+
+    var bk = getBookEl();
+    if (bk) bk.style.setProperty("--cast", p.toFixed(3));
+  }
+
+  function cancelPeek() {
+    peeking = false;
+    peekGen++;
+    clearTimeout(peekTimer);
+    peekTimer = 0;
+    if (at === 0) {
+      var lf0 = leafAt(0);
+      if (lf0) setLeafAngle(lf0, 0);
+    }
+  }
+
+  function animateFlip(lf, fromA, toA, durationMs, onDone) {
+    if (!lf) { if (onDone) onDone(); return; }
+    busy = true;
+    lf.style.zIndex = "999";
+    lf.classList.add("is-turning");
+    if (window.HPAudio && Math.abs(toA - fromA) > 45) {
+      window.HPAudio.playTinySynth("pop");
+    }
+
+    var ms = reduceMotion ? 10 : Math.max(140, durationMs || 480);
+    var t0 = performance.now();
+
+    function step(now) {
+      var k = Math.min(1, (now - t0) / ms);
+      var ease = k < 0.5 ? (2 * k * k) : (1 - Math.pow(-2 * k + 2, 2) / 2);
+      setLeafAngle(lf, fromA + (toA - fromA) * ease);
+      if (k < 1) {
+        requestAnimationFrame(step);
+      } else {
+        lf.classList.remove("is-turning");
+        var bk = getBookEl();
+        if (bk) bk.style.setProperty("--cast", "0");
+        busy = false;
+        if (onDone) onDone();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function syncBookState() {
+    var leaves = getLeaves();
+    var n = pageDescriptors.length;
+
+    Array.prototype.forEach.call(leaves, function (lf, i) {
+      var turned = i < at;
+      lf.classList.toggle("is-turned", turned);
+      lf.classList.toggle("is-cur", i === at);
+      setLeafAngle(lf, turned ? -180 : 0);
+      lf.style.zIndex = String(turned ? (i + 1) : (n * 2 - i));
+      lf.setAttribute("aria-hidden", i === at ? "false" : "true");
+
+      Array.prototype.forEach.call(lf.querySelectorAll("video"), function (v) {
+        if (i === at) {
+          if (!v.getAttribute("src")) v.src = v.getAttribute("data-src");
+          var pr = v.play();
+          if (pr && pr.catch) pr.catch(function () {});
+        } else {
+          try { v.pause(); } catch (e) {}
+        }
+      });
+    });
+
+    var bk = getBookEl();
+    if (bk) bk.style.setProperty("--cast", "0");
+
+    var curDesc = pageDescriptors[at] || pageDescriptors[0];
+    var countEl = document.getElementById("diary-page-count");
+    if (countEl && curDesc) countEl.textContent = curDesc.countLabel;
+
+    var prevBtn = document.getElementById("diary-prev-btn");
+    var nextBtn = document.getElementById("diary-next-btn");
+    var hintPrev = document.getElementById("diary-hint-prev");
+    var hintNext = document.getElementById("diary-hint-next");
+    if (prevBtn) prevBtn.disabled = (at <= 0);
+    if (nextBtn) nextBtn.disabled = (at >= n - 1);
+    if (hintPrev) hintPrev.disabled = (at <= 0);
+    if (hintNext) hintNext.disabled = (at >= n - 1);
+
+    // Update top quick-jump pills
+    var pillsBox = document.getElementById("diary-month-pills");
+    if (pillsBox && curDesc) {
+      Array.prototype.forEach.call(pillsBox.querySelectorAll("[data-pill-key]"), function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-pill-key") === curDesc.pillKey);
+      });
+    }
+
+    // Update bottom progress dots
+    var dotsBox = document.getElementById("diary-dots");
+    if (dotsBox) {
+      dotsBox.innerHTML = "";
+      for (var d = 0; d < n; d++) {
+        var dot = document.createElement("i");
+        dot.className = "diary-dot" + (d === at ? " is-on" : "");
+        dotsBox.appendChild(dot);
+      }
+    }
+  }
+
+  function goToPage(targetIdx) {
+    if (busy || targetIdx < 0 || targetIdx >= pageDescriptors.length || targetIdx === at) return;
+    cancelPeek();
+
+    if (Math.abs(targetIdx - at) === 1 && !reduceMotion) {
+      var forward = targetIdx > at;
+      var turningLeaf = leafAt(forward ? at : at - 1);
+      animateFlip(turningLeaf, forward ? 0 : -180, forward ? -180 : 0, 500, function () {
+        at = targetIdx;
+        syncBookState();
+      });
+      return;
+    }
+
+    // Multi-page jump via month pill: still animate the single active transition leaf so it feels like turning a book!
+    var fwJump = targetIdx > at;
+    var jumpLeaf = leafAt(fwJump ? at : targetIdx);
+    animateFlip(jumpLeaf, fwJump ? 0 : -180, fwJump ? -180 : 0, 400, function () {
+      at = targetIdx;
+      syncBookState();
+    });
+  }
+
+  function buildBookDom() {
+    var bk = getBookEl();
+    var pillsBox = document.getElementById("diary-month-pills");
+    if (!bk) return;
+
+    bk.innerHTML = "";
+    pageDescriptors = buildPageDescriptors();
+
+    pageDescriptors.forEach(function (desc, idx) {
+      var leaf = document.createElement("div");
+      leaf.className = "av-leaf";
+      leaf.setAttribute("data-leaf-idx", String(idx));
+      leaf.style.zIndex = String(pageDescriptors.length * 2 - idx);
+
+      var front = document.createElement("div");
+      front.className = "av-page";
+      fillPageFront(front, desc);
+
+      var back = document.createElement("div");
+      back.className = "av-back";
+
+      leaf.appendChild(front);
+      leaf.appendChild(back);
+      bk.appendChild(leaf);
+    });
+
+    var spine = document.createElement("i");
+    spine.className = "av-spine";
+    spine.setAttribute("aria-hidden", "true");
+    bk.appendChild(spine);
+
+    if (pillsBox) {
+      pillsBox.innerHTML = "";
+      var seen = {};
+      pageDescriptors.forEach(function (desc, idx) {
+        if (seen[desc.pillKey]) return;
+        seen[desc.pillKey] = true;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "diary-mpill";
+        b.setAttribute("data-pill-key", desc.pillKey);
+        b.textContent = desc.pillLabel;
+        b.addEventListener("click", function () {
+          goToPage(idx);
+        });
+        pillsBox.appendChild(b);
+      });
+    }
+  }
+
+  function runCoverWelcomePeek() {
+    if (reduceMotion) return;
+    peekTimer = setTimeout(function () {
+      var modal = document.getElementById("diary-modal");
+      if (!modal || modal.hidden || at !== 0 || busy) return;
+      var lf0 = leafAt(0);
+      if (!lf0) return;
+      var myGen = ++peekGen;
+      peeking = true;
+
+      function softCurl(fromA, toA, ms, nextFn) {
+        var t0 = performance.now();
+        function frame(now) {
+          if (!peeking || myGen !== peekGen) return;
+          var k = Math.min(1, (now - t0) / ms);
+          var e = Math.sin(k * Math.PI * 0.5);
+          setLeafAngle(lf0, fromA + (toA - fromA) * e);
+          if (k < 1) requestAnimationFrame(frame);
+          else if (nextFn) nextFn();
+        }
+        requestAnimationFrame(frame);
+      }
+
+      softCurl(0, -28, 420, function () {
+        softCurl(-28, 0, 380, function () {
+          if (peeking && myGen === peekGen) {
+            peeking = false;
+            syncBookState();
+          }
+        });
+      });
+    }, 340);
+  }
+
+  function openDiaryModal(opener) {
     var modal = document.getElementById("diary-modal");
     if (!modal) return;
+    lastOpener = opener || null;
     if (window.HPAudio) window.HPAudio.playTransSfx("garden");
-    diaryPages = buildDiaryPages();
-    diaryIdx = 0;
+
+    buildBookDom();
+    at = 0;
     modal.hidden = false;
-    renderDiaryPage(false);
+    document.body.classList.add("modal-active", "lock-scroll");
+    syncBookState();
+    runCoverWelcomePeek();
   }
 
   function closeDiaryModal() {
     var modal = document.getElementById("diary-modal");
     if (!modal || modal.hidden) return;
+    cancelPeek();
     modal.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (e) {} });
     modal.hidden = true;
-  }
 
-  function renderDiaryPage(animateFlip) {
-    var modal = document.getElementById("diary-modal");
-    if (!modal) return;
-    var pg = diaryPages[diaryIdx] || diaryPages[0];
-    if (!pg) return;
-
-    var book = document.getElementById("diary-notebook");
-    var pillsBox = document.getElementById("diary-month-pills");
-    var dateEl = document.getElementById("diary-page-date");
-    var countEl = document.getElementById("diary-page-count");
-    var mediaEl = document.getElementById("diary-media-frame");
-    var wordEl = document.getElementById("diary-caption-word");
-    var subEl = document.getElementById("diary-caption-sub");
-    var prevBtn = document.getElementById("diary-prev-btn");
-    var nextBtn = document.getElementById("diary-next-btn");
-
-    // Month quick pills
-    if (pillsBox) {
-      pillsBox.innerHTML = "";
-      var seenMonths = {};
-      diaryPages.forEach(function (p, idx) {
-        var key = p.isClosing ? "end" : String(p.monthNum);
-        if (seenMonths[key]) return;
-        seenMonths[key] = true;
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "diary-mpill" + ((pg.isClosing ? key === "end" : pg.monthNum === p.monthNum) ? " is-active" : "");
-        b.textContent = p.isClosing ? "おわり" : (p.monthNum + "月");
-        b.addEventListener("click", function () {
-          diaryIdx = idx;
-          renderDiaryPage(true);
-        });
-        pillsBox.appendChild(b);
-      });
+    // Keep modal-active if parent #pane-modal is still open underneath
+    var paneModal = document.getElementById("pane-modal");
+    if (!paneModal || paneModal.hidden) {
+      document.body.classList.remove("modal-active", "lock-scroll");
     }
-
-    if (animateFlip && book) {
-      book.classList.remove("is-flipping");
-      void book.offsetWidth;
-      book.classList.add("is-flipping");
-      if (window.HPAudio) window.HPAudio.playTinySynth("pop");
+    if (lastOpener && lastOpener.focus) {
+      try { lastOpener.focus({ preventScroll: true }); } catch (e) {}
     }
-
-    if (dateEl) dateEl.textContent = "🌺 " + pg.monthLabel;
-    if (countEl) countEl.textContent = (diaryIdx + 1) + " / " + diaryPages.length + " ページ";
-
-    if (mediaEl) {
-      mediaEl.innerHTML = "";
-      if (pg.media.type === "video") {
-        var v = document.createElement("video");
-        v.src = pg.media.src;
-        v.muted = true;
-        v.loop = true;
-        v.autoplay = true;
-        v.playsInline = true;
-        mediaEl.appendChild(v);
-        var vp = v.play();
-        if (vp && vp.catch) vp.catch(function () {});
-      } else {
-        var im = document.createElement("img");
-        im.className = pg.media.type === "photo" ? "is-photo" : "is-art";
-        im.src = pg.media.src;
-        im.alt = pg.media.alt || "";
-        mediaEl.appendChild(im);
-      }
-    }
-
-    if (wordEl) wordEl.textContent = pg.word || "";
-    if (subEl) subEl.textContent = (pg.media && pg.media.cap) || "";
-    if (prevBtn) prevBtn.disabled = diaryIdx <= 0;
-    if (nextBtn) nextBtn.disabled = diaryIdx >= diaryPages.length - 1;
   }
 
   function initDiaryBindings() {
     var modal = document.getElementById("diary-modal");
-    if (!modal) return;
+    var stage = document.getElementById("diary-book-stage");
+    if (!modal || !stage) return;
 
     var closeBtn = document.getElementById("diary-close-btn");
     var prevBtn = document.getElementById("diary-prev-btn");
     var nextBtn = document.getElementById("diary-next-btn");
-    var book = document.getElementById("diary-notebook");
+    var hintPrev = document.getElementById("diary-hint-prev");
+    var hintNext = document.getElementById("diary-hint-next");
 
     if (closeBtn) closeBtn.addEventListener("click", closeDiaryModal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal) closeDiaryModal();
     });
 
-    if (prevBtn) prevBtn.addEventListener("click", function () {
-      if (diaryIdx > 0) { diaryIdx--; renderDiaryPage(true); }
+    if (prevBtn) prevBtn.addEventListener("click", function () { goToPage(at - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { goToPage(at + 1); });
+    if (hintPrev) hintPrev.addEventListener("click", function () { goToPage(at - 1); });
+    if (hintNext) hintNext.addEventListener("click", function () { goToPage(at + 1); });
+
+    /* Live Finger-Tracking Drag / Flick + Click-to-Turn on 3D Book Stage!
+       Supports both PointerEvents (mouse/touch/pen) and TouchEvents (iOS/Android/LINE) cleanly. */
+    var startX = null;
+    var startY = 0;
+    var startTime = 0;
+    var dragState = null;
+    var dragRaf = 0;
+    var pendingAngle = 0;
+    var activeChannel = ""; // "pointer" or "touch"
+
+    function beginGesture(x, y, channel) {
+      if (busy) return;
+      if (activeChannel && activeChannel !== channel) return;
+      cancelPeek();
+      activeChannel = channel;
+      startX = x;
+      startY = y;
+      startTime = Date.now();
+      dragState = null;
+    }
+
+    function moveGesture(x, y, rawEv, channel) {
+      if (startX === null || busy || activeChannel !== channel) return;
+      var dx = x - startX;
+      var dy = y - startY;
+
+      if (!dragState) {
+        if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+        var forward = dx < 0;
+        if (forward ? (at >= pageDescriptors.length - 1) : (at <= 0)) {
+          startX = null;
+          activeChannel = "";
+          return;
+        }
+        var targetLeaf = leafAt(forward ? at : at - 1);
+        if (!targetLeaf) return;
+        dragState = {
+          forward: forward,
+          leaf: targetLeaf,
+          angle: forward ? 0 : -180
+        };
+        targetLeaf.style.zIndex = "999";
+        targetLeaf.classList.add("is-turning");
+        if (rawEv && rawEv.pointerId != null && stage.setPointerCapture) {
+          try { stage.setPointerCapture(rawEv.pointerId); } catch (err) {}
+        }
+      }
+
+      if (dragState) {
+        if (rawEv && rawEv.cancelable) rawEv.preventDefault();
+        var bk = getBookEl();
+        var w = (bk && bk.getBoundingClientRect().width) || 280;
+        var ratio = Math.max(0, Math.min(1, Math.abs(dx) / (w * 0.92)));
+        dragState.angle = dragState.forward ? (-180 * ratio) : (-180 + 180 * ratio);
+        pendingAngle = dragState.angle;
+        if (!dragRaf) {
+          dragRaf = requestAnimationFrame(function () {
+            dragRaf = 0;
+            if (dragState) setLeafAngle(dragState.leaf, pendingAngle);
+          });
+        }
+      }
+    }
+
+    function finishGesture(x, y, canceled, channel) {
+      if (activeChannel !== channel) return;
+      if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; }
+      if (startX === null) { activeChannel = ""; return; }
+
+      var dx = (typeof x === "number") ? (x - startX) : 0;
+      var dy = (typeof y === "number") ? (y - startY) : 0;
+      var elapsed = Date.now() - startTime;
+      startX = null;
+      activeChannel = "";
+
+      if (dragState) {
+        var d = dragState;
+        dragState = null;
+        var progress = d.forward ? (-d.angle / 180) : ((180 + d.angle) / 180);
+        var isQuickFlick = (elapsed < 340 && progress > 0.07);
+        var shouldComplete = !canceled && (progress > 0.28 || isQuickFlick);
+        var destAngle = shouldComplete ? (d.forward ? -180 : 0) : (d.forward ? 0 : -180);
+        var remMs = Math.round(380 * (shouldComplete ? (1 - progress) : progress) + 140);
+
+        animateFlip(d.leaf, d.angle, destAngle, remMs, function () {
+          if (shouldComplete) at += (d.forward ? 1 : -1);
+          syncBookState();
+        });
+        return;
+      }
+
+      // Tap / Click on page without dragging: right 68% turns forward, left 32% turns back!
+      if (!canceled && Math.abs(dx) < 9 && Math.abs(dy) < 9 && elapsed < 520 && typeof x === "number") {
+        var bk = getBookEl();
+        if (bk) {
+          var r = bk.getBoundingClientRect();
+          if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+            goToPage(at + (x < r.left + r.width * 0.32 ? -1 : 1));
+          }
+        }
+      }
+    }
+
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") return; // let touch handlers handle touch with non-passive touchmove
+      beginGesture(e.clientX, e.clientY, "pointer");
     });
-    if (nextBtn) nextBtn.addEventListener("click", function () {
-      if (diaryIdx < diaryPages.length - 1) { diaryIdx++; renderDiaryPage(true); }
+    stage.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      moveGesture(e.clientX, e.clientY, e, "pointer");
+    });
+    stage.addEventListener("pointerup", function (e) {
+      if (e.pointerType === "touch") return;
+      finishGesture(e.clientX, e.clientY, false, "pointer");
+    });
+    stage.addEventListener("pointercancel", function (e) {
+      if (e.pointerType === "touch") return;
+      finishGesture(null, null, true, "pointer");
     });
 
-    // Touch swipe left/right on notebook
-    if (book) {
-      var startX = 0;
-      book.addEventListener("touchstart", function (e) {
-        if (e.touches && e.touches[0]) startX = e.touches[0].clientX;
-      }, { passive: true });
-      book.addEventListener("touchend", function (e) {
-        if (!e.changedTouches || !e.changedTouches[0]) return;
-        var dx = e.changedTouches[0].clientX - startX;
-        if (dx < -42 && diaryIdx < diaryPages.length - 1) {
-          diaryIdx++;
-          renderDiaryPage(true);
-        } else if (dx > 42 && diaryIdx > 0) {
-          diaryIdx--;
-          renderDiaryPage(true);
-        }
-      }, { passive: true });
-    }
+    stage.addEventListener("touchstart", function (e) {
+      if (!e.touches || !e.touches[0]) return;
+      beginGesture(e.touches[0].clientX, e.touches[0].clientY, "touch");
+    }, { passive: true });
+    stage.addEventListener("touchmove", function (e) {
+      if (!e.touches || !e.touches[0]) return;
+      moveGesture(e.touches[0].clientX, e.touches[0].clientY, e, "touch");
+    }, { passive: false });
+    stage.addEventListener("touchend", function (e) {
+      var t = (e.changedTouches && e.changedTouches[0]) || {};
+      finishGesture(t.clientX, t.clientY, false, "touch");
+    }, { passive: true });
+    stage.addEventListener("touchcancel", function () {
+      finishGesture(null, null, true, "touch");
+    }, { passive: true });
 
     document.addEventListener("keydown", function (e) {
       if (modal.hidden) return;
@@ -298,12 +739,12 @@
         e.preventDefault();
         e.stopPropagation();
         closeDiaryModal();
-      } else if (e.key === "ArrowRight" && diaryIdx < diaryPages.length - 1) {
-        diaryIdx++;
-        renderDiaryPage(true);
-      } else if (e.key === "ArrowLeft" && diaryIdx > 0) {
-        diaryIdx--;
-        renderDiaryPage(true);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goToPage(at + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToPage(at - 1);
       }
     });
   }
@@ -311,7 +752,8 @@
   window.HPGardenDiary = {
     mount: mountGarden,
     openDiary: openDiaryModal,
-    closeDiary: closeDiaryModal
+    closeDiary: closeDiaryModal,
+    goToPage: goToPage
   };
 
   if (document.readyState === "loading") {

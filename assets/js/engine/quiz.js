@@ -1,6 +1,7 @@
 /* ==========================================================================
    Ojisan's Okinawa Quiz Engine ("おじさんの沖縄クイズ")
-   Powered by quiz-data.js + quiz-img.js (12 expressions) + 13 custom SFX
+   - Mobile First-View Optimized: Question, 4 Choices, Explanation & "次の問題へ ▶"
+     all fit comfortably without scrolling off-screen!
    ========================================================================== */
 (function () {
   "use strict";
@@ -95,13 +96,15 @@
     var N = Q.per_play || 5;
 
     container.innerHTML =
-      '<p class="sec-kicker">おたのしみ 4択・5問</p>' +
-      '<div class="quiz-top-row">' +
-        '<h2 class="sec-heading" style="margin:0;">' + (Q.title || "おじさんの沖縄クイズ") + '</h2>' +
+      '<div class="quiz-compact-header">' +
+        '<h2 class="sec-heading quiz-compact-title">' + (Q.title || "おじさんの沖縄クイズ") + '</h2>' +
         '<span class="quiz-medal-pill" data-quiz-medal>🏅 通算 0 問正解</span>' +
       '</div>' +
-      '<ol class="quiz-buds" data-quiz-buds aria-label="クイズの進み具合"></ol>' +
-      '<div class="quiz-stage" style="margin-top:12px;">' +
+      '<div class="quiz-progress-bar">' +
+        '<ol class="quiz-buds" data-quiz-buds aria-label="クイズの進み具合"></ol>' +
+        '<span class="quiz-rule-note">4択・全5問</span>' +
+      '</div>' +
+      '<div class="quiz-stage">' +
         '<img class="quiz-oji-img" data-quiz-oji src="' + poseSrc("ask") + '" alt="クイズを出すハイビスカスおじさん">' +
         '<div class="quiz-bubble" data-quiz-bubble aria-live="polite">' +
           '<div class="quiz-q-meta">' +
@@ -109,6 +112,10 @@
             '<span class="quiz-q-genre" data-quiz-genre></span>' +
           '</div>' +
           '<p class="quiz-q-text" data-quiz-text></p>' +
+          /* Put Next button directly inside the explanation bubble AND keep sticky bar below so nobody can EVER miss it! */
+          '<div class="quiz-inline-next" data-quiz-inline-next hidden>' +
+            '<button type="button" class="quiz-next-btn is-inline" data-quiz-next-top>次の問題へ ▶</button>' +
+          '</div>' +
         '</div>' +
       '</div>' +
       '<div class="quiz-choices" data-quiz-choices role="group" aria-label="4択の選択肢"></div>' +
@@ -125,6 +132,8 @@
     var genreEl = container.querySelector("[data-quiz-genre]");
     var textEl = container.querySelector("[data-quiz-text]");
     var choicesBox = container.querySelector("[data-quiz-choices]");
+    var inlineNextWrap = container.querySelector("[data-quiz-inline-next]");
+    var inlineNextBtn = container.querySelector("[data-quiz-next-top]");
     var nextWrap = container.querySelector("[data-quiz-next-wrap]");
     var nextBtn = container.querySelector("[data-quiz-next]");
     var resultBox = container.querySelector("[data-quiz-result]");
@@ -163,6 +172,9 @@
       var q = questions[curIdx];
       if (!q) return;
 
+      var scroller = container.closest && container.closest(".pane-scroll");
+      if (scroller) scroller.scrollTop = 0;
+
       updateMedal();
       buds.forEach(function (b, idx) { b.classList.toggle("is-now", idx === curIdx); });
       setPose(curIdx === 0 && isContinuation ? "cheer" : (curIdx % 2 === 1 ? "think" : "ask"));
@@ -181,6 +193,7 @@
 
       choicesBox.innerHTML = "";
       choicesBox.hidden = false;
+      if (inlineNextWrap) inlineNextWrap.hidden = true;
       nextWrap.hidden = true;
       resultBox.hidden = true;
 
@@ -248,7 +261,10 @@
         window.HPOjisan.burstPetalsAt(r.left + r.width / 2, r.top + r.height / 2, 16);
       }
 
-      nextBtn.textContent = curIdx < N - 1 ? "次の問題へ ▶" : "結果発表を見る ▶";
+      var labelStr = curIdx < N - 1 ? "次の問題へ ▶" : "結果発表を見る ▶";
+      nextBtn.textContent = labelStr;
+      if (inlineNextBtn) inlineNextBtn.textContent = labelStr;
+      if (inlineNextWrap) inlineNextWrap.hidden = false;
       nextWrap.hidden = false;
     }
 
@@ -256,7 +272,11 @@
       clearTimeout(explainTimer);
       rememberIds(questions.map(function (q) { return q.id; }), (Q.questions || []).length);
       choicesBox.hidden = true;
+      if (inlineNextWrap) inlineNextWrap.hidden = true;
       nextWrap.hidden = true;
+
+      var scroller = container.closest && container.closest(".pane-scroll");
+      if (scroller) scroller.scrollTop = 0;
 
       var isPerfect = score === N;
       if (isModalInstance && window.HPAudio) {
@@ -294,7 +314,7 @@
       resultBox.innerHTML =
         '<p class="quiz-score-big">' + N + '問中<b>' + score + '</b>問 正解！</p>' +
         '<div class="quiz-flower-row" aria-hidden="true">' + flowersHtml + '</div>' +
-        (isPerfect ? '<p style="margin:0 0 14px;color:var(--gold-bright);font-weight:900;">🌺 満点のハイビスカスをプレゼントさー！ 🌺</p>' : '') +
+        (isPerfect ? '<p style="margin:0 0 12px;color:var(--gold-bright);font-weight:900;">🌺 満点のハイビスカスをプレゼントさー！ 🌺</p>' : '') +
         '<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">' +
           '<button type="button" class="action-btn action-btn-gold" data-quiz-again>つづけて5問あそぶ ▶</button>' +
           '<a class="line-share-btn" href="https://line.me/R/share?text=' + lineText + '" target="_blank" rel="noopener"><span class="line-badge">LINE</span>結果をシェア</a>' +
@@ -313,11 +333,14 @@
       }
     }
 
-    nextBtn.addEventListener("click", function () {
+    function advanceNext() {
       curIdx++;
       if (curIdx < N) renderQuestion(false);
       else showResult();
-    });
+    }
+
+    nextBtn.addEventListener("click", advanceNext);
+    if (inlineNextBtn) inlineNextBtn.addEventListener("click", advanceNext);
 
     function startRound(isContinuation) {
       questions = drawFiveQuestions(Q);

@@ -1,10 +1,11 @@
 /* ==========================================================================
-   365-Day Living Okinawa World Engine:
-   - JST Countdown & 12-Month Hibiscus Bloom Tracker
-   - 6 Time-of-Day Skies (dawn / morning / day / evening / night / midnight)
-   - 12 Monthly / Seasonal Worlds + 7 Weekday Personalities
-   - Interactive Time-Travel Preview Popover (explore any season/time/day!)
-   - Clickable Sun (Rainbow!), Moon (Fireworks!), and Whale Shark Easter Eggs!
+   365-Day Living Okinawa Sky, Automatic Time-of-Day & Teru-Teru Weather Engine:
+   - Automatic JST Sky Transitions:
+       * 17:00 – 07:59 -> Night (Moon, Twinkling Stars & Sea-Fireflies)
+       * 15:00 – 16:59 -> Evening (Crimson-Gold Sunset)
+       * 08:00 – 14:59 -> Morning & Day (Bright Okinawa Sun & Coral/Azure Sky)
+   - Interactive "🎐 てるてる坊主に祈る" Weather Prayer Attraction:
+       * Sunny / Miracle Rainbow / Okinawa Katabui Rain / Okinawa Typhoon Storm!
    ========================================================================== */
 (function () {
   "use strict";
@@ -33,18 +34,21 @@
     12: ["🎄", "🎅", "🔔", "🌺", "⛄", "✨"]
   };
 
-  /* Interactive Time-Travel Overrides ("auto" = real Okinawa JST) */
+  /* Optional URL query parameters for testing (?tod=night|evening|day|morning, ?month=1..12, ?wd=0..6, ?wx=rain|typhoon|rainbow) */
   var overrideTod = null;
   var overrideMonth = null;
   var overrideWeekday = null;
+  var currentWeather = "clear"; // "clear" | "rain" | "typhoon" | "rainbow"
 
   try {
-    var qt = /[?&]tod=(dawn|morning|day|evening|night|midnight)/.exec(location.search);
+    var qt = /[?&]tod=(morning|day|evening|night)/.exec(location.search);
     if (qt) overrideTod = qt[1];
     var qm = /[?&]month=(\d{1,2})/.exec(location.search);
     if (qm) overrideMonth = Math.min(12, Math.max(1, parseInt(qm[1], 10)));
     var qw = /[?&]wd=([0-6])/.exec(location.search);
     if (qw) overrideWeekday = parseInt(qw[1], 10);
+    var qwx = /[?&]wx=(clear|rain|typhoon|rainbow)/.exec(location.search);
+    if (qwx) currentWeather = qwx[1];
   } catch (e) {}
 
   function getJstParts() {
@@ -79,14 +83,17 @@
     return Math.max(1, Math.min(12, idx));
   }
 
+  /* Automatic JST Sky Schedule:
+     - 17:00 to next 08:00 (17 <= h || h < 8) -> "night" (Moon & Stars)
+     - 15:00 to 17:00      (15 <= h < 17)     -> "evening" (Sunset)
+     - 08:00 to 10:30      (8 <= hm < 10.5)   -> "morning" (Crisp Morning Sun)
+     - 10:30 to 15:00      (10.5 <= hm < 15)  -> "day" (Bright Tropical Day Sun) */
   function autoTodFromHour(h, min) {
     var hm = h + min / 60;
-    if (hm >= 4 && hm < 7) return "dawn";
-    if (hm >= 7 && hm < 11) return "morning";
-    if (hm >= 11 && hm < 15.5) return "day";
-    if (hm >= 15.5 && hm < 18) return "evening";
-    if (hm >= 18 && hm < 22.5) return "night";
-    return "midnight";
+    if (h >= 17 || h < 8) return "night";
+    if (h >= 15 && h < 17) return "evening";
+    if (hm >= 8 && hm < 10.5) return "morning";
+    return "day";
   }
 
   function currentTod() {
@@ -95,13 +102,13 @@
     return autoTodFromHour(j.hour, j.minute);
   }
 
-  /* Map 6 rich worlds onto base OJI_LINES keys too (`morning`, `day`, `evening`, `night`, `late`) */
   function currentTalkTodKey() {
     var t = currentTod();
-    if (t === "dawn" || t === "morning") return "morning";
+    if (t === "morning") return "morning";
     if (t === "day") return "day";
     if (t === "evening") return "evening";
-    if (t === "midnight") return "late";
+    var j = getJstParts();
+    if (!overrideTod && (j.hour >= 23 || j.hour < 4)) return "late";
     return "night";
   }
 
@@ -120,58 +127,159 @@
     }
   }
 
-  function applyWorldState(announce) {
+  var lastAppliedTod = "";
+
+  function applyWorldState() {
     var tod = currentTod();
     var j = getJstParts();
     var root = document.documentElement;
     root.setAttribute("data-tod", tod);
     root.setAttribute("data-month", String(j.month));
     root.setAttribute("data-wd", String(j.weekday));
+    root.setAttribute("data-weather", currentWeather);
     root.classList.toggle("is-fullmoon-month", j.month === 9);
     root.classList.toggle("is-friday-carnival", j.weekday === 5);
 
-    var AT = window.HP_ATTRACTIONS || {};
-    var tInfo = (AT.times && AT.times[tod]) || { icon: "☀️", label: "沖縄の空" };
-    var mInfo = (AT.months && AT.months[j.month]) || { badge: "🌺 沖縄モード", note: "" };
-    var wInfo = (AT.weekdays && AT.weekdays[j.weekday]) || { badge: "", tip: "" };
-
-    var skyBtn = document.getElementById("sky-switch-btn");
-    if (skyBtn) {
-      var lbl = skyBtn.querySelector("[data-sky-label]");
-      var isCustom = (overrideTod !== null || overrideMonth !== null || overrideWeekday !== null);
-      if (lbl) {
-        lbl.textContent = tInfo.icon + " " + (isCustom ? "体験中" : (tod === "night" || tod === "midnight" ? "夜空" : tod === "evening" ? "夕空" : tod === "dawn" ? "朝焼" : "昼空"));
-      }
-    }
-
-    var almanacEl = document.getElementById("almanac-ribbon-text");
-    if (almanacEl) {
-      almanacEl.textContent = wInfo.badge + " ｜ " + mInfo.badge;
-    }
-
-    // Highlight active pills inside Time-Travel Popover if open
-    document.querySelectorAll("[data-tt-tod]").forEach(function (b) {
-      var v = b.getAttribute("data-tt-tod");
-      b.classList.toggle("is-active", (v === "auto" && !overrideTod) || v === overrideTod);
-    });
-    document.querySelectorAll("[data-tt-month]").forEach(function (b) {
-      var v = b.getAttribute("data-tt-month");
-      b.classList.toggle("is-active", (v === "auto" && !overrideMonth) || String(overrideMonth) === v);
-    });
-    document.querySelectorAll("[data-tt-wd]").forEach(function (b) {
-      var v = b.getAttribute("data-tt-wd");
-      b.classList.toggle("is-active", (v === "auto" && overrideWeekday === null) || String(overrideWeekday) === v);
-    });
-
     buildGarland();
 
-    if (announce) {
+    if (lastAppliedTod && lastAppliedTod !== tod) {
       try {
         document.dispatchEvent(new CustomEvent("hp:worldchange", {
-          detail: { tod: tod, month: j.month, weekday: j.weekday, mInfo: mInfo, wInfo: wInfo, tInfo: tInfo }
+          detail: { tod: tod, month: j.month, weekday: j.weekday }
         }));
       } catch (e) {}
     }
+    lastAppliedTod = tod;
+  }
+
+  /* ==========================================================================
+     "🎐 てるてる坊主に祈る" Interactive Weather Prayer Attraction
+     ========================================================================== */
+  var prayingBusy = false;
+  var prayerBag = [];
+  var rainFailIdx = 0;
+  var typhoonFailIdx = 0;
+  var clearWinIdx = 0;
+
+  var RAIN_FAIL_LINES = [
+    "あちゃー…てるてる坊主には願いが届かなかったさー☔💦 沖縄のカタブイ（通り雨）がザァーッと降ってきたよ！もう一回お祈りしてみる？",
+    "あららっ、てるてる坊主には願いが届かず雨模様さー☔ でも恵みの雨でハイビスカスは喜んでるよ！もう一回祈ったら晴れるかも？",
+    "ざんねん〜！てるてる坊主くんが居眠りしちゃって雨が降ってきたさー☔💦 もう一回パンパンって祈ってみて！"
+  ];
+
+  var TYPHOON_FAIL_LINES = [
+    "あきさみよー！！てるてる坊主には願いが届かなかったどころか、沖縄台風が来ちゃったさー🌀💦 おじさんのシャツの花びらが風で飛んでいく〜！！",
+    "ひゃーっ！てるてる坊主に願いが届かず大暴風さー🌀 でもサトウキビみたいに風にしなってやり過ごせば、台風のあとは最高の青空が来るよー！",
+    "うわわわっ！願いが逆回転して台風接近さー🌀💦 シーサーも必死に踏ん張ってるよ！もう一回てるてる坊主にお祈りしてー！"
+  ];
+
+  var CLEAR_SUCCESS_LINES = {
+    day: [
+      "やったさー！！てるてる坊主に願いがバッチリ届いたよー☀️🌈 雨雲が吹き飛んで、ちゅら海の空に七色の虹がかかったさー！",
+      "大成功〜！！あなたの祈りが届いてピッカピカの沖縄晴れ＆レインボーさー🌈✨ きょうは最高にいいことあるよー！"
+    ],
+    evening: [
+      "やったさー！！てるてる坊主に願いが届いて、雲が晴れて黄金色の夕焼けと虹が出たよー🌇🌈 でーじきれいさー！"
+    ],
+    night: [
+      "やったさー！！てるてる坊主に願いが届いて、嵐が去って満天のちゅら星空とお月さまが顔を出したよー🌙✨"
+    ]
+  };
+
+  function updateTeruteruButtonUi() {
+    var btn = document.getElementById("teruteru-btn");
+    var lbl = document.getElementById("teruteru-label");
+    if (!btn || !lbl) return;
+    btn.setAttribute("data-wx-state", currentWeather);
+    if (currentWeather === "rain") {
+      lbl.textContent = "雨だ…もう一回祈る！";
+    } else if (currentWeather === "typhoon") {
+      lbl.textContent = "台風だ！晴れるよう祈る";
+    } else if (currentWeather === "rainbow") {
+      lbl.textContent = "虹が出た！てるてる坊主";
+    } else {
+      lbl.textContent = "てるてる坊主に祈る";
+    }
+  }
+
+  function nextWeatherOutcome() {
+    // When currently clear or rainbow: guarantee visitors get to enjoy the hilarious rain/typhoon bad-weather reactions!
+    if (currentWeather === "clear" || currentWeather === "rainbow") {
+      if (!prayerBag.length) {
+        prayerBag = currentWeather === "rainbow"
+          ? ["rain", "typhoon"]
+          : ["rain", "typhoon", "rainbow"];
+        // Shuffle slightly while keeping bad weather first most of the time
+        if (Math.random() < 0.45) {
+          var tmp = prayerBag[0]; prayerBag[0] = prayerBag[1]; prayerBag[1] = tmp;
+        }
+      }
+      return prayerBag.shift();
+    }
+    // When currently rain: 40% chance it escalates hilariously into a full Okinawa Typhoon, 60% chance prayer succeeds into Rainbow/Clear!
+    if (currentWeather === "rain") {
+      return Math.random() < 0.42 ? "typhoon" : "rainbow";
+    }
+    // When currently typhoon: prayer succeeds gloriously into bright Rainbow/Starry Clear sky!
+    return "rainbow";
+  }
+
+  function setWeatherState(nextWx, announce) {
+    currentWeather = nextWx;
+    document.documentElement.setAttribute("data-weather", currentWeather);
+    updateTeruteruButtonUi();
+
+    if (!announce || !window.HPOjisan) return;
+    var tod = currentTod();
+
+    if (currentWeather === "rain") {
+      if (window.HPAudio) window.HPAudio.playTinySynth("splash");
+      var rLine = RAIN_FAIL_LINES[rainFailIdx++ % RAIN_FAIL_LINES.length];
+      window.HPOjisan.speakNext(rLine, "sweat", "impact");
+    } else if (currentWeather === "typhoon") {
+      if (window.HPAudio) window.HPAudio.playTinySynth("achoo");
+      var tLine = TYPHOON_FAIL_LINES[typhoonFailIdx++ % TYPHOON_FAIL_LINES.length];
+      window.HPOjisan.speakNext(tLine, "surprise", "impact");
+    } else {
+      // Miracle clear / rainbow!
+      if (window.HPAudio) window.HPAudio.playRyukyuRiff("celebrate");
+      if (tod === "night") {
+        spawnShootingStar();
+        window.HPOjisan.runTheatricalFx("fireworks");
+        window.HPOjisan.speakNext(CLEAR_SUCCESS_LINES.night[0], "kachashi", "upbeat");
+      } else if (tod === "evening") {
+        window.HPOjisan.runTheatricalFx("rainbow");
+        window.HPOjisan.speakNext(CLEAR_SUCCESS_LINES.evening[0], "hibiscus", "upbeat");
+      } else {
+        window.HPOjisan.runTheatricalFx("rainbow");
+        var list = CLEAR_SUCCESS_LINES.day;
+        window.HPOjisan.speakNext(list[clearWinIdx++ % list.length], "kachashi", "upbeat");
+      }
+    }
+  }
+
+  function prayToTeruteru() {
+    if (prayingBusy) return;
+    var btn = document.getElementById("teruteru-btn");
+    if (!btn) return;
+
+    prayingBusy = true;
+    btn.classList.add("is-praying");
+    if (window.HPAudio) {
+      window.HPAudio.playRyukyuNote(4, true);
+      setTimeout(function () { window.HPAudio.playRyukyuNote(5, true); }, 180);
+    }
+    if (window.HPOjisan) {
+      var r = btn.getBoundingClientRect();
+      window.HPOjisan.burstSymbolsAt(r.left + r.width / 2, r.top, ["🙏", "🎐", "✨"], 6);
+    }
+
+    setTimeout(function () {
+      btn.classList.remove("is-praying");
+      prayingBusy = false;
+      var outcome = nextWeatherOutcome();
+      setWeatherState(outcome, true);
+    }, 680);
   }
 
   /* Countdown Tick */
@@ -226,7 +334,7 @@
 
     if (lastSecStr !== units.seconds) {
       lastSecStr = units.seconds;
-      if (seconds === 0 && !overrideTod) applyWorldState(false);
+      if (seconds === 0 && !overrideTod) applyWorldState();
     }
   }
 
@@ -246,27 +354,29 @@
   }
 
   function spawnShootingStar() {
-    if (reduceMotion) return;
+    if (reduceMotion || currentWeather === "rain" || currentWeather === "typhoon") return;
     var tod = currentTod();
-    if (tod !== "night" && tod !== "midnight" && tod !== "evening") return;
+    if (tod !== "night" && tod !== "evening") return;
     var cel = document.querySelector(".sky-celestial");
     if (!cel) return;
     var st = document.createElement("i");
     st.className = "shooting-star";
-    st.style.top = (8 + Math.random() * 28) + "%";
-    st.style.left = (55 + Math.random() * 35) + "%";
+    st.style.top = (10 + Math.random() * 26) + "%";
+    st.style.left = (50 + Math.random() * 35) + "%";
     cel.appendChild(st);
     setTimeout(function () { if (st.parentNode) st.remove(); }, 1500);
   }
 
-  /* Multi-Season Adaptive 60fps GPU Canvas Particles */
-  function initSeasonalCanvas() {
+  /* ==========================================================================
+     60fps GPU Canvas: Seasonal Petals + Katabui Raindrops + Typhoon Storm!
+     ========================================================================== */
+  function initWeatherAndSeasonalCanvas() {
     var canvas = document.getElementById("petals-canvas");
     if (!canvas || reduceMotion) return;
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    var W = 0, H = 0, particles = [];
+    var W = 0, H = 0;
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = canvas.clientWidth || window.innerWidth;
@@ -278,7 +388,8 @@
     resize();
     window.addEventListener("resize", resize);
 
-    var N = window.innerWidth >= 900 ? 28 : 17;
+    var N = window.innerWidth >= 900 ? 28 : 18;
+    var particles = [];
     for (var i = 0; i < N; i++) {
       particles.push({
         x: Math.random() * (W || 400),
@@ -288,27 +399,130 @@
         vy: 0.35 + Math.random() * 0.75,
         rot: Math.random() * Math.PI * 2,
         vrot: (-0.022 + Math.random() * 0.044),
-        slot: i,
         phase: Math.random() * Math.PI * 2,
         alpha: 0.48 + Math.random() * 0.42
       });
     }
+
+    // Dedicated Rain / Typhoon drop pool + splash ripples
+    var MAX_DROPS = window.innerWidth >= 900 ? 95 : 62;
+    var drops = [];
+    for (var d = 0; d < MAX_DROPS; d++) {
+      drops.push({
+        x: Math.random() * (W || 400),
+        y: Math.random() * (H || 700),
+        len: 14 + Math.random() * 20,
+        spd: 11 + Math.random() * 8,
+        alpha: 0.32 + Math.random() * 0.42
+      });
+    }
+    var ripples = [];
+    var lastLightning = 0;
 
     function frame(now) {
       requestAnimationFrame(frame);
       if (document.hidden || document.body.classList.contains("modal-active")) return;
       ctx.clearRect(0, 0, W, H);
 
+      var wx = currentWeather;
       var tod = currentTod();
       var j = getJstParts();
+      var isNight = (tod === "night");
+
+      /* --- RAIN OR TYPHOON RENDERING --- */
+      if (wx === "rain" || wx === "typhoon") {
+        var isTyphoon = (wx === "typhoon");
+        var countD = isTyphoon ? MAX_DROPS : Math.round(MAX_DROPS * 0.68);
+        var windX = isTyphoon ? -14.5 : -2.6;
+        var fallY = isTyphoon ? 16.5 : 13.5;
+
+        ctx.lineCap = "round";
+        for (var k = 0; k < countD; k++) {
+          var dr = drops[k];
+          var mul = dr.spd / 14;
+          dr.x += windX * mul;
+          dr.y += fallY * mul;
+
+          if (dr.y > H + 20) {
+            if (!isTyphoon && ripples.length < 14 && Math.random() < 0.25) {
+              ripples.push({ x: dr.x, y: H - 8 - Math.random() * 28, r: 2, a: 0.65 });
+            }
+            dr.y = -20;
+            dr.x = Math.random() * (W + (isTyphoon ? 280 : 80));
+          }
+          if (dr.x < -40) {
+            dr.x = W + 30;
+            dr.y = Math.random() * H;
+          }
+
+          ctx.strokeStyle = isTyphoon
+            ? "rgba(215, 240, 255, " + (dr.alpha * 1.1).toFixed(2) + ")"
+            : "rgba(195, 232, 255, " + dr.alpha.toFixed(2) + ")";
+          ctx.lineWidth = isTyphoon ? 1.8 : 1.35;
+          ctx.beginPath();
+          ctx.moveTo(dr.x, dr.y);
+          ctx.lineTo(dr.x + windX * 1.45, dr.y + fallY * 1.45);
+          ctx.stroke();
+        }
+
+        // Puddle splash ripples in rain
+        for (var rp = ripples.length - 1; rp >= 0; rp--) {
+          var rip = ripples[rp];
+          rip.r += 0.85;
+          rip.a -= 0.026;
+          if (rip.a <= 0) {
+            ripples.splice(rp, 1);
+            continue;
+          }
+          ctx.strokeStyle = "rgba(210, 242, 255, " + rip.a.toFixed(2) + ")";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(rip.x, rip.y, rip.r * 1.8, rip.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // In Typhoon mode: whip hibiscus petals & green sugarcane/palm leaves horizontally across screen + occasional lightning!
+        if (isTyphoon) {
+          if (now - lastLightning > 3800 && Math.random() < 0.02) {
+            lastLightning = now;
+            var veil = document.getElementById("hero-weather-veil");
+            if (veil) {
+              veil.classList.add("is-flash");
+              setTimeout(function () { veil.classList.remove("is-flash"); }, 180);
+            }
+          }
+          for (var tp = 0; tp < Math.min(16, particles.length); tp++) {
+            var fp = particles[tp];
+            fp.x -= (9.5 + (tp % 5) * 2.2);
+            fp.y += (2.2 + Math.sin(now * 0.008 + fp.phase) * 2.4);
+            fp.rot += 0.16;
+            if (fp.x < -30) { fp.x = W + 30; fp.y = Math.random() * H * 0.85; }
+            if (fp.y > H + 30) { fp.y = -20; fp.x = Math.random() * W; }
+
+            ctx.save();
+            ctx.translate(fp.x, fp.y);
+            ctx.rotate(fp.rot);
+            ctx.globalAlpha = 0.88;
+            ctx.fillStyle = (tp % 3 === 0) ? "#34d399" : "#ff3366";
+            ctx.beginPath();
+            ctx.moveTo(0, -fp.r * 1.1);
+            ctx.quadraticCurveTo(fp.r * 0.9, 0, 0, fp.r * 1.1);
+            ctx.quadraticCurveTo(-fp.r * 0.9, 0, 0, -fp.r * 1.1);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        return;
+      }
+
+      /* --- CLEAR / MIRACLE RAINBOW SEASONAL PARTICLES --- */
       var AT = window.HP_ATTRACTIONS || {};
       var pKind = (AT.months && AT.months[j.month] && AT.months[j.month].particle) || "petal";
       if (j.weekday === 5 && pKind === "petal") pKind = "confetti";
-      var isNight = (tod === "night" || tod === "midnight");
 
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        var rising = (pKind === "bubble" && i % 2 === 0) || (isNight && i % 3 === 0);
+      for (var m = 0; m < particles.length; m++) {
+        var p = particles[m];
+        var rising = (pKind === "bubble" && m % 2 === 0) || (isNight && m % 3 === 0);
         p.x += p.vx + Math.sin((now * 0.0015) + p.phase) * 0.35;
         p.y += rising ? -Math.abs(p.vy * 0.75) : p.vy;
         p.rot += p.vrot;
@@ -322,25 +536,29 @@
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
 
-        if (isNight && i % 3 === 0) {
-          // Bioluminescent Okinawa sea-fireflies (海ほたる)
+        if (isNight && m % 3 === 0) {
           var pulse = 0.45 + 0.5 * Math.sin(now * 0.004 + p.phase);
           ctx.globalAlpha = pulse;
-          ctx.fillStyle = i % 6 === 0 ? "#7ef9ff" : "#ffe98a";
+          ctx.fillStyle = m % 6 === 0 ? "#7ef9ff" : "#ffe98a";
           ctx.shadowColor = ctx.fillStyle;
           ctx.shadowBlur = 8;
           ctx.beginPath();
           ctx.arc(0, 0, p.r * 0.38, 0, Math.PI * 2);
           ctx.fill();
-        } else if (pKind === "bubble" && i % 2 === 0) {
+        } else if (wx === "rainbow" && m % 2 === 0) {
+          ctx.globalAlpha = 0.78;
+          ctx.fillStyle = "#fff4a3";
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r * 0.35, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pKind === "bubble" && m % 2 === 0) {
           ctx.globalAlpha = p.alpha * 0.75;
           ctx.strokeStyle = "#b8f8ff";
           ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.arc(0, 0, p.r * 0.75, 0, Math.PI * 2);
           ctx.stroke();
-        } else if (pKind === "snowhibiscus" && i % 3 === 0) {
-          // Tropical December snow crystal
+        } else if (pKind === "snowhibiscus" && m % 3 === 0) {
           ctx.globalAlpha = p.alpha * 0.85;
           ctx.strokeStyle = "#fff8eb";
           ctx.lineWidth = 1.3;
@@ -354,25 +572,23 @@
         } else if (pKind === "confetti") {
           var cols = ["#ffd95a", "#ff3b75", "#2ee6d6", "#ff9442", "#fff3b0"];
           ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = cols[i % cols.length];
+          ctx.fillStyle = cols[m % cols.length];
           ctx.fillRect(-p.r * 0.6, -p.r * 0.32, p.r * 1.2, p.r * 0.64);
         } else if (pKind === "sakura") {
-          // Feb Okinawa Hikanzakura (deep vivid pink cherry petal with cleft)
           ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = i % 2 === 0 ? "#ff4d94" : "#ff85b8";
+          ctx.fillStyle = m % 2 === 0 ? "#ff4d94" : "#ff85b8";
           ctx.beginPath();
           ctx.moveTo(0, p.r);
           ctx.bezierCurveTo(p.r, p.r * 0.2, p.r * 0.9, -p.r, 0, -p.r * 0.45);
           ctx.bezierCurveTo(-p.r * 0.9, -p.r, -p.r, p.r * 0.2, 0, p.r);
           ctx.fill();
-        } else if (i % 4 === 0 || pKind === "gold" || pKind === "lantern") {
+        } else if (m % 4 === 0 || pKind === "gold" || pKind === "lantern") {
           ctx.globalAlpha = p.alpha;
           ctx.fillStyle = pKind === "lantern" ? "#ffb347" : "#ffe885";
           ctx.beginPath();
           ctx.arc(0, 0, p.r * 0.36, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          // Signature Hibiscus petal
           ctx.globalAlpha = p.alpha;
           ctx.fillStyle = isNight ? "#ff6b98" : "#ff366b";
           ctx.beginPath();
@@ -387,60 +603,17 @@
     requestAnimationFrame(frame);
   }
 
-  /* Time-Travel Popover & Celestial/Ocean Easter Eggs */
-  function initTimeTravelAndEasterEggs() {
-    var pop = document.getElementById("timetravel-popover");
-    var skyBtn = document.getElementById("sky-switch-btn");
-    var almanacBtn = document.getElementById("almanac-ribbon-btn");
-    var closeBtn = document.getElementById("timetravel-close-btn");
-
-    function togglePop() {
-      if (!pop) return;
-      pop.hidden = !pop.hidden;
-      if (!pop.hidden && window.HPAudio) window.HPAudio.playTinySynth("pop");
+  function initInteractiveBindings() {
+    var teruBtn = document.getElementById("teruteru-btn");
+    if (teruBtn) {
+      teruBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        prayToTeruteru();
+      });
     }
+    updateTeruteruButtonUi();
 
-    if (skyBtn) skyBtn.addEventListener("click", togglePop);
-    if (almanacBtn) almanacBtn.addEventListener("click", togglePop);
-    if (closeBtn && pop) closeBtn.addEventListener("click", function () { pop.hidden = true; });
-
-    document.addEventListener("click", function (e) {
-      if (pop && !pop.hidden) {
-        if (!pop.contains(e.target) && e.target !== skyBtn && (!skyBtn || !skyBtn.contains(e.target)) && e.target !== almanacBtn && (!almanacBtn || !almanacBtn.contains(e.target))) {
-          pop.hidden = true;
-        }
-      }
-
-      var ttTod = e.target.closest && e.target.closest("[data-tt-tod]");
-      if (ttTod) {
-        var tv = ttTod.getAttribute("data-tt-tod");
-        overrideTod = tv === "auto" ? null : tv;
-        if (window.HPAudio) window.HPAudio.playRyukyuNote(3);
-        applyWorldState(true);
-        return;
-      }
-
-      var ttMonth = e.target.closest && e.target.closest("[data-tt-month]");
-      if (ttMonth) {
-        var mv = ttMonth.getAttribute("data-tt-month");
-        overrideMonth = mv === "auto" ? null : parseInt(mv, 10);
-        if (window.HPAudio) window.HPAudio.playRyukyuNote(5);
-        applyWorldState(true);
-        tickCountdown();
-        return;
-      }
-
-      var ttWd = e.target.closest && e.target.closest("[data-tt-wd]");
-      if (ttWd) {
-        var wv = ttWd.getAttribute("data-tt-wd");
-        overrideWeekday = wv === "auto" ? null : parseInt(wv, 10);
-        if (window.HPAudio) window.HPAudio.playRyukyuNote(4);
-        applyWorldState(true);
-        return;
-      }
-    });
-
-    // Easter Egg 1: Clickable Sun & Moon!
+    // Sun & Moon gentle tap easter eggs (positioned well clear of sound button)
     var sunEl = document.getElementById("sky-sun-btn");
     if (sunEl) {
       sunEl.addEventListener("click", function () {
@@ -457,12 +630,11 @@
         spawnShootingStar();
         if (window.HPOjisan && window.HPOjisan.runTheatricalFx) {
           window.HPOjisan.runTheatricalFx("fireworks");
-          window.HPOjisan.speakNext("三日月にタッチ！ 流れ星と夜空のハイビスカス花火、願いごと3回唱えてねー🎆🌙", "kiss", "upbeat");
+          window.HPOjisan.speakNext("お月さまにタッチ！ 流れ星と夜空のハイビスカス花火、願いごと唱えてねー🎆🌙", "kiss", "upbeat");
         }
       });
     }
 
-    // Easter Egg 2: Clickable Countdown Whale Shark!
     var jinbeiBtn = document.getElementById("countdown-jinbei-btn");
     if (jinbeiBtn) {
       jinbeiBtn.addEventListener("click", function (e) {
@@ -473,21 +645,21 @@
         if (window.HPOjisan) {
           var r = jinbeiBtn.getBoundingClientRect();
           window.HPOjisan.burstSymbolsAt(e.clientX || (r.left + r.width / 2), e.clientY || (r.top + r.height / 2), ["🫧", "🐋", "💙", "✨", "🌺"], 14);
-          window.HPOjisan.speakNext("わあ！海のぬし・ジンベエザメくんを見つけてなでてくれたね！でーじ縁起がいいさー🐋✨", "surprise", "impact");
+          window.HPOjisan.speakNext("わあ！海のぬし・ジンベエザメくんをなでてくれたね！でーじ縁起がいいさー🐋✨", "surprise", "impact");
         }
       });
     }
 
-    setInterval(spawnShootingStar, 9500);
+    setInterval(spawnShootingStar, 10000);
   }
 
   function init() {
     buildStars();
-    applyWorldState(false);
+    applyWorldState();
     tickCountdown();
     setInterval(tickCountdown, 1000);
-    initSeasonalCanvas();
-    initTimeTravelAndEasterEggs();
+    initWeatherAndSeasonalCanvas();
+    initInteractiveBindings();
 
     var vid = document.getElementById("hero-bg-video");
     if (vid && !reduceMotion) {
@@ -503,6 +675,8 @@
     getBloomCount: getBloomCount,
     currentTod: currentTod,
     currentTalkTodKey: currentTalkTodKey,
+    currentWeather: function () { return currentWeather; },
+    prayToTeruteru: prayToTeruteru,
     spawnShootingStar: spawnShootingStar,
     getCalendarDaysLeft: function () {
       return Math.max(0, Math.floor((TARGET_MS - Date.now()) / DAY_MS));
