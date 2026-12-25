@@ -1,2 +1,154 @@
-/* 第40版 13)：おじさんのアルバムの月替わりデータ（album40/album_data.py から作る。既存素材のみ） */
-window.__ALBUM40 = {"1":{"info":{"word":"新しい年。研修会の年だよ！","items":[{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"good","cap":"準備はばっちり！"}]},"sea":{"word":"初日の出、海がまぶしいさー","items":[{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"video","src":"episodes/001/media/district_nanbu_nl.mp4","cap":"南部をおさんぽ"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"}]},"fukugi":{"word":"並木で、ことしもよろしく","items":[{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"video","src":"episodes/001/media/district_miyako_nl.mp4","cap":"宮古をおさんぽ"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"}]},"garden":{"word":"寒緋桜のつぼみ、見つけた","items":[{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"video","src":"episodes/001/media/district_yaeyama_nl.mp4","cap":"八重山をおさんぽ"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"andagi","cap":"おやつにアンダギー"}]},"goal":{"word":"ことしの11月、待ってるよ","items":[{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"video","src":"assets/slots/window.mp4","cap":"並木の窓から"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"sanshin","cap":"三線で一曲"}]}},"2":{"info":{"word":"日にちと会場、手帳に書いた？","items":[{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"}]},"sea":{"word":"冬の海も、きれいだよ","items":[{"t":"video","src":"assets/slots/window.mp4","cap":"並木の窓から"},{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"good","cap":"準備はばっちり！"}]},"fukugi":{"word":"風が強い日は並木が守ってくれる","items":[{"t":"video","src":"assets/slots/insert.mp4","cap":"沖縄の空"},{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"}]},"garden":{"word":"寒緋桜が満開さー","items":[{"t":"video","src":"episodes/001/media/district_hokubu_nl.mp4","cap":"北部をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"}]},"goal":{"word":"春がきたら、あと少し","items":[{"t":"video","src":"episodes/001/media/district_chubu_nl.mp4","cap":"中部をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"andagi","cap":"おやつにアンダギー"}]}},"3":{"info":{"word":"春の準備、少しずつね","items":[{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"party","cap":"お祝いだー！"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"}]},"sea":{"word":"海の色が明るくなってきた","items":[{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"video","src":"episodes/001/media/district_chubu_nl.mp4","cap":"中部をおさんぽ"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"},{"t":"emo","k":"good","cap":"準備はばっちり！"}]},"fukugi":{"word":"並木の葉っぱ、つやつや","items":[{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"video","src":"episodes/001/media/district_nanbu_nl.mp4","cap":"南部をおさんぽ"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"good","cap":"準備はばっちり！"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"}]},"garden":{"word":"菜の花もこんにちは","items":[{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"video","src":"episodes/001/media/district_miyako_nl.mp4","cap":"宮古をおさんぽ"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"}]},"goal":{"word":"卒業の季節。おめでとう！","items":[{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"video","src":"episodes/001/media/district_yaeyama_nl.mp4","cap":"八重山をおさんぽ"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"},{"t":"emo","k":"andagi","cap":"おやつにアンダギー"}]}},"4":{"info":{"word":"新しい年度、よろしくね","items":[{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"jinbei","cap":"ジンベエザメくん"}]},"sea":{"word":"海びらきまで、もうすぐ","items":[{"t":"video","src":"episodes/001/media/district_yaeyama_nl.mp4","cap":"八重山をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"party","cap":"お祝いだー！"}]},"fukugi":{"word":"並木で、ひと休み","items":[{"t":"video","src":"assets/slots/window.mp4","cap":"並木の窓から"},{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"}]},"garden":{"word":"花畑に、ちょうちょ","items":[{"t":"video","src":"assets/slots/insert.mp4","cap":"沖縄の空"},{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"good","cap":"準備はばっちり！"}]},"goal":{"word":"新しい仲間とも会えるかな","items":[{"t":"video","src":"episodes/001/media/district_hokubu_nl.mp4","cap":"北部をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"}]}},"5":{"info":{"word":"連休は、ゆっくりしてね","items":[{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"sanshin","cap":"三線で一曲"}]},"sea":{"word":"海がきらきら、初夏の色","items":[{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"video","src":"episodes/001/media/district_hokubu_nl.mp4","cap":"北部をおさんぽ"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"jinbei","cap":"ジンベエザメくん"}]},"fukugi":{"word":"並木の木かげが気持ちいい","items":[{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"video","src":"episodes/001/media/district_chubu_nl.mp4","cap":"中部をおさんぽ"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"party","cap":"お祝いだー！"}]},"garden":{"word":"デイゴの赤、見た？","items":[{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"video","src":"episodes/001/media/district_nanbu_nl.mp4","cap":"南部をおさんぽ"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"}]},"goal":{"word":"こいのぼりも、待ってるって","items":[{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"video","src":"episodes/001/media/district_miyako_nl.mp4","cap":"宮古をおさんぽ"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"good","cap":"準備はばっちり！"}]}},"6":{"info":{"word":"梅雨の合間に、予定の確認","items":[{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"andagi","cap":"おやつにアンダギー"},{"t":"emo","k":"sanshin","cap":"三線で一曲"}]},"sea":{"word":"梅雨明けの海、まぶしいよ","items":[{"t":"video","src":"episodes/001/media/district_miyako_nl.mp4","cap":"宮古をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"sanshin","cap":"三線で一曲"},{"t":"emo","k":"jinbei","cap":"ジンベエザメくん"}]},"fukugi":{"word":"雨上がりの並木、いい匂い","items":[{"t":"video","src":"episodes/001/media/district_yaeyama_nl.mp4","cap":"八重山をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"jinbei","cap":"ジンベエザメくん"},{"t":"emo","k":"party","cap":"お祝いだー！"}]},"garden":{"word":"雨にぬれた花も、きれい","items":[{"t":"video","src":"assets/slots/window.mp4","cap":"並木の窓から"},{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"party","cap":"お祝いだー！"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"}]},"goal":{"word":"慰霊の日。平和を思う月","items":[{"t":"video","src":"assets/slots/insert.mp4","cap":"沖縄の空"},{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"},{"t":"emo","k":"good","cap":"準備はばっちり！"}]}},"7":{"info":{"word":"夏休みの予定、決まった？","items":[{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"}]},"sea":{"word":"海びらき！泳ぎたいさー","items":[{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"video","src":"assets/slots/insert.mp4","cap":"沖縄の空"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"andagi","cap":"おやつにアンダギー"}]},"fukugi":{"word":"並木はすずしい日かげ","items":[{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"video","src":"episodes/001/media/district_hokubu_nl.mp4","cap":"北部をおさんぽ"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"sanshin","cap":"三線で一曲"}]},"garden":{"word":"ひまわりも、背くらべ","items":[{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"video","src":"episodes/001/media/district_chubu_nl.mp4","cap":"中部をおさんぽ"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"jinbei","cap":"ジンベエザメくん"}]},"goal":{"word":"暑いけど、元気でね","items":[{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"video","src":"episodes/001/media/district_nanbu_nl.mp4","cap":"南部をおさんぽ"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"party","cap":"お祝いだー！"}]}},"8":{"info":{"word":"暑さに気をつけて準備を","items":[{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"}]},"sea":{"word":"エイサーの太鼓が聞こえる","items":[{"t":"video","src":"episodes/001/media/district_nanbu_nl.mp4","cap":"南部をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"}]},"fukugi":{"word":"並木で、夕すずみ","items":[{"t":"video","src":"episodes/001/media/district_miyako_nl.mp4","cap":"宮古をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"andagi","cap":"おやつにアンダギー"}]},"garden":{"word":"夏の花、まっさかり","items":[{"t":"video","src":"episodes/001/media/district_yaeyama_nl.mp4","cap":"八重山をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"sanshin","cap":"三線で一曲"}]},"goal":{"word":"旧盆。家族でゆっくりね","items":[{"t":"video","src":"assets/slots/window.mp4","cap":"並木の窓から"},{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"jinbei","cap":"ジンベエザメくん"}]}},"9":{"info":{"word":"秋の予定、ひと通り見てね","items":[{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"good","cap":"準備はばっちり！"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"}]},"sea":{"word":"台風のあとの海は、すき通る","items":[{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"video","src":"assets/slots/window.mp4","cap":"並木の窓から"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"}]},"fukugi":{"word":"並木は台風にも負けない","items":[{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"video","src":"assets/slots/insert.mp4","cap":"沖縄の空"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"},{"t":"emo","k":"andagi","cap":"おやつにアンダギー"}]},"garden":{"word":"秋の花が、咲きはじめ","items":[{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"video","src":"episodes/001/media/district_hokubu_nl.mp4","cap":"北部をおさんぽ"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"andagi","cap":"おやつにアンダギー"},{"t":"emo","k":"sanshin","cap":"三線で一曲"}]},"goal":{"word":"あと2か月！","items":[{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"video","src":"episodes/001/media/district_chubu_nl.mp4","cap":"中部をおさんぽ"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"sanshin","cap":"三線で一曲"},{"t":"emo","k":"jinbei","cap":"ジンベエザメくん"}]}},"10":{"info":{"word":"来月だよ！持ちもの確認","items":[{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"}]},"sea":{"word":"秋の海、おだやか","items":[{"t":"video","src":"episodes/001/media/district_chubu_nl.mp4","cap":"中部をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"good","cap":"準備はばっちり！"}]},"fukugi":{"word":"並木を、おさんぽ日和","items":[{"t":"video","src":"episodes/001/media/district_nanbu_nl.mp4","cap":"南部をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"}]},"garden":{"word":"花畑に、秋の風","items":[{"t":"video","src":"episodes/001/media/district_miyako_nl.mp4","cap":"宮古をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"}]},"goal":{"word":"もうすぐ会えるね","items":[{"t":"video","src":"episodes/001/media/district_yaeyama_nl.mp4","cap":"八重山をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"andagi","cap":"おやつにアンダギー"}]}},"11":{"info":{"word":"研修会の月！会場で会おう","items":[{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"party","cap":"お祝いだー！"}]},"sea":{"word":"ようこそ沖縄の海へ","items":[{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"video","src":"episodes/001/media/district_yaeyama_nl.mp4","cap":"八重山をおさんぽ"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"}]},"fukugi":{"word":"並木で、記念写真","items":[{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"video","src":"assets/slots/window.mp4","cap":"並木の窓から"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"good","cap":"準備はばっちり！"}]},"garden":{"word":"花でおもてなし","items":[{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"video","src":"assets/slots/insert.mp4","cap":"沖縄の空"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"}]},"goal":{"word":"めんそーれ！沖縄へ","items":[{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"video","src":"episodes/001/media/district_hokubu_nl.mp4","cap":"北部をおさんぽ"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"}]}},"12":{"info":{"word":"ことしもありがとう","items":[{"t":"photo","src":"episodes/001/media/district_nanbu_nl.jpg","alt":"沖縄の南部の風景","cap":"南部の町"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"jinbei","cap":"ジンベエザメくん"},{"t":"emo","k":"party","cap":"お祝いだー！"}]},"sea":{"word":"冬の海も、のんびり","items":[{"t":"video","src":"episodes/001/media/district_hokubu_nl.mp4","cap":"北部をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_yaeyama_nl.jpg","alt":"八重山の風景","cap":"八重山の島"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"party","cap":"お祝いだー！"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"}]},"fukugi":{"word":"並木で、ことしをふり返る","items":[{"t":"video","src":"episodes/001/media/district_chubu_nl.mp4","cap":"中部をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_chubu_nl.jpg","alt":"沖縄の中部の風景","cap":"中部の町"},{"t":"oji","img":"scatter","alt":"花をまくおじさん","cap":"花をどうぞ"},{"t":"emo","k":"shisa","cap":"シーサーがウインク"},{"t":"emo","k":"good","cap":"準備はばっちり！"}]},"garden":{"word":"冬の花も、がんばってる","items":[{"t":"video","src":"episodes/001/media/district_nanbu_nl.mp4","cap":"南部をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_miyako_nl.jpg","alt":"宮古の風景","cap":"宮古の海"},{"t":"oji","img":"wave","alt":"手をふるおじさん","cap":"おーい！"},{"t":"emo","k":"good","cap":"準備はばっちり！"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"}]},"goal":{"word":"また会う日まで","items":[{"t":"video","src":"episodes/001/media/district_miyako_nl.mp4","cap":"宮古をおさんぽ"},{"t":"photo","src":"episodes/001/media/district_hokubu_nl.jpg","alt":"沖縄の北部の風景","cap":"北部の町"},{"t":"oji","img":"jump","alt":"ジャンプするおじさん","cap":"ぴょーん！"},{"t":"emo","k":"hibiscus","cap":"にこにこハイビスカス"},{"t":"emo","k":"beniimo","cap":"紅いもで乾杯！"}]}}};
+/* ==========================================================================
+   ハイビスカスおじさんの絵日記 — 月別設定ファイル（album-data.js）
+   --------------------------------------------------------------------------
+   【毎月のオフショット写真や一言を追加する手順（3ステップ）】
+   1. 写真（.jpg / .webp / .png）や短い動画（.mp4）を
+      `episodes/002/media/offshot1.jpg` などに配置します。
+   2. 下の `window.__ALBUM40` から該当する月（"12" 〜 "11"）を探します。
+   3. `pages: [ ... ]` の中に1行コピペして追加します（追加した分はすべて表示されます）：
+
+      { t: "photo", day: 15, wx: "☀ 沖縄晴れ", src: "episodes/002/media/offshot1.jpg", cap: "女性委員のみなさんと撮影の合間にパシャリ🌺" },
+
+   【使える t（ページ種類）】
+   - "photo" : 写真（枠いっぱいにきれいにトリミング表示）
+   - "video" : 短い無音ループ動画（MP4）
+   - "art"   : 透過イラスト等（切り抜かずに全体表示。`src` でパス指定）
+   - "oji"   : 動くおじさんスタンプ（`img`: "wave" / "jump" / "scatter"）
+   - "emo"   : 沖縄スタンプ（`k`: "hibiscus" / "sanshin" / "shisa" / "beniimo" / "jinbei" / "good" / "andagi" / "party"）
+
+   ※ `word` は各月の中扉（見開き見出し）と表紙に自動反映されます。
+   ※ 旧形式（`garden` / `sea` / `fukugi`）にも互換対応しています。
+   ========================================================================== */
+window.__ALBUM40 = {
+  /* ===== 2026年12月（1輪目） ===== */
+  "12": {
+    word: "1輪目が開花！沖縄から九州のみなさんへ種まきスタートさー🌺",
+    pages: [
+      { t: "photo", day: 3,  wx: "☀ ぽかぽか沖縄晴れ", src: "episodes/001/media/district_nanbu_nl.jpg", alt: "沖縄・南部の風景", cap: "南部の青空と海！九州のみなさんへ種まきスタートさー。" },
+      { t: "art",   day: 10, wx: "🌺 南風そよそよ",     src: "assets/img/m43/oji_dec1.webp", alt: "冬の装いのハイビスカスおじさん", cap: "12月でもハイビスカスは元気いっぱい！上着をはおって準備中。" },
+      { t: "photo", day: 18, wx: "☀ すっきり冬晴れ",   src: "assets/img/gag/oji_selfie_real.webp", alt: "ヤシの木並木のハイビスカスおじさん", cap: "ヤシの木並木からお届け！南国のあたたかい風、届いてるかな？" },
+      { t: "video", day: 25, wx: "✨ きらきら海風",     src: "episodes/001/media/district_chubu_nl.mp4", cap: "中部の町をおさんぽ。ことしも1年ありがとうございましたさー！" }
+    ]
+  },
+
+  /* ===== 2027年1月（2輪目） ===== */
+  "1": {
+    word: "あけましておめでとう！ことしの11月はいよいよ沖縄大会だよー🎍",
+    pages: [
+      { t: "art",   day: 1,  wx: "🌅 初日の出びより",   src: "assets/img/m43/oji_jan1.webp", alt: "お正月モードのハイビスカスおじさん", cap: "はいさい、あけましておめでとう！ことしの11月はいよいよ沖縄大会さー。" },
+      { t: "photo", day: 9,  wx: "☀ 澄んだ冬の青空",   src: "episodes/001/media/district_miyako_nl.jpg", alt: "宮古の海", cap: "冬の宮古ブルーもまぶしいよ！深呼吸したら元気が出るねー。" },
+      { t: "photo", day: 17, wx: "🌺 南風そよそよ",     src: "assets/img/gag/oji_selfie_v3.webp", alt: "赤瓦とシーサーの路地で三線を持つおじさん", cap: "麦わら帽子と三線で、ことしのお出迎え準備もばっちりさー。" },
+      { t: "emo",   day: 25, wx: "☀ 沖縄晴れ",         k: "good", cap: "開催日時とホテル、手帳にメモしてくれたかな？準備は上等さー！" }
+    ]
+  },
+
+  /* ===== 2027年2月（3輪目） ===== */
+  "2": {
+    word: "日本一早い寒緋桜（ヒカンザクラ）が沖縄の山を染める季節さー🌸",
+    pages: [
+      { t: "video", day: 4,  wx: "🌸 さくら日和",       src: "episodes/001/media/district_hokubu_nl.mp4", cap: "北部・やんばる方面をおさんぽ。濃いピンクの寒緋桜が見ごろさー。" },
+      { t: "photo", day: 12, wx: "☀ ぽかぽか日和",     src: "assets/img/gag/oji_selfie_v8.webp", alt: "市場のアンダギー屋台のおじさん", cap: "市場で揚げたてのサーターアンダギー発見！かめーかめー（食べてね）！" },
+      { t: "photo", day: 19, wx: "🍃 やさしい島風",     src: "assets/img/v10/s2_fukugi.webp", alt: "備瀬のフクギ並木", cap: "フクギ並木の木かげは静かで気持ちいいよー。深呼吸していってね。" },
+      { t: "emo",   day: 26, wx: "☀ 沖縄晴れ",         k: "beniimo", cap: "おやつタイムは紅いもタルトとさんぴん茶で、ほっとひと息さー。" }
+    ]
+  },
+
+  /* ===== 2027年3月（4輪目） ===== */
+  "3": {
+    word: "春の海風とウージ（さとうきび）収穫！畑も活気いっぱいさー🌿",
+    pages: [
+      { t: "photo", day: 5,  wx: "☀ 春の陽気",         src: "assets/img/gag/oji_selfie_v9.webp", alt: "さとうきび畑のハイビスカスおじさん", cap: "ウージ（さとうきび）畑からちばりよー！全国の農業委員さんを応援さー。" },
+      { t: "photo", day: 13, wx: "🌤 海風そよそよ",     src: "episodes/001/media/district_yaeyama_nl.jpg", alt: "八重山の島景色", cap: "八重山の海も春の色。卒業・異動の季節、おつかれさまですさー。" },
+      { t: "oji",   day: 21, wx: "☀ 沖縄晴れ",         img: "wave", alt: "手をふるハイビスカスおじさん", cap: "新年度に向けて、おじさんも大きく手を振ってエールを送るよー！" },
+      { t: "emo",   day: 28, wx: "🌺 南風そよそよ",     k: "shisa", cap: "シーサーもウインク！福を呼んで、年度末を元気に乗り切ろうねー。" }
+    ]
+  },
+
+  /* ===== 2027年4月（5輪目） ===== */
+  "4": {
+    word: "新年度スタート！沖縄ではもう海開きがはじまるよー🏖️",
+    pages: [
+      { t: "photo", day: 2,  wx: "☀ 初夏の青空",       src: "assets/img/v10/s1_sea.webp", alt: "沖縄の青い海", cap: "新年度スタート！沖縄はひと足早く海びらきのシーズンさー。" },
+      { t: "photo", day: 10, wx: "☀ 海びらき晴れ",     src: "assets/img/gag/oji_selfie_v2.webp", alt: "エメラルドビーチでピースするおじさん", cap: "ちゅら海の砂浜からピース！11月の沖縄でみんなと会いたいなー。" },
+      { t: "video", day: 19, wx: "🍃 爽やかな海風",     src: "assets/slots/window.mp4", cap: "並木の窓から外をのぞいたら、空がぐんっと高くなってきたさー。" },
+      { t: "emo",   day: 26, wx: "☀ 沖縄晴れ",         k: "jinbei", cap: "海のぬし・ジンベエザメくんも「めんそーれ！」って泳いでるよー。" }
+    ]
+  },
+
+  /* ===== 2027年5月（6輪目） ===== */
+  "5": {
+    word: "うりずんの爽やかな風！古宇利大橋の海もきらきら輝くさー🏝️",
+    pages: [
+      { t: "photo", day: 4,  wx: "☀ うりずん晴れ",     src: "assets/img/v10/s3_bridge.webp", alt: "古宇利大橋の絶景", cap: "緑がいちばん輝く「うりずん」の季節。海を渡る風も最高さー。" },
+      { t: "photo", day: 12, wx: "☀ エメラルド晴れ",   src: "assets/img/gag/oji_selfie_v10.webp", alt: "古宇利大橋をバックに踊るおじさん", cap: "古宇利ブルーの前で思わずカチャーシー！気分も晴ればれだねー。" },
+      { t: "video", day: 20, wx: "🌺 南風そよそよ",     src: "episodes/001/media/district_nanbu_nl.mp4", cap: "南部の海辺をおさんぽ。波の音を聞いて、悩みなんてかき回そう！" },
+      { t: "emo",   day: 27, wx: "☀ 沖縄晴れ",         k: "sanshin", cap: "三線の音色にのせて、折り返しの6輪目まで元気に来たよー♪" }
+    ]
+  },
+
+  /* ===== 2027年6月（7輪目） ===== */
+  "6": {
+    word: "通り雨（カタブイ）が過ぎたら、七色の虹と真っ青な夏空さー🌈",
+    pages: [
+      { t: "photo", day: 5,  wx: "🌈 雨上がり・虹",     src: "assets/img/gag/oji_selfie_v12.webp", alt: "虹かかるパインと紅いも畑のおじさん", cap: "カタブイ（通り雨）のあとに七色の虹！パインも紅いもも上等さー。" },
+      { t: "photo", day: 14, wx: "☀ 夏空のきざし",     src: "episodes/001/media/district_chubu_nl.jpg", alt: "沖縄・中部の風景", cap: "梅雨の合間の青空はびっくりするくらい鮮やかだよー。" },
+      { t: "video", day: 21, wx: "🌤 入道雲もくもく",   src: "assets/slots/insert.mp4", cap: "沖縄の空を見上げて深呼吸。もうすぐ本格的な夏がやってくるさー。" },
+      { t: "emo",   day: 28, wx: "☀ 梅雨明け晴れ",     k: "andagi", cap: "雨上がりのひと休みは、サクサクのアンダギーでエネルギー補給！" }
+    ]
+  },
+
+  /* ===== 2027年7月（8輪目） ===== */
+  "7": {
+    word: "沖縄の夏本番！美ら海のジンベエザメくんも元気に泳いでるよー🐋",
+    pages: [
+      { t: "photo", day: 6,  wx: "☀ 真夏の日差し",     src: "assets/img/gag/oji_selfie_v7.webp", alt: "美ら海水族館の大水槽前のおじさん", cap: "うしろ見てー！ジンベエザメくんと奇跡の2ショットが撮れたさー。" },
+      { t: "video", day: 14, wx: "☀ ぎらぎら快晴",     src: "episodes/001/media/district_miyako_nl.mp4", cap: "真夏の宮古をおさんぽ。こまめな水分補給を忘れないでねー。" },
+      { t: "photo", day: 22, wx: "☀ 猛暑・海風あり",   src: "assets/img/gag/oji_selfie_v4.webp", alt: "海辺のテラスでシークヮーサーを楽しむおじさん", cap: "海辺のテラスで冷たいシークヮーサー！キュッとすっぱくて最高さー。" },
+      { t: "oji",   day: 29, wx: "☀ 真夏晴れ",         img: "jump", alt: "元気にジャンプするハイビスカスおじさん", cap: "夏バテ知らずのハイテンションで、研修会準備もどんどん進むよー！" }
+    ]
+  },
+
+  /* ===== 2027年8月（9輪目） ===== */
+  "8": {
+    word: "旧盆の夜にエイサーの太鼓と三線が島じゅうに響く季節さー🥁",
+    pages: [
+      { t: "photo", day: 7,  wx: "☀ 盛夏・太鼓びより", src: "assets/img/gag/oji_selfie_v5.webp", alt: "首里の赤瓦広場でパーランクーを鳴らすおじさん", cap: "エイサーのパーランクー！聴くとちむどんどん（胸がわくわく）するさー。" },
+      { t: "photo", day: 15, wx: "🌙 星空の旧盆夜",     src: "assets/img/night/s4_shuri_n.webp", alt: "夜の首里の景色", cap: "夜の明かりに浮かぶ赤瓦もロマンチックだねー。家族でゆっくり過ごそう。" },
+      { t: "video", day: 23, wx: "☀ 夏雲いっぱい",     src: "episodes/001/media/district_yaeyama_nl.mp4", cap: "八重山の夏景色をおすそ分け！開催まであと3か月きったよー。" },
+      { t: "emo",   day: 30, wx: "🌺 南風そよそよ",     k: "hibiscus", cap: "夏の暑さに負けない、真っ赤なハイビスカスをあなたにどうぞ！" }
+    ]
+  },
+
+  /* ===== 2027年9月（10輪目） ===== */
+  "9": {
+    word: "研修会まであと2か月！夕暮れの海辺で作戦会議もバッチリさー🌇",
+    pages: [
+      { t: "photo", day: 5,  wx: "🌇 黄金の夕焼け",     src: "assets/img/gag/oji_selfie_v6.webp", alt: "西海岸サンセットビーチのおじさん", cap: "黄金色の夕日とおじさんのシャツ、どっちが赤いか勝負さー！" },
+      { t: "photo", day: 13, wx: "🌙 穏やかな夜海",     src: "assets/img/night/s1_sea_n.webp", alt: "夜の沖縄の海", cap: "台風が過ぎたあとの空と海は、星までくっきり透き通るんだよー。" },
+      { t: "photo", day: 21, wx: "🌤 秋のきざし",       src: "episodes/001/media/district_hokubu_nl.jpg", alt: "沖縄・北部の風景", cap: "開催まであと2か月！各県の女性委員さんへお届けする準備も大詰めさー。" },
+      { t: "oji",   day: 28, wx: "🌺 南風そよそよ",     img: "scatter", alt: "花びらをまくハイビスカスおじさん", cap: "お迎えの花びらをたっぷりまいて、みなさんの到着を待ってるねー！" }
+    ]
+  },
+
+  /* ===== 2027年10月（11輪目） ===== */
+  "10": {
+    word: "来月はいよいよ沖縄開催！夜のゆんたく通りでさんぴん茶乾杯さー🍵",
+    pages: [
+      { t: "photo", day: 4,  wx: "🏮 やさしい夜風",     src: "assets/img/gag/oji_selfie_v11.webp", alt: "夜の提灯ゆんたく通りで乾杯するおじさん", cap: "きょうもおつかれさま！提灯ゆんたく通りで冷たいさんぴん茶乾杯さー。" },
+      { t: "photo", day: 12, wx: "☀ 爽やかな秋晴れ",   src: "assets/img/v10/s4_shuri.webp", alt: "青空の下の首里", cap: "10月の沖縄は風もさわやかで、まち歩きがいちばん気持ちいい季節だよー。" },
+      { t: "photo", day: 20, wx: "🌙 星きらめく夜",     src: "assets/img/night/s3_bridge_n.webp", alt: "夜の古宇利大橋", cap: "来月はいよいよ本番！飛行機のチケットや持ちものの確認もよろしくね。" },
+      { t: "emo",   day: 28, wx: "☀ 沖縄晴れ",         k: "good", cap: "あと少しで九州・沖縄の仲間が那覇に大集合！わくわくが止まらないさー。" }
+    ]
+  },
+
+  /* ===== 2027年11月（12輪目・満開！） ===== */
+  "11": {
+    word: "満開の12輪目！沖縄ハーバービューホテルへ、めんそーれー！！🎉",
+    pages: [
+      { t: "photo", day: 3,  wx: "☀ 秋の沖縄晴れ",     src: "assets/img/v10/s1_sea.webp", alt: "満開の季節を迎えた沖縄の海", cap: "いよいよ12輪目が満開！1年間いっしょに数えてくれてにふぇーでーびる！" },
+      { t: "photo", day: 10, wx: "☀ お出迎えびより",   src: "episodes/001/media/poster_nc.webp", alt: "41市町村の風景サムネイル", cap: "沖縄41市町村の想いを胸に、会場でお迎えする準備が整いましたさー。" },
+      { t: "art",   day: 16, wx: "✨ わくわく快晴",     src: "assets/img/m43/oji_dec4.webp", alt: "よろこぶハイビスカスおじさん", cap: "あす11月17日は沖縄ハーバービューホテルで会おうねー！ちむどんどん！" },
+      { t: "emo",   day: 17, wx: "🎉 満開のお祝い",     k: "party", cap: "めんそーれ沖縄！！みんなで笑って、悩みなんてかき回そうさー！！" }
+    ]
+  }
+};

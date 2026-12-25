@@ -2508,7 +2508,12 @@ html[data-tod="night"] .pane-window[data-pane-id="quiz"] .pane-bg-photo { backgr
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+}
+
+.diary-controls .pnav-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -5273,22 +5278,26 @@ video.ap-media {
 }
 
 .diary-dots {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 5px;
+  align-items: center;
+  gap: 4px;
 }
 
 .diary-dot {
-  width: 7px;
-  height: 7px;
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.28);
 }
 
 .diary-dot.is-on {
   background: var(--gold);
-  transform: scale(1.3);
+  transform: scale(1.35);
 }
 
 /* 9. Mobile Zero-Miss "次の問題へ ▶" Quiz Layout */

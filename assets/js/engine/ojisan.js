@@ -246,16 +246,22 @@
     }
   }
 
+  var preloadedMotionUrls = {};
+
   function swapOjisanImage(url, motionKey, stuntKind) {
     var imgEl = document.getElementById("hero-ojisan-img");
     if (!imgEl || !url) return;
     currentMotionKey = motionKey || currentMotionKey;
     if (stuntKind) playOjisanStunt(stuntKind);
 
-    if (imgEl.getAttribute("data-cur-src") === url) return;
+    if (imgEl.getAttribute("data-cur-src") === url) {
+      preloadedMotionUrls[url] = true;
+      return;
+    }
     var loader = new Image();
     loader.decoding = "async";
     loader.onload = function () {
+      preloadedMotionUrls[url] = true;
       imgEl.src = url;
       imgEl.setAttribute("data-cur-src", url);
     };
@@ -1035,15 +1041,62 @@
     }
   };
 
+  function startSequentialMotionPreload() {
+    var isDesktop = window.innerWidth >= 900;
+    if (MOTIONS.point) {
+      preloadedMotionUrls[isDesktop ? MOTIONS.point.full : MOTIONS.point.upper] = true;
+    }
+
+    var conn = null;
+    try {
+      conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    } catch (e) {}
+
+    var saveData = Boolean(conn && conn.saveData);
+    var eff = conn && conn.effectiveType ? String(conn.effectiveType).toLowerCase() : "";
+    var queue;
+    if (saveData || eff === "slow-2g" || eff === "2g") {
+      queue = ["kachashi"];
+    } else if (eff === "3g") {
+      queue = ["kachashi", "hibiscus", "laugh"];
+    } else {
+      queue = ["kachashi", "hibiscus", "laugh", "step", "sanshin", "pointUp", "surprise", "kiss", "sweat"];
+    }
+
+    var idx = 0;
+    function loadNext() {
+      if (idx >= queue.length) return;
+      if (document.body.classList.contains("modal-active")) {
+        setTimeout(loadNext, 1500);
+        return;
+      }
+      var key = queue[idx++];
+      var spec = MOTIONS[key];
+      if (!spec) {
+        loadNext();
+        return;
+      }
+      var url = (window.innerWidth >= 900) ? spec.full : spec.upper;
+      if (preloadedMotionUrls[url]) {
+        loadNext();
+        return;
+      }
+      var im = new Image();
+      im.decoding = "async";
+      var done = function () {
+        preloadedMotionUrls[url] = true;
+        setTimeout(loadNext, 420);
+      };
+      im.onload = done;
+      im.onerror = done;
+      im.src = url;
+    }
+
+    setTimeout(loadNext, 1500);
+  }
+
   function init() {
-    var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 1200); };
-    idle(function () {
-      var isDesktop = window.innerWidth >= 900;
-      Object.keys(MOTIONS).forEach(function (k) {
-        var im = new Image();
-        im.src = isDesktop ? MOTIONS[k].full : MOTIONS[k].upper;
-      });
-    });
+    startSequentialMotionPreload();
 
     speakNext();
 

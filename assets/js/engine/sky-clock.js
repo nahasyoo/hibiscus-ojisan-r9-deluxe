@@ -653,6 +653,18 @@
     setInterval(spawnShootingStar, 10000);
   }
 
+  function isLowBandwidthMode() {
+    try {
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (!conn) return false;
+      if (conn.saveData === true) return true;
+      var eff = String(conn.effectiveType || "").toLowerCase();
+      return eff === "slow-2g" || eff === "2g";
+    } catch (e) {
+      return false;
+    }
+  }
+
   function init() {
     buildStars();
     applyWorldState();
@@ -662,7 +674,7 @@
     initInteractiveBindings();
 
     var vid = document.getElementById("hero-bg-video");
-    if (vid && !reduceMotion) {
+    if (vid && !reduceMotion && !isLowBandwidthMode()) {
       vid.src = (window.__HP_BASE || "") + "assets/slots/hero_loop_v43e.mp4";
       var p = vid.play();
       if (p && p.catch) p.catch(function () {});
@@ -676,6 +688,7 @@
     currentTod: currentTod,
     currentTalkTodKey: currentTalkTodKey,
     currentWeather: function () { return currentWeather; },
+    isLowBandwidthMode: isLowBandwidthMode,
     prayToTeruteru: prayToTeruteru,
     spawnShootingStar: spawnShootingStar,
     getCalendarDaysLeft: function () {

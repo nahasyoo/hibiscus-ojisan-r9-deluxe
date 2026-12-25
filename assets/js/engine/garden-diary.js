@@ -152,7 +152,7 @@
       ? (firstPlan.y + "年" + firstPlan.label + " 〜 " + lastPlan.y + "年" + lastPlan.label)
       : (firstPlan.y + "年 " + firstPlan.label);
     var latestAlbum = album[String(lastPlan.m)] || {};
-    var coverWord = (latestAlbum.garden && latestAlbum.garden.word) || lastPlan.say;
+    var coverWord = latestAlbum.word || (latestAlbum.garden && latestAlbum.garden.word) || lastPlan.say;
 
     // Page 0: Cloth-bound Hardcover ("表紙")
     list.push({
@@ -164,45 +164,68 @@
       word: coverWord
     });
 
+    function resolveDiaryItemMedia(it) {
+      if (!it) return null;
+      if (it.t === "photo") {
+        return { type: "photo", src: BASE + it.src, alt: it.alt || "" };
+      }
+      if (it.t === "video") {
+        return { type: "video", src: BASE + it.src };
+      }
+      if (it.t === "art") {
+        return { type: "art", src: BASE + it.src, alt: it.alt || "" };
+      }
+      if (it.t === "oji") {
+        return { type: "art", src: OJI_ART_MAP[it.img] || (BASE + "assets/img/motions/m02_kachashi.webp"), alt: it.alt || "" };
+      }
+      if (it.t === "emo") {
+        var em = EMO_MAP[it.k] || EMO_MAP.hibiscus;
+        return { type: "art", src: em[0], fallbackCap: em[1] };
+      }
+      return null;
+    }
+
     // Count diary entries so each entry shows "1 / N"
     var rawEntries = [];
     for (var i = 0; i < blooms; i++) {
       var plan = MONTHS_PLAN[i];
       var mData = album[String(plan.m)] || {};
+      var monthWord = mData.word || (mData.garden && mData.garden.word) || plan.say;
       var mEntries = [];
-      ["garden", "sea", "fukugi"].forEach(function (secKey, sIdx) {
-        var sec = mData[secKey];
-        if (!sec || !sec.items || !sec.items.length) return;
-        sec.items.slice(0, sIdx === 0 ? 3 : 1).forEach(function (it, itemIdx) {
-          var media = null;
-          if (it.t === "photo") {
-            media = { type: "photo", src: BASE + it.src, alt: it.alt || "" };
-          } else if (it.t === "video") {
-            media = { type: "video", src: BASE + it.src };
-          } else if (it.t === "oji") {
-            media = { type: "art", src: OJI_ART_MAP[it.img] || (BASE + "assets/img/motions/m02_kachashi.webp") };
-          } else if (it.t === "emo") {
-            var em = EMO_MAP[it.k] || EMO_MAP.hibiscus;
-            media = { type: "art", src: em[0], fallbackCap: em[1] };
-          }
-          if (media) {
-            var dayNum = it.day || Math.min(28, 3 + mEntries.length * 5);
-            var wdName = WD[new Date(plan.y, plan.m - 1, dayNum).getDay()];
-            mEntries.push({
-              y: plan.y,
-              m: plan.m,
-              day: dayNum,
-              wd: wdName,
-              wx: it.wx || (mEntries.length % 2 === 0 ? "☀ ぽかぽか沖縄晴れ" : "🌺 南風そよそよ"),
-              cap: it.cap || (media.fallbackCap || sec.word || plan.say),
-              media: media
-            });
-          }
+
+      function pushEntry(it, defaultCap) {
+        var media = resolveDiaryItemMedia(it);
+        if (!media) return;
+        var dayNum = it.day || Math.min(28, 3 + mEntries.length * 5);
+        var wdName = WD[new Date(plan.y, plan.m - 1, dayNum).getDay()];
+        mEntries.push({
+          y: plan.y,
+          m: plan.m,
+          day: dayNum,
+          wd: wdName,
+          wx: it.wx || (mEntries.length % 2 === 0 ? "☀ ぽかぽか沖縄晴れ" : "🌺 南風そよそよ"),
+          cap: it.cap || (media.fallbackCap || defaultCap || plan.say),
+          media: media
         });
-      });
+      }
+
+      if (Array.isArray(mData.pages) && mData.pages.length) {
+        mData.pages.forEach(function (it) {
+          pushEntry(it, monthWord);
+        });
+      } else {
+        ["garden", "sea", "fukugi"].forEach(function (secKey, sIdx) {
+          var sec = mData[secKey];
+          if (!sec || !sec.items || !sec.items.length) return;
+          sec.items.slice(0, sIdx === 0 ? 3 : 1).forEach(function (it) {
+            pushEntry(it, sec.word);
+          });
+        });
+      }
+
       rawEntries.push({
         plan: plan,
-        word: (mData.garden && mData.garden.word) || plan.say,
+        word: monthWord,
         entries: mEntries
       });
     }
