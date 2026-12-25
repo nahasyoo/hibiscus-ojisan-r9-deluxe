@@ -80,7 +80,7 @@
       mainBgm = document.getElementById("bgm");
       if (mainBgm && !mainBgm.getAttribute("src")) {
         var primary = mainBgm.getAttribute("data-src") || (BASE + "assets/audio/theme.mp3");
-        var fallback = mainBgm.getAttribute("data-file") || (BASE + "ハイビスカスおじさん_テーマ_軽量版.mp3");
+        var fallback = mainBgm.getAttribute("data-file") || (BASE + "assets/audio/theme.mp3");
         mainBgm.src = primary;
         mainBgm.loop = true;
         mainBgm.addEventListener("error", function onErr() {

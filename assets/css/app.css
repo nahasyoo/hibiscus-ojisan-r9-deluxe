@@ -2826,7 +2826,13 @@ html[data-tod="night"] .pane-window[data-pane-id="quiz"] .pane-bg-photo { backgr
   font-weight: 900;
   white-space: nowrap;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-  animation: bubblePop 0.25s ease;
+  animation: gagPopSayIn 0.25s cubic-bezier(.22, 1.25, .36, 1);
+}
+
+@keyframes gagPopSayIn {
+  0% { opacity: 0; transform: translate(-50%, -100%) scale(0.86); }
+  65% { opacity: 1; transform: translate(-50%, -100%) scale(1.03); }
+  100% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
 }
 
 .gag-selfie-card {
@@ -5399,7 +5405,13 @@ video.ap-media {
   text-align: center;
   color: #fff;
   pointer-events: none;
-  animation: bubbleUpbeatBounce 0.3s ease;
+  animation: camFinderPopIn 0.3s cubic-bezier(.22, 1.3, .36, 1);
+}
+
+@keyframes camFinderPopIn {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.86); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 .cam-finder-label {
@@ -5423,6 +5435,84 @@ video.ap-media {
   font-size: 2rem;
   font-weight: 900;
   color: #fff;
+}
+
+.cam-finder-num.is-tick {
+  animation: camNumTick 0.26s cubic-bezier(.22, 1.4, .36, 1);
+}
+
+@keyframes camNumTick {
+  0% { transform: scale(0.76); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* Mobile 1-Tap New Delivery Bar (above main menu button) */
+.mobile-menu-bar {
+  gap: 6px;
+}
+
+.mobile-latest-bar {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, rgba(0, 150, 180, 0.92), rgba(4, 78, 118, 0.95));
+  border: 1.5px solid rgba(255, 232, 162, 0.85);
+  box-shadow: 0 6px 16px rgba(10, 24, 48, 0.36);
+  text-align: left;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.mobile-latest-bar:active {
+  transform: scale(0.98);
+}
+
+.mlb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 232, 162, 0.24);
+  border: 1px solid rgba(255, 232, 162, 0.65);
+  color: var(--gold-bright);
+  font-size: 0.7rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.mlb-badge.is-unseen {
+  background: linear-gradient(135deg, #ff2f6d, #ff7b39);
+  border-color: #fff6b8;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(255, 92, 138, 0.65);
+}
+
+.mlb-title {
+  font-size: 0.79rem;
+  font-weight: 900;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.mlb-cta {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  .menu-main-btn {
+    padding: 8px 14px;
+  }
 }
 
 .fx-cam-flash {

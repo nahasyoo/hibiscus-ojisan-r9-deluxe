@@ -372,19 +372,26 @@
     finder.className = "fx-cam-countdown";
     finder.innerHTML =
       '<span class="cam-finder-label">📷 おじさんが記念撮影を準備中…</span>' +
-      '<strong class="cam-finder-num" id="fx-cam-num">3</strong>';
+      '<strong class="cam-finder-num is-tick" id="fx-cam-num">3</strong>';
     ov.appendChild(finder);
     if (window.HPAudio) window.HPAudio.playTinySynth("pop");
 
-    gagLater(function () {
+    function pulseCamNum(val) {
       var numEl = document.getElementById("fx-cam-num");
-      if (numEl) numEl.textContent = "2";
+      if (!numEl) return;
+      numEl.textContent = val;
+      numEl.classList.remove("is-tick");
+      void numEl.offsetWidth;
+      numEl.classList.add("is-tick");
+    }
+
+    gagLater(function () {
+      pulseCamNum("2");
       if (window.HPAudio) window.HPAudio.playTinySynth("pop");
     }, 520);
 
     gagLater(function () {
-      var numEl = document.getElementById("fx-cam-num");
-      if (numEl) numEl.textContent = "1";
+      pulseCamNum("1");
       if (window.HPAudio) window.HPAudio.playTinySynth("upbeat");
     }, 1040);
 

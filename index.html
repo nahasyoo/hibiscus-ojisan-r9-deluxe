@@ -58,7 +58,7 @@
 
   <link rel="preload" as="image" href="assets/img/motions/m09_point_u.webp" media="(max-width: 899px)">
   <link rel="preload" as="image" href="assets/img/motions/m09_point.webp" media="(min-width: 900px)">
-  <link rel="stylesheet" href="assets/css/app.css?v=deluxe3">
+  <link rel="stylesheet" href="assets/css/app.css?v=deluxe4">
 </head>
 <body>
   <!-- 共通SVGシンボル（ハイビスカス開花・つぼみ） -->
@@ -256,6 +256,11 @@
         <!-- ナビゲーション（スマホ：大型メニューボタン、PC：4枚の沖縄写真カード） -->
         <nav class="nav-zone" aria-label="コンテンツメニュー">
           <div class="mobile-menu-bar">
+            <button type="button" class="mobile-latest-bar" id="mobile-latest-ep-btn" data-open-pane="sea">
+              <span class="mlb-badge is-unseen" data-latest-ep-badge>🎬 新着</span>
+              <span class="mlb-title" data-latest-ep-bar-text>今月のお届け：第1回「41市町村の風景」</span>
+              <span class="mlb-cta">見る ▶</span>
+            </button>
             <button type="button" class="menu-main-btn" id="menu-open-btn">
               <span class="menu-finger" aria-hidden="true">👉</span>
               <span class="menu-btn-copy">
@@ -537,26 +542,25 @@
 
   <!-- テーマ曲BGM -->
   <audio id="bgm" preload="none"
-         data-src="assets/audio/theme.mp3"
-         data-file="ハイビスカスおじさん_テーマ_軽量版.mp3"></audio>
+         data-src="assets/audio/theme.mp3"></audio>
 
   <!-- データファイル（毎月更新・台詞・絵日記・クイズ・アトラクション） -->
-  <script src="hp-config.js?v=deluxe3"></script>
-  <script src="episodes-data.js?v=deluxe3"></script>
-  <script src="assets/js/oji-lines.js?v=deluxe3"></script>
-  <script src="assets/js/album-data.js?v=deluxe3"></script>
-  <script src="assets/js/quiz-data.js?v=deluxe3"></script>
-  <script src="assets/js/quiz-img.js?v=deluxe3"></script>
-  <script src="assets/js/engine/attractions-data.js?v=deluxe3"></script>
+  <script src="hp-config.js?v=deluxe4"></script>
+  <script src="episodes-data.js?v=deluxe4"></script>
+  <script src="assets/js/oji-lines.js?v=deluxe4"></script>
+  <script src="assets/js/album-data.js?v=deluxe4"></script>
+  <script src="assets/js/quiz-data.js?v=deluxe4"></script>
+  <script src="assets/js/quiz-img.js?v=deluxe4"></script>
+  <script src="assets/js/engine/attractions-data.js?v=deluxe4"></script>
 
-  <!-- Deluxe v3 エンジン -->
-  <script src="assets/js/engine/audio.js?v=deluxe3"></script>
-  <script src="assets/js/engine/sky-clock.js?v=deluxe3"></script>
-  <script src="assets/js/engine/ojisan.js?v=deluxe3"></script>
-  <script src="assets/js/engine/playgrounds.js?v=deluxe3"></script>
-  <script src="assets/js/engine/theater.js?v=deluxe3"></script>
-  <script src="assets/js/engine/garden-diary.js?v=deluxe3"></script>
-  <script src="assets/js/engine/quiz.js?v=deluxe3"></script>
-  <script src="assets/js/engine/app.js?v=deluxe3"></script>
+  <!-- Deluxe v4 エンジン -->
+  <script src="assets/js/engine/audio.js?v=deluxe4"></script>
+  <script src="assets/js/engine/sky-clock.js?v=deluxe4"></script>
+  <script src="assets/js/engine/ojisan.js?v=deluxe4"></script>
+  <script src="assets/js/engine/playgrounds.js?v=deluxe4"></script>
+  <script src="assets/js/engine/theater.js?v=deluxe4"></script>
+  <script src="assets/js/engine/garden-diary.js?v=deluxe4"></script>
+  <script src="assets/js/engine/quiz.js?v=deluxe4"></script>
+  <script src="assets/js/engine/app.js?v=deluxe4"></script>
 </body>
 </html>

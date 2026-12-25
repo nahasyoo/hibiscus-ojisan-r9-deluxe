@@ -70,10 +70,70 @@
     showToast("📅 カレンダー予定ファイルを保存しました");
   }
 
+  function escapeHtml(str) {
+    return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function formatSwitchContact(raw) {
+    var val = String(raw || "").trim();
+    if (!val) return "";
+    if (/^https?:\/\//i.test(val)) {
+      return '<a class="venue-link" href="' + escapeHtml(val) + '" target="_blank" rel="noopener">' + escapeHtml(val) + ' ↗</a>';
+    }
+    if (val.indexOf("@") >= 0 && !/\s/.test(val)) {
+      return '<a class="venue-link" href="mailto:' + escapeHtml(val) + '">' + escapeHtml(val) + '</a>';
+    }
+    if (/^[\d\-\+\(\)\s]{9,}$/.test(val)) {
+      var tel = val.replace(/[^\d\+]/g, "");
+      return '<a class="venue-link" href="tel:' + escapeHtml(tel) + '">' + escapeHtml(val) + '</a>';
+    }
+    return escapeHtml(val);
+  }
+
+  function isEpisodeSeen(epId) {
+    if (!epId) return false;
+    try { return localStorage.getItem("hp-seen-ep-" + epId) === "1"; } catch (e) { return false; }
+  }
+
+  function markEpisodeSeen(epId) {
+    if (!epId) return;
+    try { localStorage.setItem("hp-seen-ep-" + epId, "1"); } catch (e) {}
+  }
+
+  function refreshLatestDeliveryUi() {
+    var eps = window.HPTheater ? window.HPTheater.getPublishedEpisodes() : [];
+    var latest = eps[0];
+    if (!latest) return;
+    var subText = (latest.label || "") + "「" + (latest.title || "") + "」";
+    var barText = (latest.label || "") + (latest.month ? "（" + latest.month + "）" : "") + "「" + (latest.title || "") + "」";
+    var unseen = !isEpisodeSeen(latest.id);
+
+    document.querySelectorAll("[data-latest-ep-sub]").forEach(function (el) {
+      el.textContent = subText;
+    });
+    document.querySelectorAll("[data-latest-ep-bar-text]").forEach(function (el) {
+      el.textContent = barText;
+    });
+    document.querySelectorAll("[data-latest-ep-badge]").forEach(function (el) {
+      el.textContent = unseen ? "🎬 新着" : "🎬 今月号";
+      el.classList.toggle("is-unseen", unseen);
+    });
+  }
+
+  var pendingOpen = null;
+
   function mountInfoPane(container) {
     if (!container) return;
+    var sw = window.HP_SWITCH || {};
     var infoLines = window.HPOjisan ? window.HPOjisan.buildLinesForChapter("info") : [];
     var sayLine = infoLines[0] || "沖縄ハーバービューホテルで、満開の笑顔で待ってるさー！";
+    var datePrefix = sw.datePrefix ? escapeHtml(sw.datePrefix) : "";
+    var dateSuffix = sw.dateSuffix ? escapeHtml(sw.dateSuffix) : "";
+    var venueVisible = sw.venueVisible !== false;
+    var contactHtml = formatSwitchContact(sw.contact);
+    var contactLabel = escapeHtml(sw.contactLabel || "お問い合わせ");
+    var guidelineUrl = String(sw.guidelineUrl || "").trim();
+    var guidelineLabel = escapeHtml(sw.guidelineLabel || "📄 開催要領を見る");
 
     container.innerHTML =
       '<p class="sec-kicker">ごあんない 開催概要・アクセス</p>' +
@@ -82,14 +142,17 @@
       '<div class="info-layout">' +
         '<div class="info-card">' +
           '<dl class="info-dl">' +
-            '<div><dt>開催日時</dt><dd>令和9年（2027年）11月17日（水）14:00 から<br>11月18日（木）11:00 まで</dd></div>' +
-            '<div><dt>会場</dt><dd>沖縄ハーバービューホテル<br><span style="font-size:0.86rem;font-weight:700;opacity:0.88;">〒900-0021 沖縄県那覇市泉崎 2-46</span></dd></div>' +
+            '<div><dt>開催日時</dt><dd>' + datePrefix + '令和9年（2027年）11月17日（水）14:00 から<br>11月18日（木）11:00 まで' + dateSuffix + '</dd></div>' +
+            (venueVisible ? '<div><dt>会場</dt><dd>沖縄ハーバービューホテル<br><span style="font-size:0.86rem;font-weight:700;opacity:0.88;">〒900-0021 沖縄県那覇市泉崎 2-46</span></dd></div>' : '') +
             '<div><dt>対象・趣旨</dt><dd style="font-size:0.92rem;font-weight:700;">九州・沖縄各県の農業委員会女性委員および関係事務局を対象としたブロック研修会です（詳細要領は確定次第、順次ご案内いたします）。</dd></div>' +
+            (contactHtml ? '<div><dt>' + contactLabel + '</dt><dd style="font-size:0.94rem;font-weight:800;">' + contactHtml + '</dd></div>' : '') +
           '</dl>' +
           '<div class="info-actions-row">' +
             '<a class="action-btn action-btn-gold" href="https://oka-hvh.com/" target="_blank" rel="noopener">🏨 ホテル公式サイトを見る ↗</a>' +
+            '<a class="action-btn action-btn-outline" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%A5%E3%83%BC%E3%83%9B%E3%83%86%E3%83%AB+%E9%82%A3%E8%A6%87%E5%B8%82%E6%B3%89%E5%B4%8E2-46" target="_blank" rel="noopener">📍 Googleマップで場所を開く ↗</a>' +
             '<a class="action-btn action-btn-outline" href="' + buildGoogleCalendarUrl() + '" target="_blank" rel="noopener">📅 Googleカレンダー登録</a>' +
             '<button type="button" class="action-btn action-btn-outline" data-download-ics>📲 スマホ予定表(.ics)保存</button>' +
+            (guidelineUrl ? '<a class="action-btn action-btn-gold" href="' + escapeHtml(guidelineUrl) + '" target="_blank" rel="noopener">' + guidelineLabel + ' ↗</a>' : '') +
           '</div>' +
           '<h3 style="margin:20px 0 6px;font-size:0.95rem;color:var(--gold-bright);">✈️ 那覇空港から会場へのアクセス目安</h3>' +
           '<ul class="access-steps">' +
@@ -140,6 +203,11 @@
       }
       if (window.HPOjisan) {
         window.HPOjisan.burstPetalsAt(window.innerWidth / 2, window.innerHeight * 0.45, 20);
+      }
+      if (pendingOpen) {
+        var req = pendingOpen;
+        pendingOpen = null;
+        openPane(req.pane, null, req.ep);
       }
     }
 
@@ -231,6 +299,12 @@
     // Lazy-mount or update pane content
     if (paneId === "sea") {
       var seaBox = document.getElementById("pane-content-sea");
+      var epsList = window.HPTheater ? window.HPTheater.getPublishedEpisodes() : [];
+      var targetEpId = episodeId || (epsList[0] && epsList[0].id);
+      if (targetEpId) {
+        markEpisodeSeen(targetEpId);
+        refreshLatestDeliveryUi();
+      }
       if (!theaterInstance) {
         theaterInstance = window.HPTheater.mount(seaBox, episodeId);
       } else if (episodeId) {
@@ -622,18 +696,34 @@
     var flatBtn = document.getElementById("flat-toggle-btn");
     if (flatBtn) flatBtn.addEventListener("click", toggleFlatMode);
 
-    // Populate latest episode subtitle dynamically on portal cards
-    var eps = window.HPTheater ? window.HPTheater.getPublishedEpisodes() : [];
-    var latest = eps[0];
-    if (latest) {
-      document.querySelectorAll("[data-latest-ep-sub]").forEach(function (el) {
-        el.textContent = (latest.label || "") + "「" + (latest.title || "") + "」";
-      });
-    }
+    // Populate latest episode subtitle & mobile 1-tap new delivery bar
+    refreshLatestDeliveryUi();
 
-    // URL Hash deep-linking (#sea, #info, #garden, #quiz)
-    var h = location.hash.replace("#", "");
-    if (["sea", "info", "garden", "quiz"].indexOf(h) >= 0) openPane(h);
+    // URL query (?ep=001 / ?pane=sea|info|garden|quiz) & hash (#sea, #info, #garden, #quiz) deep-linking
+    var targetPane = null;
+    var targetEp = null;
+    try {
+      var params = new URLSearchParams(location.search);
+      var qEp = params.get("ep");
+      var qPane = params.get("pane");
+      if (qEp) {
+        targetPane = "sea";
+        targetEp = qEp;
+      } else if (qPane && ["sea", "info", "garden", "quiz"].indexOf(qPane) >= 0) {
+        targetPane = qPane;
+      }
+    } catch (e) {}
+    if (!targetPane) {
+      var h = location.hash.replace("#", "");
+      if (["sea", "info", "garden", "quiz"].indexOf(h) >= 0) targetPane = h;
+    }
+    if (targetPane) {
+      if (document.documentElement.classList.contains("gate-on")) {
+        pendingOpen = { pane: targetPane, ep: targetEp };
+      } else {
+        openPane(targetPane, null, targetEp);
+      }
+    }
   }
 
   window.HPApp = {

@@ -58,7 +58,7 @@ window.HP_EPISODES = {
           duration: "約7秒",
           thumb: "episodes/001/media/district_miyako_nl.jpg",
           munis: ["宮古島市","多良間村"],
-          src: "episodes/001/media/district_miyako_nl.jpg".replace(".jpg", ".mp4")
+          src: "episodes/001/media/district_miyako_nl.mp4"
         },
         {
           id: "yaeyama",
