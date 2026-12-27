@@ -912,12 +912,16 @@ html[data-tod="night"] .countdown-banner {
 
 /* Speech Bubble */
 .oji-bubble {
+  --bub-bg: var(--ivory);
+  --bub-border: var(--hibiscus-border);
+  --bub-border-style: solid;
+  --bub-border-w: 3px;
   position: relative;
-  background: var(--ivory);
+  background: var(--bub-bg);
   color: var(--ink-dark);
   border-radius: 22px;
-  padding: clamp(12px, 2vw, 15px) clamp(17px, 3vw, 22px) clamp(10px, 1.6vw, 12px);
-  border: 3px solid var(--hibiscus-border);
+  padding: clamp(12px, 2vw, 15px) clamp(15px, 2.8vw, 20px) clamp(10px, 1.6vw, 12px);
+  border: var(--bub-border-w) var(--bub-border-style) var(--bub-border);
   box-shadow: 0 10px 26px rgba(32, 8, 44, 0.28);
   cursor: pointer;
   user-select: none;
@@ -929,22 +933,35 @@ html[data-tod="night"] .countdown-banner {
   position: absolute;
   inset: 4px;
   border-radius: 16px;
-  border: 1.5px dashed rgba(229, 23, 72, 0.28);
+  border: 1.5px dashed rgba(229, 23, 72, 0.24);
   pointer-events: none;
 }
 
-/* Bubble pointer tail toward Ojisan on the right */
+/* Bubble pointer tail toward Ojisan on the right (mobile) */
 .oji-bubble::after {
   content: "";
   position: absolute;
-  right: -13px;
+  right: -10px;
   top: 46%;
-  width: 15px;
-  height: 15px;
-  background: var(--ivory);
-  border-top: 3px solid var(--hibiscus-border);
-  border-right: 3px solid var(--hibiscus-border);
+  width: 14px;
+  height: 14px;
+  background: var(--bub-bg);
+  border-top: var(--bub-border-w) var(--bub-border-style) var(--bub-border);
+  border-right: var(--bub-border-w) var(--bub-border-style) var(--bub-border);
   transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Info pane Ojisan sits underneath the bubble even on mobile */
+.info-oji-welcome .oji-bubble::after {
+  right: auto;
+  left: 50%;
+  top: auto;
+  bottom: -10px;
+  border-top: none;
+  border-right: var(--bub-border-w) var(--bub-border-style) var(--bub-border);
+  border-bottom: var(--bub-border-w) var(--bub-border-style) var(--bub-border);
+  transform: translateX(-50%) rotate(45deg);
 }
 
 .oji-bubble:hover {
@@ -964,10 +981,12 @@ html[data-tod="night"] .countdown-banner {
 
 .bubble-flower-pin {
   position: absolute;
-  top: -9px;
-  left: 12px;
-  font-size: 1.05rem;
-  filter: drop-shadow(0 2px 3px rgba(229, 23, 72, 0.3));
+  top: -12px;
+  left: -7px;
+  font-size: 1.1rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 3px rgba(229, 23, 72, 0.32));
+  pointer-events: none;
 }
 
 .bubble-lead {
@@ -983,7 +1002,7 @@ html[data-tod="night"] .countdown-banner {
   margin: 0;
   font-size: clamp(0.86rem, 2.65vw, 1.04rem);
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.52;
   color: var(--ink-dark);
   overflow-wrap: anywhere;
 }
@@ -1546,8 +1565,8 @@ html[data-tod="night"] .share-tagline .hl-hib {
     top: auto;
     bottom: -10px;
     border-top: none;
-    border-right: 3px solid var(--hibiscus-border);
-    border-bottom: 3px solid var(--hibiscus-border);
+    border-right: var(--bub-border-w) var(--bub-border-style) var(--bub-border);
+    border-bottom: var(--bub-border-w) var(--bub-border-style) var(--bub-border);
     transform: translateX(-50%) rotate(45deg);
   }
 
@@ -2610,23 +2629,39 @@ html[data-tod="night"] .pane-window[data-pane-id="quiz"] .pane-bg-photo { backgr
 }
 
 .quiz-bubble {
+  --qbub-bg: var(--ivory);
+  --qbub-border: var(--hibiscus-border);
   position: relative;
   padding: 14px 16px;
   border-radius: 20px;
-  background: var(--ivory);
+  background: var(--qbub-bg);
   color: var(--ink-dark);
-  border: 3px solid var(--hibiscus-border);
+  border: 3px solid var(--qbub-border);
   box-shadow: var(--shadow-soft);
 }
 
+.quiz-bubble::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 28px;
+  width: 13px;
+  height: 13px;
+  background: var(--qbub-bg);
+  border-left: 3px solid var(--qbub-border);
+  border-bottom: 3px solid var(--qbub-border);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
 .quiz-bubble.is-ok {
-  border-color: #ff477e;
-  background: #fff7fa;
+  --qbub-border: #ff477e;
+  --qbub-bg: #fff7fa;
 }
 
 .quiz-bubble.is-ng {
-  border-color: #7ea8d8;
-  background: #f7fbff;
+  --qbub-border: #7ea8d8;
+  --qbub-bg: #f7fbff;
 }
 
 .quiz-q-meta {
@@ -3333,12 +3368,9 @@ html.bgm-playing .oji-img {
 
 /* Tempo 1: SLOW (ゆったり島風 — gentle drift & airy phrase fade) */
 .oji-bubble[data-tempo="slow"] {
-  border-color: #6bc7b8;
+  --bub-border: #6bc7b8;
+  --bub-bg: #f6fdfb;
   background: linear-gradient(180deg, #fffefb, #f4fcf9);
-}
-.oji-bubble[data-tempo="slow"]::after {
-  background: #f8fdfb;
-  border-color: #6bc7b8;
 }
 .oji-bubble[data-tempo="slow"] .bubble-mood-tag {
   background: rgba(16, 155, 132, 0.14);
@@ -3363,7 +3395,8 @@ html.bgm-playing .oji-img {
 
 /* Tempo 2: UPBEAT (リズミカル — bouncy pop & dancing phrases) */
 .oji-bubble[data-tempo="upbeat"] {
-  border-color: #ff6e96;
+  --bub-border: #ff6e96;
+  --bub-bg: #fff6f8;
   background: linear-gradient(180deg, #fffdf7, #fff4f7);
 }
 .oji-bubble[data-tempo="upbeat"].is-pop {
@@ -3388,8 +3421,9 @@ html.bgm-playing .oji-img {
 
 /* Tempo 3: IMPACT (でーじびっくり — comic zoom slam!) */
 .oji-bubble[data-tempo="impact"] {
-  border-color: #ff3b6b;
-  border-width: 3.5px;
+  --bub-border: #ff3b6b;
+  --bub-border-w: 3.5px;
+  --bub-bg: #fff3f6;
   background: linear-gradient(180deg, #fffbe8, #fff0f4);
   box-shadow: 0 12px 30px rgba(229, 23, 72, 0.34), 0 0 0 3px rgba(255, 217, 90, 0.48);
 }
@@ -3416,15 +3450,15 @@ html.bgm-playing .oji-img {
   100% { opacity: 1; transform: scale(1); }
 }
 
-/* Tempo 4: WHISPER (ここだけの話 — secret dashed twilight card) */
+/* Tempo 4: WHISPER (ここだけの話 — secret twilight card with clean solid tail) */
 .oji-bubble[data-tempo="whisper"] {
-  border-style: dashed;
-  border-color: #9f7aea;
+  --bub-border: #9f7aea;
+  --bub-border-style: solid;
+  --bub-bg: #f6f2ff;
   background: linear-gradient(180deg, #fcfaff, #f4efff);
 }
-.oji-bubble[data-tempo="whisper"]::after {
-  background: #f6f2ff;
-  border-color: #9f7aea;
+.oji-bubble[data-tempo="whisper"]::before {
+  border-color: rgba(159, 122, 234, 0.42);
 }
 .oji-bubble[data-tempo="whisper"] .bubble-mood-tag {
   background: rgba(128, 90, 213, 0.16);
@@ -3445,13 +3479,10 @@ html.bgm-playing .oji-img {
 
 /* Tempo 5: QUESTION (おじさんから質問！ — inviting golden-hibiscus glow) */
 .oji-bubble[data-tempo="question"] {
-  border-color: #f59e0b;
+  --bub-border: #f59e0b;
+  --bub-bg: #fff9e6;
   background: linear-gradient(180deg, #fffef7, #fff7e0);
   box-shadow: 0 12px 30px rgba(32, 8, 44, 0.32), 0 0 0 3px rgba(255, 217, 90, 0.55);
-}
-.oji-bubble[data-tempo="question"]::after {
-  background: #fff9e6;
-  border-color: #f59e0b;
 }
 .oji-bubble[data-tempo="question"] .bubble-mood-tag {
   background: linear-gradient(135deg, #d97706, #f59e0b);
@@ -4240,25 +4271,45 @@ html.bgm-playing .oji-img {
 
 .reply-choice-btn {
   position: relative;
-  flex: 1 1 148px;
+  flex: 1 1 140px;
   max-width: 240px;
   min-height: 38px;
   padding: 6px 12px;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: keep-all;
 }
 
-/* Upward mini speech-bubble tail on Yes/No reply bubbles */
+/* Upward mini speech-bubble tail on Yes/No reply bubbles (clean solid fill per variant) */
 .reply-choice-btn::before {
   content: "";
   position: absolute;
   top: -6px;
   left: 24px;
-  width: 9px;
-  height: 9px;
-  background: inherit;
-  border-top: inherit;
-  border-left: inherit;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-top: 2px solid #4fc3dc;
+  border-left: 2px solid #4fc3dc;
   transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.reply-choice-btn.is-yes::before {
+  background: #ff455e;
+  border-top-color: #ffd970;
+  border-left-color: #ffd970;
+}
+
+.reply-choice-btn.is-no::before {
+  background: #ffffff;
+  border-top-color: #4fc3dc;
+  border-left-color: #4fc3dc;
+}
+
+.reply-choice-btn.is-more::before {
+  background: #fff0a8;
+  border-top-color: #f59e0b;
+  border-left-color: #f59e0b;
 }
 
 @media (max-width: 899px) {
@@ -5633,4 +5684,198 @@ video.ap-media {
 .selfie-next-btn:hover {
   transform: translateY(-1px);
   filter: brightness(1.05);
+}
+
+/* ==========================================================================
+   21. UNIFIED "🎮 おじさんと遊ぶ" PLAY HUB (Quiz / Omikuji / Mixer / Sanshin)
+   ========================================================================== */
+.play-hub-heading {
+  margin: 0 0 4px !important;
+  font-size: clamp(1.22rem, 4.2vw, 1.7rem) !important;
+}
+
+.play-hub-lead {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: rgba(255, 246, 224, 0.92);
+}
+
+.play-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.play-hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 14px 13px 12px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(46, 16, 68, 0.9), rgba(24, 10, 44, 0.94));
+  border: 2px solid rgba(255, 224, 130, 0.45);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s cubic-bezier(.22, 1.25, .36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.play-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-bright);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+}
+
+.play-hub-card:active {
+  transform: scale(0.97);
+}
+
+.play-hub-card.is-quiz {
+  background: linear-gradient(155deg, rgba(164, 22, 74, 0.9), rgba(66, 12, 54, 0.94));
+  border-color: rgba(255, 168, 198, 0.65);
+}
+
+.play-hub-card.is-omikuji {
+  background: linear-gradient(155deg, rgba(182, 56, 36, 0.9), rgba(74, 18, 42, 0.94));
+  border-color: rgba(255, 217, 90, 0.72);
+}
+
+.play-hub-card.is-mixer {
+  background: linear-gradient(155deg, rgba(14, 114, 140, 0.9), rgba(14, 34, 72, 0.94));
+  border-color: rgba(114, 232, 245, 0.65);
+}
+
+.play-hub-card.is-sanshin {
+  background: linear-gradient(155deg, rgba(122, 42, 152, 0.9), rgba(40, 14, 74, 0.94));
+  border-color: rgba(216, 170, 255, 0.65);
+}
+
+.phc-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.phc-icon {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.phc-badge {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 236, 168, 0.5);
+  color: var(--gold-bright);
+  font-size: 0.68rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.phc-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.96rem, 3.2vw, 1.15rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.phc-desc {
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: rgba(255, 246, 228, 0.88);
+  flex: 1 1 auto;
+}
+
+.phc-go {
+  margin-top: 4px;
+  align-self: flex-end;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 220, 108, 0.22);
+  border: 1px solid rgba(255, 220, 108, 0.62);
+  color: var(--gold-bright);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.play-active-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(255, 230, 150, 0.3);
+}
+
+.play-back-btn {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 228, 138, 0.7);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.play-back-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.play-mini-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.play-mini-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.play-mini-pill {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.73rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.play-mini-pill.is-active {
+  background: linear-gradient(135deg, #ffd95a, #ff9f43);
+  border-color: #fff3c4;
+  color: #361028;
+  font-weight: 900;
+}
+
+@media (max-width: 440px) {
+  .play-hub-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .play-hub-card {
+    padding: 11px 13px;
+    gap: 4px;
+  }
+  .phc-desc {
+    font-size: 0.74rem;
+  }
 }

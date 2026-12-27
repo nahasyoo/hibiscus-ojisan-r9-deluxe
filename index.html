@@ -59,7 +59,7 @@
 
   <link rel="preload" as="image" href="assets/img/motions/m09_point_u.webp" media="(max-width: 899px)">
   <link rel="preload" as="image" href="assets/img/motions/m09_point.webp" media="(min-width: 900px)">
-  <link rel="stylesheet" href="assets/css/app.css?v=deluxe5">
+  <link rel="stylesheet" href="assets/css/app.css?v=deluxe6">
 </head>
 <body>
   <!-- 共通SVGシンボル（ハイビスカス開花・つぼみ） -->
@@ -266,7 +266,7 @@
               <span class="menu-finger" aria-hidden="true">👉</span>
               <span class="menu-btn-copy">
                 <span class="menu-btn-title">メニューを見る</span>
-                <span class="menu-btn-sub">今月のお届け・会場・花畑と絵日記・クイズ</span>
+                <span class="menu-btn-sub">今月のお届け・会場・花畑・おじさんと遊ぶ</span>
               </span>
               <span class="menu-btn-arrow" aria-hidden="true">▶</span>
             </button>
@@ -303,9 +303,9 @@
               </li>
               <li>
                 <button type="button" class="portal-card card-quiz" data-open-pane="quiz">
-                  <span class="pc-top-row"><span class="pc-kicker">おたのしみ・4択5問</span></span>
+                  <span class="pc-top-row"><span class="pc-kicker">おたのしみ・4つの遊び</span></span>
                   <span class="pc-title">おじさんと遊ぶ</span>
-                  <span class="pc-sub">農業・料理・島のことば！沖縄クイズ</span>
+                  <span class="pc-sub">沖縄クイズ・開運おみくじ・悩みかき回し・タッチ三線</span>
                 </button>
               </li>
             </ul>
@@ -352,7 +352,7 @@
       <section class="flat-section-card" id="flat-sea-mount" aria-label="今月のお届け"></section>
       <section class="flat-section-card" id="flat-info-mount" aria-label="日時と会場"></section>
       <section class="flat-section-card" id="flat-garden-mount" aria-label="毎月咲く花と絵日記"></section>
-      <section class="flat-section-card" id="flat-quiz-mount" aria-label="おじさんの沖縄クイズ"></section>
+      <section class="flat-section-card" id="flat-quiz-mount" aria-label="おじさんと遊ぶ"></section>
     </div>
   </main>
 
@@ -376,7 +376,7 @@
       <h2 class="action-pop-title" id="oji-action-title">🌺 おじさんのアクション</h2>
       <button type="button" class="icon-close-btn is-sm" id="oji-action-close-btn" aria-label="閉じる">×</button>
     </div>
-    <p class="action-pop-sub">見たい動きやアトラクションを押すと、おじさんが全力で応えるさー！</p>
+    <p class="action-pop-sub">見たい動きや撮影を押すと、おじさんが全力で応えるさー！</p>
     <div class="action-pop-grid">
       <button type="button" class="action-pop-item" data-oji-act="sanshin">🎸 三線を弾く</button>
       <button type="button" class="action-pop-item" data-oji-act="kachashi">💃 カチャーシー踊る</button>
@@ -386,12 +386,6 @@
       <button type="button" class="action-pop-item is-highlight" data-oji-act="question">💬 おじさんから質問！</button>
       <button type="button" class="action-pop-item" data-oji-act="trio">🎉 3人分身お祭り</button>
       <button type="button" class="action-pop-item" data-oji-act="surprise">😲 でーじびっくり</button>
-    </div>
-    <div class="action-pop-divider"><span>うちなー遊び場コーナー</span></div>
-    <div class="action-pop-play-row">
-      <button type="button" class="action-play-pill" data-open-playground="mixer">🌀 悩みかき回し</button>
-      <button type="button" class="action-play-pill" data-open-playground="omikuji">🌺 開運おみくじ</button>
-      <button type="button" class="action-play-pill" data-open-playground="sanshin">🎸 タッチ三線</button>
     </div>
   </section>
 
@@ -428,21 +422,15 @@
       </li>
       <li>
         <button type="button" class="portal-card card-quiz" data-open-pane="quiz" style="min-height:88px;">
-          <span class="pc-top-row"><span class="pc-kicker">おたのしみ・4択5問</span></span>
-          <span class="pc-title">おじさんと遊ぶ（沖縄クイズ）</span>
-          <span class="pc-sub">満点でハイビスカスをプレゼント！</span>
-        </button>
-      </li>
-      <li>
-        <button type="button" class="portal-card card-quiz" data-open-playground="mixer" style="min-height:82px;">
-          <span class="pc-top-row"><span class="pc-badge-new">遊べる！</span><span class="pc-kicker">3つのうちなーアトラクション</span></span>
-          <span class="pc-title">🌀 悩みかき回し・おみくじ・三線</span>
+          <span class="pc-top-row"><span class="pc-badge-new">4つの遊び</span><span class="pc-kicker">おたのしみ</span></span>
+          <span class="pc-title">おじさんと遊ぶ</span>
+          <span class="pc-sub">沖縄クイズ・開運おみくじ・悩みかき回し・タッチ三線</span>
         </button>
       </li>
     </ul>
   </section>
 
-  <!-- ===== 統合コンテンツモーダル（今月のお届け / ごあんない / 花畑・絵日記 / 沖縄クイズ） ===== -->
+  <!-- ===== 統合コンテンツモーダル（今月のお届け / ごあんない / 花畑・絵日記 / おじさんと遊ぶ） ===== -->
   <div class="pane-modal" id="pane-modal" role="dialog" aria-modal="true" aria-label="コンテンツ表示" hidden>
     <div class="pane-window" id="pane-window" data-pane-id="sea">
       <div class="pane-bg-photo" aria-hidden="true"></div>
@@ -451,7 +439,7 @@
           <button type="button" class="pane-tab" role="tab" data-pane-tab="sea" aria-selected="true">🎬 今月のお届け</button>
           <button type="button" class="pane-tab" role="tab" data-pane-tab="info" aria-selected="false">🏨 日時と会場</button>
           <button type="button" class="pane-tab" role="tab" data-pane-tab="garden" aria-selected="false">🌺 花畑・絵日記</button>
-          <button type="button" class="pane-tab" role="tab" data-pane-tab="quiz" aria-selected="false">🎯 沖縄クイズ</button>
+          <button type="button" class="pane-tab" role="tab" data-pane-tab="quiz" aria-selected="false">🎮 おじさんと遊ぶ</button>
         </div>
         <button type="button" class="icon-close-btn" id="pane-close-btn" aria-label="閉じる">×</button>
       </div>
@@ -468,25 +456,6 @@
         <div class="pnav-dots" id="pnav-dots" aria-hidden="true"></div>
         <button type="button" class="pnav-btn" id="pnav-next">次へ ▶</button>
       </nav>
-    </div>
-  </div>
-
-  <!-- ===== おじさんの遊び場モーダル（悩みかき回しミキサー / 開運おみくじ / 琉球音階タッチ三線） ===== -->
-  <div class="playground-modal" id="playground-modal" role="dialog" aria-modal="true" aria-label="おじさんの遊び場" hidden>
-    <div class="pg-window">
-      <div class="pg-topbar">
-        <div class="pg-tabs" role="tablist" aria-label="遊び場メニュー">
-          <button type="button" class="pg-tab" role="tab" data-pg-tab="mixer" aria-selected="true">🌀 悩みかき回し</button>
-          <button type="button" class="pg-tab" role="tab" data-pg-tab="omikuji" aria-selected="false">🌺 開運おみくじ</button>
-          <button type="button" class="pg-tab" role="tab" data-pg-tab="sanshin" aria-selected="false">🎸 タッチ三線</button>
-        </div>
-        <button type="button" class="icon-close-btn" id="playground-close-btn" aria-label="遊び場を閉じる">×</button>
-      </div>
-      <div class="pg-body">
-        <div id="pg-panel-mixer"></div>
-        <div id="pg-panel-omikuji" hidden></div>
-        <div id="pg-panel-sanshin" hidden></div>
-      </div>
     </div>
   </div>
 
@@ -546,22 +515,22 @@
          data-src="assets/audio/theme.mp3"></audio>
 
   <!-- データファイル（毎月更新・台詞・絵日記・クイズ・アトラクション） -->
-  <script src="hp-config.js?v=deluxe5"></script>
-  <script src="episodes-data.js?v=deluxe5"></script>
-  <script src="assets/js/oji-lines.js?v=deluxe5"></script>
-  <script src="assets/js/album-data.js?v=deluxe5"></script>
-  <script src="assets/js/quiz-data.js?v=deluxe5"></script>
-  <script src="assets/js/quiz-img.js?v=deluxe5"></script>
-  <script src="assets/js/engine/attractions-data.js?v=deluxe5"></script>
+  <script src="hp-config.js?v=deluxe6"></script>
+  <script src="episodes-data.js?v=deluxe6"></script>
+  <script src="assets/js/oji-lines.js?v=deluxe6"></script>
+  <script src="assets/js/album-data.js?v=deluxe6"></script>
+  <script src="assets/js/quiz-data.js?v=deluxe6"></script>
+  <script src="assets/js/quiz-img.js?v=deluxe6"></script>
+  <script src="assets/js/engine/attractions-data.js?v=deluxe6"></script>
 
   <!-- Deluxe v5 エンジン -->
-  <script src="assets/js/engine/audio.js?v=deluxe5"></script>
-  <script src="assets/js/engine/sky-clock.js?v=deluxe5"></script>
-  <script src="assets/js/engine/ojisan.js?v=deluxe5"></script>
-  <script src="assets/js/engine/playgrounds.js?v=deluxe5"></script>
-  <script src="assets/js/engine/theater.js?v=deluxe5"></script>
-  <script src="assets/js/engine/garden-diary.js?v=deluxe5"></script>
-  <script src="assets/js/engine/quiz.js?v=deluxe5"></script>
-  <script src="assets/js/engine/app.js?v=deluxe5"></script>
+  <script src="assets/js/engine/audio.js?v=deluxe6"></script>
+  <script src="assets/js/engine/sky-clock.js?v=deluxe6"></script>
+  <script src="assets/js/engine/ojisan.js?v=deluxe6"></script>
+  <script src="assets/js/engine/playgrounds.js?v=deluxe6"></script>
+  <script src="assets/js/engine/theater.js?v=deluxe6"></script>
+  <script src="assets/js/engine/garden-diary.js?v=deluxe6"></script>
+  <script src="assets/js/engine/quiz.js?v=deluxe6"></script>
+  <script src="assets/js/engine/app.js?v=deluxe6"></script>
 </body>
 </html>

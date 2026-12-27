@@ -80,13 +80,13 @@
     var chunkIdx = 0;
     clauses.forEach(function (clause) {
       if (!clause) return;
-      var subParts = clause.length > 9
+      var subParts = clause.length > 8
         ? clause.replace(/([はがをにでともへや])(?=[^、。！？ー…）]{3,})/g, "$1\u0002").split("\u0002")
         : [clause];
       subParts.forEach(function (part) {
         if (!part) return;
         var sp = document.createElement("span");
-        sp.className = part.length > 11 ? "bk bk-wrap" : "bk";
+        sp.className = part.length > 7 ? "bk bk-wrap" : "bk";
         sp.style.setProperty("--bk-i", String(chunkIdx++));
         sp.textContent = part;
         container.appendChild(sp);
@@ -1021,7 +1021,7 @@
       syms: ["🌺", "🌸", "✨", "💛"]
     },
     sanshin: {
-      line: "おおっ、砂浜のミニ三線を鳴らしてくれたね！『おじさんのアクション』からタッチ三線でも遊べるよー🎸♪",
+      line: "おおっ、砂浜のミニ三線を鳴らしてくれたね！『おじさんと遊ぶ』からタッチ三線でも遊べるよー🎸♪",
       motion: "sanshin",
       tempo: "upbeat",
       syms: ["♪", "♫", "🎸", "🌺"],
@@ -1155,10 +1155,6 @@
           if (actInfo.fx) runTheatricalFx(actInfo.fx);
         }
         return;
-      }
-
-      if (e.target.closest && e.target.closest("[data-open-playground]")) {
-        closeActionPopup();
       }
 
       var choiceBtn = e.target.closest && e.target.closest("[data-qa-choice]");

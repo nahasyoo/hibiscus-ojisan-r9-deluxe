@@ -15,7 +15,7 @@
     { id: "sea",    name: "今月のお届け", short: "おとどけ" },
     { id: "info",   name: "日時と会場",   short: "ごあんない" },
     { id: "garden", name: "毎月咲く花",   short: "花畑・絵日記" },
-    { id: "quiz",   name: "沖縄クイズ",   short: "クイズ" }
+    { id: "quiz",   name: "おじさんと遊ぶ", short: "あそぶ" }
   ];
 
   function showToast(msg) {
@@ -224,7 +224,7 @@
   /* ---------- Mobile Menu Sheet & Unified Pane Modal ---------- */
   var activePaneId = null;
   var theaterInstance = null;
-  var quizInstance = null;
+  var playHubInstance = null;
   var lastOpener = null;
 
   function syncModalBodyClass() {
@@ -232,13 +232,11 @@
     var paneModal = document.getElementById("pane-modal");
     var diaryModal = document.getElementById("diary-modal");
     var qrModal = document.getElementById("qr-modal");
-    var pgModal = document.getElementById("playground-modal");
     var anyOpen =
       (menuSheet && !menuSheet.hidden) ||
       (paneModal && !paneModal.hidden) ||
       (diaryModal && !diaryModal.hidden) ||
-      (qrModal && !qrModal.hidden) ||
-      (pgModal && !pgModal.hidden);
+      (qrModal && !qrModal.hidden);
     document.body.classList.toggle("modal-active", !!anyOpen);
     document.body.classList.toggle("lock-scroll", !!anyOpen);
     if (anyOpen && window.HPOjisan) window.HPOjisan.clearAllGags();
@@ -264,7 +262,7 @@
     if (!silent) syncModalBodyClass();
   }
 
-  function openPane(paneId, opener, episodeId) {
+  function openPane(paneId, opener, subId) {
     closeMenuSheet(true);
     var modal = document.getElementById("pane-modal");
     var win = document.getElementById("pane-window");
@@ -286,8 +284,7 @@
 
     if (window.HPAudio) {
       window.HPAudio.playTransSfx(paneId);
-      if (paneId === "quiz") window.HPAudio.setQuizHold(true, "play");
-      else window.HPAudio.setQuizHold(false);
+      if (paneId !== "quiz") window.HPAudio.setQuizHold(false);
     }
 
     // Toggle active content container
@@ -300,15 +297,15 @@
     if (paneId === "sea") {
       var seaBox = document.getElementById("pane-content-sea");
       var epsList = window.HPTheater ? window.HPTheater.getPublishedEpisodes() : [];
-      var targetEpId = episodeId || (epsList[0] && epsList[0].id);
+      var targetEpId = subId || (epsList[0] && epsList[0].id);
       if (targetEpId) {
         markEpisodeSeen(targetEpId);
         refreshLatestDeliveryUi();
       }
       if (!theaterInstance) {
-        theaterInstance = window.HPTheater.mount(seaBox, episodeId);
-      } else if (episodeId) {
-        theaterInstance.selectEpisode(episodeId, false);
+        theaterInstance = window.HPTheater.mount(seaBox, subId);
+      } else if (subId) {
+        theaterInstance.selectEpisode(subId, false);
       }
     } else if (paneId === "info") {
       var infoBox = document.getElementById("pane-content-info");
@@ -324,8 +321,15 @@
       }
     } else if (paneId === "quiz") {
       var quizBox = document.getElementById("pane-content-quiz");
-      if (quizBox && !quizInstance) {
-        quizInstance = window.HPQuiz.mount(quizBox, { passive: false });
+      if (quizBox && !playHubInstance && window.HPPlayHub) {
+        playHubInstance = window.HPPlayHub.mount(quizBox, { passive: false });
+      }
+      if (playHubInstance) {
+        if (subId && ["quiz", "omikuji", "mixer", "sanshin"].indexOf(subId) >= 0) {
+          playHubInstance.openGame(subId);
+        } else {
+          playHubInstance.showHub();
+        }
       }
     }
 
@@ -629,7 +633,9 @@
       window.HPTheater.mount(document.getElementById("flat-sea-mount"));
       mountInfoPane(document.getElementById("flat-info-mount"));
       window.HPGardenDiary.mount(document.getElementById("flat-garden-mount"));
-      window.HPQuiz.mount(document.getElementById("flat-quiz-mount"), { passive: true });
+      if (window.HPPlayHub) {
+        window.HPPlayHub.mount(document.getElementById("flat-quiz-mount"), { passive: true });
+      }
     }
     if (on) {
       var fs = document.getElementById("flat-sections");
@@ -657,8 +663,8 @@
       if (trigger) {
         e.preventDefault();
         var paneId = trigger.getAttribute("data-open-pane");
-        var epId = trigger.getAttribute("data-ep-id") || null;
-        openPane(paneId, trigger, epId);
+        var subId = trigger.getAttribute("data-ep-id") || trigger.getAttribute("data-play-id") || null;
+        openPane(paneId, trigger, subId);
         return;
       }
       var tab = e.target.closest && e.target.closest("[data-pane-tab]");
@@ -699,16 +705,20 @@
     // Populate latest episode subtitle & mobile 1-tap new delivery bar
     refreshLatestDeliveryUi();
 
-    // URL query (?ep=001 / ?pane=sea|info|garden|quiz) & hash (#sea, #info, #garden, #quiz) deep-linking
+    // URL query (?ep=001 / ?play=quiz|omikuji|mixer|sanshin / ?pane=sea|info|garden|quiz) & hash deep-linking
     var targetPane = null;
-    var targetEp = null;
+    var targetSub = null;
     try {
       var params = new URLSearchParams(location.search);
       var qEp = params.get("ep");
+      var qPlay = params.get("play");
       var qPane = params.get("pane");
       if (qEp) {
         targetPane = "sea";
-        targetEp = qEp;
+        targetSub = qEp;
+      } else if (qPlay && ["quiz", "omikuji", "mixer", "sanshin"].indexOf(qPlay) >= 0) {
+        targetPane = "quiz";
+        targetSub = qPlay;
       } else if (qPane && ["sea", "info", "garden", "quiz"].indexOf(qPane) >= 0) {
         targetPane = qPane;
       }
@@ -719,9 +729,9 @@
     }
     if (targetPane) {
       if (document.documentElement.classList.contains("gate-on")) {
-        pendingOpen = { pane: targetPane, ep: targetEp };
+        pendingOpen = { pane: targetPane, ep: targetSub };
       } else {
-        openPane(targetPane, null, targetEp);
+        openPane(targetPane, null, targetSub);
       }
     }
   }
