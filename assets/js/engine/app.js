@@ -126,7 +126,7 @@
     if (!container) return;
     var sw = window.HP_SWITCH || {};
     var infoLines = window.HPOjisan ? window.HPOjisan.buildLinesForChapter("info") : [];
-    var sayLine = infoLines[0] || "沖縄ハーバービューホテルで、満開の笑顔で待ってるさー！";
+    var sayLine = String(infoLines[0] || "沖縄ハーバービューホテルで、満開の笑顔で待ってるさー！").replace(/\|/g, "");
     var datePrefix = sw.datePrefix ? escapeHtml(sw.datePrefix) : "";
     var dateSuffix = sw.dateSuffix ? escapeHtml(sw.dateSuffix) : "";
     var venueVisible = sw.venueVisible !== false;
@@ -179,7 +179,10 @@
     if (bub && sayEl && infoLines.length) {
       bub.addEventListener("click", function () {
         if (window.HPAudio) window.HPAudio.playTinySynth("pop");
-        sayEl.textContent = infoLines[lIdx++ % infoLines.length];
+        sayEl.textContent = String(infoLines[lIdx++ % infoLines.length] || "").replace(/\|/g, "");
+        bub.classList.remove("is-pop");
+        void bub.offsetWidth;
+        bub.classList.add("is-pop");
       });
     }
   }

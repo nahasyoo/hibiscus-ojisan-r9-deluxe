@@ -444,9 +444,16 @@
     // Update top quick-jump pills
     var pillsBox = document.getElementById("diary-month-pills");
     if (pillsBox && curDesc) {
+      var activePill = null;
       Array.prototype.forEach.call(pillsBox.querySelectorAll("[data-pill-key]"), function (b) {
-        b.classList.toggle("is-active", b.getAttribute("data-pill-key") === curDesc.pillKey);
+        var on = b.getAttribute("data-pill-key") === curDesc.pillKey;
+        b.classList.toggle("is-active", on);
+        if (on) activePill = b;
       });
+      if (activePill && pillsBox.scrollWidth > pillsBox.clientWidth) {
+        var targetLeft = activePill.offsetLeft - (pillsBox.clientWidth - activePill.offsetWidth) / 2;
+        pillsBox.scrollLeft = Math.max(0, targetLeft);
+      }
     }
 
     // Update bottom progress dots

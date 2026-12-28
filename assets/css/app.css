@@ -5704,11 +5704,14 @@ video.ap-media {
 .play-hub-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 10px;
 }
 
 .play-hub-card {
   position: relative;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -5866,16 +5869,306 @@ video.ap-media {
   font-weight: 900;
 }
 
-@media (max-width: 440px) {
+/* Mobile 2x2 Play Hub: fits all 4 cards above .pane-bottom-nav with ZERO scroll! */
+@media (max-width: 639px) {
+  .play-hub-lead {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+  }
   .play-hub-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
   .play-hub-card {
-    padding: 11px 13px;
+    padding: 10px 10px 9px;
     gap: 4px;
+    border-radius: 15px;
+  }
+  .phc-icon {
+    font-size: 1.3rem;
+  }
+  .phc-badge {
+    font-size: 0.62rem;
+    padding: 1px 6px;
+  }
+  .phc-title {
+    font-size: 0.9rem;
   }
   .phc-desc {
-    font-size: 0.74rem;
+    font-size: 0.71rem;
+    line-height: 1.36;
   }
+  .phc-go {
+    margin-top: 2px;
+    padding: 2px 8px;
+    font-size: 0.68rem;
+  }
+}
+
+/* ==========================================================================
+   22. PIXEL-PERFECT CARD GRIDS, CONVERSATION BUBBLE ORDER, 4-TAB MOBILE BAR,
+       HORIZON RUNNER FADE & REFINED DARK-GOLD SCROLLBARS
+   ========================================================================== */
+
+/* 1. 100% Equal-Height & Equal-Width Outer Frames for All 4 Portal Cards */
+.portal-grid {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.portal-grid > li,
+.sheet-cards > li {
+  display: flex;
+  min-width: 0;
+}
+
+.portal-grid .portal-card,
+.sheet-cards .portal-card {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.pc-top-row {
+  min-height: 22px;
+}
+
+.portal-grid .portal-card.card-sea {
+  padding-right: 116px;
+}
+
+.portal-grid .portal-card.card-sea .pc-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Narrow desktop / laptop (900px–1180px): keep all 4 card subtitles on 1 crisp line */
+@media (min-width: 900px) and (max-width: 1180px) {
+  .portal-grid .portal-card {
+    padding: 10px 12px;
+  }
+  .portal-grid .portal-card.card-sea {
+    padding-right: 94px;
+  }
+  .portal-grid .pc-title {
+    font-size: 1.1rem;
+  }
+  .portal-grid .pc-sub {
+    font-size: 0.73rem;
+  }
+  .portal-grid .pc-emo {
+    width: 38px;
+    height: 38px;
+    right: 52px;
+  }
+  .portal-grid .pc-play-orb {
+    width: 36px;
+    height: 36px;
+    right: 10px;
+    font-size: 0.96rem;
+  }
+}
+
+/* Mobile Menu Sheet: all 4 cards strictly identical height & clean orb clearance */
+.sheet-cards {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.sheet-cards .portal-card {
+  min-height: 94px;
+  padding: 11px 15px;
+}
+
+.sheet-cards .portal-card.card-sea {
+  padding-right: 68px;
+}
+
+/* 2. Exact Equal-Height Stage Control Buttons & Single-Row Fit Even on 360px */
+.oji-ctrl-btn {
+  height: 38px;
+  min-height: 38px;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.teru-doll svg {
+  width: 18px;
+  height: 20px;
+  display: block;
+}
+
+@media (max-width: 405px) {
+  .oji-clean-controls {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .oji-ctrl-btn {
+    height: 36px;
+    min-height: 36px;
+    padding: 4px 9px;
+    font-size: 0.72rem;
+  }
+}
+
+/* 3. Desktop Question Reply Bubbles Directly Beneath #hero-bubble & Zero Emoji Orphans */
+.bubble-footer {
+  gap: 8px;
+}
+
+.bubble-footer > :first-child:not(:only-child) {
+  margin-right: auto;
+}
+
+.bubble-replies {
+  flex-wrap: nowrap;
+  gap: 7px;
+}
+
+.reply-choice-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  min-height: 38px;
+  padding: 6px 9px;
+  font-size: clamp(0.72rem, 2.2vw, 0.83rem);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reply-choice-btn.is-more {
+  max-width: 280px;
+  flex: 0 1 auto;
+  padding: 6px 16px;
+}
+
+@media (min-width: 900px) {
+  .ojisan-stage .oji-bubble {
+    order: 1;
+  }
+  .ojisan-stage .bubble-replies {
+    order: 2;
+    width: min(100%, 410px);
+    max-width: 410px;
+    margin-top: 2px;
+  }
+  .ojisan-stage .oji-actor-wrap {
+    order: 3;
+  }
+  .ojisan-stage .oji-clean-controls {
+    order: 4;
+  }
+  .ojisan-stage:has(.oji-bubble[data-tempo="question"]) .oji-img,
+  .ojisan-stage:has(.bubble-replies:not([hidden])) .oji-img {
+    max-height: 32vh;
+  }
+}
+
+/* 4. Action Popover: All 8 Buttons Identical 1-Line Height */
+.oji-action-popover {
+  width: min(calc(100vw - 20px), 468px);
+}
+
+.action-pop-grid {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.action-pop-item {
+  height: 100%;
+  min-height: 46px;
+  padding: 8px 10px;
+  font-size: clamp(0.74rem, 2.05vw, 0.82rem);
+  white-space: nowrap;
+}
+
+/* 5. Modal Top Tabs: Zero Mid-Character Chopping on Mobile (All 4 Tabs Visible) */
+.ptab-short {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .ptab-full {
+    display: none;
+  }
+  .ptab-short {
+    display: inline;
+  }
+  .pane-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+  }
+  .pane-tab {
+    padding: 6px 3px;
+    font-size: 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1px;
+  }
+}
+
+/* 6. Runner Lane Smooth Horizon Edge Fade & Full Off-Screen Entry (No Half-Chopped Bubble) */
+.runner-lane {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+}
+
+@keyframes laneRunAcross {
+  0% { transform: translateX(-270px); }
+  100% { transform: translateX(calc(100vw + 240px)); }
+}
+
+/* 7. Hide Horizontal Pill Scrollbar & Style Subtle Dark-Gold Scrollbars on Windows/Desktop */
+.diary-month-pills {
+  scrollbar-width: none;
+}
+
+.diary-month-pills::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+.pane-scroll,
+.menu-sheet,
+.oji-action-popover,
+.past-archive-drawer {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 224, 140, 0.42) rgba(18, 6, 32, 0.5);
+}
+
+.pane-scroll::-webkit-scrollbar,
+.menu-sheet::-webkit-scrollbar,
+.oji-action-popover::-webkit-scrollbar,
+.past-archive-drawer::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.pane-scroll::-webkit-scrollbar-track,
+.menu-sheet::-webkit-scrollbar-track,
+.oji-action-popover::-webkit-scrollbar-track,
+.past-archive-drawer::-webkit-scrollbar-track {
+  background: rgba(18, 6, 32, 0.45);
+  border-radius: 99px;
+}
+
+.pane-scroll::-webkit-scrollbar-thumb,
+.menu-sheet::-webkit-scrollbar-thumb,
+.oji-action-popover::-webkit-scrollbar-thumb,
+.past-archive-drawer::-webkit-scrollbar-thumb {
+  background: rgba(255, 224, 140, 0.42);
+  border-radius: 99px;
+}
+
+.pane-scroll::-webkit-scrollbar-thumb:hover,
+.menu-sheet::-webkit-scrollbar-thumb:hover,
+.oji-action-popover::-webkit-scrollbar-thumb:hover,
+.past-archive-drawer::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 224, 140, 0.72);
 }

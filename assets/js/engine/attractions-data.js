@@ -21,7 +21,7 @@ window.HP_ATTRACTIONS = {
         sfx: "furin"
       },
       no: {
-        label: "いいえ、元気モリモリ！💪",
+        label: "いいえ、元気いっぱい💪",
         reply: "あきさみよー！ おじさんより元気だね！ よっしゃ、そのまま一緒にカチャーシー踊っちゃうさー！！",
         motion: "kachashi",
         tempo: "upbeat",
@@ -36,7 +36,7 @@ window.HP_ATTRACTIONS = {
       askMotion: "kachashi",
       q: "いま頭の中にある小さな悩みごと、おじさんが沖縄の海風でぐるぐるかき回して吹き飛ばそうか？",
       yes: {
-        label: "はい！かき回してー！🌀",
+        label: "はい、かき回して！🌀",
         reply: "まかせてさー！！ ぐるぐるぐる〜っ…はい完了！ 悩みはぜんぶちゅら海の彼方へ飛んでいったよー！なんくるないさー！",
         motion: "step",
         tempo: "impact",
@@ -59,7 +59,7 @@ window.HP_ATTRACTIONS = {
       askMotion: "pointUp",
       q: "2027年11月の沖縄ハーバービューホテル、おじさんに会いに来てくれるよね…？",
       yes: {
-        label: "はい！もちろん行くよ✈️",
+        label: "はい、もちろん行く✈️",
         reply: "やったさー！！ うれしすぎて空にハイビスカス花火あげちゃう！ ホテルの入口でこの花びらシャツ着て待ってるからねー！",
         motion: "kiss",
         tempo: "impact",
@@ -90,7 +90,7 @@ window.HP_ATTRACTIONS = {
         sfx: "sanshin"
       },
       no: {
-        label: "いいえ、今はこっそり中🤫",
+        label: "いいえ、こっそり中🤫",
         reply: "しーっ…なるほど、職場や静かな場所だね！ よし、おじさんも音なしの『魂のエア三線』で応援するさー！",
         motion: "laugh",
         tempo: "whisper",
@@ -128,7 +128,7 @@ window.HP_ATTRACTIONS = {
       askMotion: "laugh",
       q: "小腹すいてない？ 揚げたてサクサクのサーターアンダギー、ひとつ食べる？",
       yes: {
-        label: "はい、いただきまーす🍩",
+        label: "はい、いただきます🍩",
         reply: "かめーかめー（食べて食べて）！ パクッと割れた形が『笑う花』に似てるから、食べるだけで福が来る縁起菓子さー！",
         motion: "kiss",
         tempo: "upbeat",
@@ -136,7 +136,7 @@ window.HP_ATTRACTIONS = {
         sfx: "pon"
       },
       no: {
-        label: "いいえ、おなかいっぱい🍵",
+        label: "今は、おなかいっぱい🍵",
         reply: "そっか〜！ じゃあ冷たいさんぴん茶だけ置いておくね。ひと息ついて、午後もゆるっとちばりよー！",
         motion: "sweat",
         tempo: "slow",
@@ -182,7 +182,7 @@ window.HP_ATTRACTIONS = {
         sfx: "furin"
       },
       no: {
-        label: "いいえ、花のシャワーがいい🌺",
+        label: "花のシャワーがいい🌺",
         reply: "花びら派だね、じょーとー！！ それじゃあ特大のハイビスカス吹雪をプレゼントするさー！",
         motion: "hibiscus",
         tempo: "upbeat",
@@ -191,22 +191,22 @@ window.HP_ATTRACTIONS = {
       }
     },
     {
-      id: "qa_oita_memory",
+      id: "qa_monthly_movie",
       cond: "any",
       tempo: "upbeat",
       askMotion: "step",
-      q: "今年度の大分県大会で上映された『ハイビスカスおじさん』誕生ムービー、もう見てくれた？",
+      q: "毎月更新の『今月のお届け』では、沖縄の女性委員からの映像を九州・沖縄のみんなへ届けてるよ！ もう見てくれた？",
       yes: {
         label: "はい、見たよー！🎬",
-        reply: "にふぇーでーびる！！『来年はハイビスカスおじさんに会いに行く』って言ってもらえて、おじさん感激で胸の花が3輪増えたさー！",
+        reply: "にふぇーでーびる！！ 毎月新しい映像が届くたびに、沖縄がどんどん近くなるよね！ 来月号も楽しみにしててねー🌺",
         motion: "kiss",
         tempo: "upbeat",
         fx: "heart_kiss",
         sfx: "sanshin"
       },
       no: {
-        label: "いいえ、まだ見てない！",
-        reply: "おおっ！ メニューの『誕生編ムービー』からいつでも見られるよ！ 国際通りでおじさんが花だらけになる瞬間、ぜひ見て笑ってね🎬",
+        label: "これから見るよー！🎬",
+        reply: "おおっ！『今月のお届け』からすぐ見られるよ！ 過去の動画一覧もあるから、ぜひゆっくり見ていってね🎬",
         motion: "point",
         tempo: "upbeat",
         fx: "confetti_gold",
@@ -220,7 +220,7 @@ window.HP_ATTRACTIONS = {
       askMotion: "pointUp",
       q: "おはようさー！ 朝ごはんはもうちゃんと食べたかな？",
       yes: {
-        label: "はい、バッチリ食べた🍚",
+        label: "はい、食べたよー！🍚",
         reply: "えらいっ！ おじさんは今朝もできたてのゆし豆腐を食べたよ。きょう一日、太陽みたいに明るくいこうねー☀️",
         motion: "kachashi",
         tempo: "upbeat",
@@ -251,7 +251,7 @@ window.HP_ATTRACTIONS = {
         sfx: "yubi"
       },
       no: {
-        label: "いいえ、静かな星空がいい✨",
+        label: "静かな星空がいいな✨",
         reply: "静かな沖縄の月夜もいいよねえ…。波の音を思い浮かべながら、今夜はゆっくり体を休めてね。おやすみさー🌙",
         motion: "kiss",
         tempo: "whisper",
@@ -266,7 +266,7 @@ window.HP_ATTRACTIONS = {
       askMotion: "kachashi",
       q: "花の金曜日がやってきたさー！！ 一週間走りきった自分にごほうびあげる予定はある？",
       yes: {
-        label: "はい、楽しみがあるよ🎉",
+        label: "はい、楽しみあるよ🎉",
         reply: "最高さー！！ おじさんも祝いの3人分身カチャーシーで盛り上げるよー！ 週末、思いっきりリフレッシュしてね！",
         motion: "kachashi",
         tempo: "impact",
@@ -274,7 +274,7 @@ window.HP_ATTRACTIONS = {
         sfx: "yubi"
       },
       no: {
-        label: "いいえ、まだノープラン",
+        label: "いいえ、ノープラン🌿",
         reply: "ノープランこそ最高の贅沢さー！ 甘いものでも買って、『なんくるないさー』ってゴロゴロしちゃおうね🌺",
         motion: "hibiscus",
         tempo: "slow",
@@ -289,7 +289,7 @@ window.HP_ATTRACTIONS = {
       askMotion: "sweat",
       q: "月曜日だねえ…正直、まだちょっと週末モードが残ってたりしない？",
       yes: {
-        label: "はい、エンジン3割です😅",
+        label: "はい、まだ3割かな😅",
         reply: "あはは、正直でよろしい！ 月曜日は3割エンジンで十分さー！ おじさんが追い風を送るから、ゆっくり温めていこうね🌿",
         motion: "hibiscus",
         tempo: "slow",
@@ -297,7 +297,7 @@ window.HP_ATTRACTIONS = {
         sfx: "furin"
       },
       no: {
-        label: "いいえ、月曜から全開！🔥",
+        label: "月曜から全開だよ！🔥",
         reply: "でーじ頼もしい！！ その元気があれば今週は百点満点まちがいなしさー！ 水分だけ忘れずにとりながら進んでねー！",
         motion: "step",
         tempo: "upbeat",
